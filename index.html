@@ -182,12 +182,36 @@ h1{font-size:21px;margin:0 0 16px}
 <body>
 <div id="app"></div>
 
-<!-- الإنجليزية: ملفاتك كما هي -->
+<!-- الإنجليزية (ملفاتك كما هي) -->
 <script src="a1.js"></script>
 <script src="a2.js"></script>
 <script src="b1.js"></script>
 <script src="b2.js"></script>
 <script src="c1.js"></script>
+<!-- الفرنسية -->
+<script src="fr-a1.js"></script>
+<script src="fr-a2.js"></script>
+<script src="fr-b1.js"></script>
+<script src="fr-b2.js"></script>
+<script src="fr-c1.js"></script>
+<!-- الإسبانية -->
+<script src="es-a1.js"></script>
+<script src="es-a2.js"></script>
+<script src="es-b1.js"></script>
+<script src="es-b2.js"></script>
+<script src="es-c1.js"></script>
+<!-- الألمانية -->
+<script src="de-a1.js"></script>
+<script src="de-a2.js"></script>
+<script src="de-b1.js"></script>
+<script src="de-b2.js"></script>
+<script src="de-c1.js"></script>
+<!-- الإيطالية -->
+<script src="it-a1.js"></script>
+<script src="it-a2.js"></script>
+<script src="it-b1.js"></script>
+<script src="it-b2.js"></script>
+<script src="it-c1.js"></script>
 
 <script>
 /* ============================================================
@@ -209,7 +233,7 @@ const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 })();
 
 /* ============================================================
-   🌍 اللغات + الإعدادات العامة (المظهر والصوت)
+   🌍 اللغات + الإعدادات العامة
    ============================================================ */
 const LANGS={
   en:{ar:'الإنجليزية',short:'إنجليزي',flag:'🇬🇧',speech:'en-US',recog:'en-US'},
@@ -226,133 +250,7 @@ if(CFG.sound===undefined)CFG.sound=true;
 const saveCFG=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG))}catch(e){}};
 
 /* ============================================================
-   📚 المحتوى الاحتياطي — الإنجليزية (كما هو تماماً)
-   ============================================================ */
-const SEED_EN={
-A1:[
- {id:'a1-01',t:'التحيات',w:[['Hello','مرحباً'],['Goodbye','مع السلامة'],['Thanks','شكراً'],['Please','من فضلك']],s:[['اسمي سارة','My name is Sara']],c:[['She ___ a teacher.',['is','are','am'],'is','مع she نستخدم is']]},
- {id:'a1-02',t:'العائلة',w:[['Mother','أم'],['Father','أب'],['Brother','أخ'],['Sister','أخت']],s:[['لدي أخ واحد','I have one brother']],c:[['They ___ my parents.',['are','is','am'],'are','مع they نستخدم are']]},
- {id:'a1-03',t:'الأرقام',w:[['One','واحد'],['Two','اثنان'],['Three','ثلاثة'],['Four','أربعة']],s:[['لدي ثلاثة كتب','I have three books']],c:[['I have two ___.',['books','book','a book'],'books','بعد two نستخدم الجمع']]},
- {id:'a1-04',t:'الطعام',w:[['Water','ماء'],['Bread','خبز'],['Apple','تفاحة'],['Coffee','قهوة']],s:[['أريد ماءً من فضلك','I want water please']],c:[['I ___ coffee every morning.',['drink','drinks','drinking'],'drink','مع I نستخدم drink']]}],
-A2:[
- {id:'a2-01',t:'السفر',w:[['Ticket','تذكرة'],['Airport','مطار'],['Luggage','أمتعة'],['Passport','جواز سفر']],s:[['أين المحطة؟','Where is the station?']],c:[['We ___ to Cairo last week.',['went','go','goes'],'went','الماضي من go هو went']],r:['Omar goes to work by bus. Today the bus is late, so he walks.',[['How does Omar get to work today?',['By bus','On foot','By car'],'On foot']]]},
- {id:'a2-02',t:'التسوق',w:[['Price','سعر'],['Cheap','رخيص'],['Expensive','غالٍ'],['Receipt','إيصال']],s:[['كم سعر هذا؟','How much is this?']],c:[['This shirt is too ___.',['expensive','expensively','expense'],'expensive','صفة بعد too']]}],
-B1:[
- {id:'b1-01',t:'العمل',w:[['Deadline','موعد نهائي'],['Meeting','اجتماع'],['Colleague','زميل'],['Schedule','جدول']],s:[['لدينا اجتماع غداً','We have a meeting tomorrow']],c:[['By the time we arrived, the meeting ___.',['had started','starts','start'],'had started','ماضٍ تام لحدث سبق حدثاً آخر']]}],
-B2:[
- {id:'b2-01',t:'الحجة والمنطق',w:[['Nevertheless','ومع ذلك'],['Therefore','لذلك'],['Moreover','علاوة على ذلك'],['Whereas','بينما']],s:[['رغم المطر استمرت المباراة','Despite the rain the match continued']],c:[['___ the rain, we played outside.',['Despite','Although','Because'],'Despite','Despite تأتي قبل اسم']]}],
-C1:[
- {id:'c1-01',t:'لغة البحث',w:[['Hypothesis','فرضية'],['Correlation','ارتباط'],['Methodology','منهجية'],['Nuance','فارق دقيق']],s:[['الدراسة تفتقر إلى منهجية واضحة','The study lacks a clear methodology']],c:[['Correlation does not imply ___.',['causation','nuance','allocation'],'causation','عبارة علمية شهيرة']]}]
-};
-
-/* ============================================================
-   📚 الفرنسية — 5 مستويات
-   ============================================================ */
-const SEED_FR={
-A1:[
- {id:'fr-a1-01',t:'التحيات',w:[['Bonjour','صباح الخير'],['Bonsoir','مساء الخير'],['Merci','شكراً'],['Au revoir','مع السلامة']],s:[['اسمي سارة',"Je m'appelle Sara"],['كيف حالك؟','Comment allez-vous ?']],c:[['Je ___ étudiant.',['suis','es','est'],'suis','مع Je نستخدم suis']]},
- {id:'fr-a1-02',t:'العائلة',w:[['Mère','أم'],['Père','أب'],['Frère','أخ'],['Sœur','أخت']],s:[['لدي أخ واحد',"J'ai un frère"],['هذه أمي','Voici ma mère']],c:[['Ils ___ mes parents.',['sont','est','es'],'sont','مع Ils نستخدم sont']]}
-],
-A2:[
- {id:'fr-a2-01',t:'السفر',w:[['Billet','تذكرة'],['Aéroport','مطار'],['Bagages','أمتعة'],['Passeport','جواز سفر']],s:[['أين المحطة؟','Où est la gare ?'],['أريد تذكرة إلى باريس','Je voudrais un billet pour Paris']],c:[['Nous ___ à Paris la semaine dernière.',['sommes allés','allons','irons'],'sommes allés','الماضي المركب مع être']]},
- {id:'fr-a2-02',t:'في المطعم',w:[['Addition','الحساب'],['Plat','طبق'],['Boisson','مشروب'],['Serveur','نادل']],s:[['الحساب من فضلك',"L'addition, s'il vous plaît"],['أريد قهوة','Je voudrais un café']],c:[['Cette chemise est trop ___.',['chère','cher','chères'],'chère','صفة مؤنثة بعد trop']]}
-],
-B1:[
- {id:'fr-b1-01',t:'العمل',w:[['Échéance','موعد نهائي'],['Réunion','اجتماع'],['Collègue','زميل'],['Horaire','جدول']],s:[['لدينا اجتماع غداً','Nous avons une réunion demain'],["عليّ الالتزام بالموعد","Je dois respecter l'échéance"]],c:[['Quand nous sommes arrivés, la réunion ___.',['avait commencé','commence','commencera'],'avait commencé','الماضي التام Plus-que-parfait']]},
- {id:'fr-b1-02',t:'الصحة',w:[['Ordonnance','وصفة طبية'],['Rendez-vous','موعد'],['Symptôme','عَرَض'],['Guérison','تعافٍ']],s:[['أود حجز موعد','Je voudrais prendre rendez-vous'],['ينبغي أن ترتاح','Tu devrais te reposer']],c:[['Tu ___ consulter un médecin.',['devrais','dois de','devoir'],'devrais','بعد devoir يأتي مصدر مجرد']]}
-],
-B2:[
- {id:'fr-b2-01',t:'الحجة والمنطق',w:[['Néanmoins','ومع ذلك'],['Donc','لذلك'],['De plus','علاوة على ذلك'],['Alors que','بينما']],s:[['رغم المطر استمرت المباراة','Malgré la pluie, le match a continué'],['تشير البيانات إلى اتجاه واضح','Les données suggèrent une tendance claire']],c:[['___ la pluie, nous avons joué dehors.',['Malgré','Bien que','Parce que'],'Malgré','Malgré تأتي قبل اسم']]},
- {id:'fr-b2-02',t:'البيئة',w:[['Durabilité','استدامة'],['Émissions','انبعاثات'],['Renouvelable','متجدّد'],['Déforestation','إزالة الغابات']],s:[['يجب على الحكومات خفض الانبعاثات','Les gouvernements doivent réduire les émissions'],["الطاقة المتجددة تصبح أرخص","L'énergie renouvelable devient moins chère"]],c:[['La politique vise ___ les émissions.',['à réduire','réduire','réduit'],'à réduire','viser à + مصدر']]}
-],
-C1:[
- {id:'fr-c1-01',t:'لغة البحث',w:[['Hypothèse','فرضية'],['Corrélation','ارتباط'],['Méthodologie','منهجية'],['Nuance','فارق دقيق']],s:[["الدراسة تفتقر إلى منهجية واضحة","L'étude manque de méthodologie claire"],["الارتباط لا يعني السببية","La corrélation n'implique pas la causalité"]],c:[["La corrélation n'implique pas la ___.",['causalité','nuance','allocation'],'causalité','عبارة علمية شهيرة']]},
- {id:'fr-c1-02',t:'الأسلوب الرفيع',w:[['Ubiquitaire','منتشر في كل مكان'],['Ambigu','غامض'],['Pragmatique','عملي'],['Étayer','يدعم بالأدلة']],s:[["تفشل الأدلة في إثبات الادعاء","Les preuves ne parviennent pas à étayer l'affirmation"],['كانت إجابته غامضة عمداً','Sa réponse était volontairement ambiguë']],c:[['Les résultats ___ les recherches précédentes.',['corroborent','détériorent','prolifèrent'],'corroborent','تعني تأكيد/دعم نتائج سابقة']]}
-]
-};
-
-/* ============================================================
-   📚 الإسبانية — 5 مستويات
-   ============================================================ */
-const SEED_ES={
-A1:[
- {id:'es-a1-01',t:'التحيات',w:[['Hola','مرحباً'],['Buenos días','صباح الخير'],['Gracias','شكراً'],['Adiós','مع السلامة']],s:[['اسمي سارة','Me llamo Sara'],['كيف حالك؟','¿Cómo estás?']],c:[['Yo ___ estudiante.',['soy','eres','es'],'soy','مع Yo نستخدم soy']]},
- {id:'es-a1-02',t:'العائلة',w:[['Madre','أم'],['Padre','أب'],['Hermano','أخ'],['Hermana','أخت']],s:[['لدي أخ واحد','Tengo un hermano'],['هذه أمي','Esta es mi madre']],c:[['Ellos ___ mis padres.',['son','es','eres'],'son','مع Ellos نستخدم son']]}
-],
-A2:[
- {id:'es-a2-01',t:'السفر',w:[['Billete','تذكرة'],['Aeropuerto','مطار'],['Equipaje','أمتعة'],['Pasaporte','جواز سفر']],s:[['أين المحطة؟','¿Dónde está la estación?'],['أريد تذكرة إلى مدريد','Quiero un billete a Madrid']],c:[['Ayer ___ al museo.',['fuimos','vamos','iremos'],'fuimos','الماضي من ir هو fuimos']]},
- {id:'es-a2-02',t:'التسوق',w:[['Precio','سعر'],['Barato','رخيص'],['Caro','غالٍ'],['Recibo','إيصال']],s:[['كم سعر هذا؟','¿Cuánto cuesta esto?'],['هل تعطيني الإيصال؟','¿Me da el recibo?']],c:[['Esta camisa es demasiado ___.',['cara','caro','caras'],'cara','الصفة تطابق الاسم المؤنث']]}
-],
-B1:[
- {id:'es-b1-01',t:'العمل',w:[['Fecha límite','موعد نهائي'],['Reunión','اجتماع'],['Colega','زميل'],['Horario','جدول']],s:[['لدينا اجتماع غداً','Tenemos una reunión mañana'],['عليّ الالتزام بالموعد','Debo cumplir con la fecha límite']],c:[['Cuando llegamos, la reunión ya ___.',['había empezado','empieza','empezará'],'había empezado','الماضي التام (pluscuamperfecto)']]},
- {id:'es-b1-02',t:'الصحة',w:[['Receta','وصفة طبية'],['Cita','موعد'],['Síntoma','عَرَض'],['Recuperación','تعافٍ']],s:[['أود حجز موعد','Quisiera pedir una cita'],['ينبغي أن ترتاح','Deberías descansar']],c:[['Deberías ___ a un médico.',['consultar','consultas','consultando'],'consultar','بعد deberías يأتي مصدر مجرد']]}
-],
-B2:[
- {id:'es-b2-01',t:'الحجة والمنطق',w:[['Sin embargo','ومع ذلك'],['Por lo tanto','لذلك'],['Además','علاوة على ذلك'],['Mientras que','بينما']],s:[['رغم المطر استمرت المباراة','A pesar de la lluvia, el partido continuó'],['تشير البيانات إلى اتجاه واضح','Los datos sugieren una tendencia clara']],c:[['___ la lluvia, jugamos fuera.',['A pesar de','Aunque','Porque'],'A pesar de','تأتي قبل اسم']]},
- {id:'es-b2-02',t:'البيئة',w:[['Sostenibilidad','استدامة'],['Emisiones','انبعاثات'],['Renovable','متجدّد'],['Deforestación','إزالة الغابات']],s:[['يجب على الحكومات خفض الانبعاثات','Los gobiernos deben reducir las emisiones'],['الطاقة المتجددة أرخص','La energía renovable es más barata']],c:[['La política busca ___ las emisiones.',['reducir','reduce','reduciendo'],'reducir','بعد buscar يأتي مصدر']]}
-],
-C1:[
- {id:'es-c1-01',t:'لغة البحث',w:[['Hipótesis','فرضية'],['Correlación','ارتباط'],['Metodología','منهجية'],['Matiz','فارق دقيق']],s:[['الدراسة تفتقر إلى منهجية واضحة','El estudio carece de una metodología clara'],['الارتباط لا يعني السببية','La correlación no implica causalidad']],c:[['La correlación no implica ___.',['causalidad','matiz','asignación'],'causalidad','عبارة علمية شهيرة']]},
- {id:'es-c1-02',t:'الأسلوب الرفيع',w:[['Ubicuo','منتشر في كل مكان'],['Ambiguo','غامض'],['Pragmático','عملي'],['Sustentar','يدعم بالأدلة']],s:[['تفشل الأدلة في إثبات الادعاء','La evidencia no logra sustentar la afirmación'],['كانت إجابته غامضة عمداً','Su respuesta fue deliberadamente ambigua']],c:[['Los resultados ___ investigaciones anteriores.',['corroboran','deterioran','proliferan'],'corroboran','تعني تأكيد/دعم نتائج سابقة']]}
-]
-};
-
-/* ============================================================
-   📚 الألمانية — 5 مستويات
-   ============================================================ */
-const SEED_DE={
-A1:[
- {id:'de-a1-01',t:'التحيات',w:[['Hallo','مرحباً'],['Guten Morgen','صباح الخير'],['Danke','شكراً'],['Tschüss','مع السلامة']],s:[['اسمي سارة','Ich heiße Sara'],['كيف حالك؟','Wie geht es dir?']],c:[['Ich ___ Student.',['bin','bist','ist'],'bin','مع Ich نستخدم bin']]},
- {id:'de-a1-02',t:'العائلة',w:[['Mutter','أم'],['Vater','أب'],['Bruder','أخ'],['Schwester','أخت']],s:[['لدي أخ واحد','Ich habe einen Bruder'],['هذه أمي','Das ist meine Mutter']],c:[['Sie ___ meine Eltern.',['sind','ist','bist'],'sind','مع Sie (هم) نستخدم sind']]}
-],
-A2:[
- {id:'de-a2-01',t:'السفر',w:[['Fahrkarte','تذكرة'],['Flughafen','مطار'],['Gepäck','أمتعة'],['Reisepass','جواز سفر']],s:[['أين المحطة؟','Wo ist der Bahnhof?'],['أريد تذكرة إلى برلين','Ich möchte eine Fahrkarte nach Berlin']],c:[['Wir ___ letzte Woche nach Paris gefahren.',['sind','haben','werden'],'sind','فعل fahren يأخذ sein في الماضي']]},
- {id:'de-a2-02',t:'التسوق',w:[['Preis','سعر'],['Billig','رخيص'],['Teuer','غالٍ'],['Quittung','إيصال']],s:[['كم سعر هذا؟','Wie viel kostet das?'],['هل يمكنني الحصول على الإيصال؟','Kann ich die Quittung haben?']],c:[['Dieses Hemd ist zu ___.',['teuer','teure','teures'],'teuer','مع ist تبقى الصفة مجردة']]}
-],
-B1:[
- {id:'de-b1-01',t:'العمل',w:[['Frist','موعد نهائي'],['Besprechung','اجتماع'],['Kollege','زميل'],['Zeitplan','جدول']],s:[['لدينا اجتماع غداً','Wir haben morgen eine Besprechung'],['عليّ الالتزام بالموعد','Ich muss die Frist einhalten']],c:[['Als wir ankamen, ___ die Besprechung schon begonnen.',['hatte','hat','wird'],'hatte','الماضي التام Plusquamperfekt']]},
- {id:'de-b1-02',t:'الصحة',w:[['Rezept','وصفة طبية'],['Termin','موعد'],['Symptom','عَرَض'],['Genesung','تعافٍ']],s:[['أود حجز موعد','Ich möchte einen Termin machen'],['ينبغي أن ترتاح','Du solltest dich ausruhen']],c:[['Du solltest einen Arzt ___.',['aufsuchen','aufsuchst','aufzusuchen'],'aufsuchen','بعد solltest يأتي مصدر في النهاية']]}
-],
-B2:[
- {id:'de-b2-01',t:'الحجة والمنطق',w:[['Dennoch','ومع ذلك'],['Daher','لذلك'],['Darüber hinaus','علاوة على ذلك'],['Während','بينما']],s:[['رغم المطر استمرت المباراة','Trotz des Regens ging das Spiel weiter'],['تشير البيانات إلى اتجاه واضح','Die Daten zeigen einen klaren Trend']],c:[['___ des Regens spielten wir draußen.',['Trotz','Obwohl','Weil'],'Trotz','Trotz تأتي قبل اسم في المجرور']]},
- {id:'de-b2-02',t:'البيئة',w:[['Nachhaltigkeit','استدامة'],['Emissionen','انبعاثات'],['Erneuerbar','متجدّد'],['Abholzung','إزالة الغابات']],s:[['يجب على الحكومات خفض الانبعاثات','Regierungen müssen die Emissionen senken'],['الطاقة المتجددة تصبح أرخص','Erneuerbare Energie wird günstiger']],c:[['Die Politik zielt darauf ab, die Emissionen ___.',['zu senken','senken','senkt'],'zu senken','بعد zielt darauf ab يأتي zu + مصدر']]}
-],
-C1:[
- {id:'de-c1-01',t:'لغة البحث',w:[['Hypothese','فرضية'],['Korrelation','ارتباط'],['Methodik','منهجية'],['Nuance','فارق دقيق']],s:[['الدراسة تفتقر إلى منهجية واضحة','Der Studie fehlt eine klare Methodik'],['الارتباط لا يعني السببية','Korrelation bedeutet nicht Kausalität']],c:[['Korrelation impliziert keine ___.',['Kausalität','Nuance','Allokation'],'Kausalität','عبارة علمية شهيرة']]},
- {id:'de-c1-02',t:'الأسلوب الرفيع',w:[['Allgegenwärtig','منتشر في كل مكان'],['Mehrdeutig','غامض'],['Pragmatisch','عملي'],['Untermauern','يدعم بالأدلة']],s:[['تفشل الأدلة في إثبات الادعاء','Die Belege können die Behauptung nicht untermauern'],['كانت إجابته غامضة عمداً','Seine Antwort war bewusst mehrdeutig']],c:[['Die Ergebnisse ___ frühere Forschung.',['untermauern','verschlechtern','vermehren'],'untermauern','تعني تأكيد/دعم نتائج سابقة']]}
-]
-};
-
-/* ============================================================
-   📚 الإيطالية — 5 مستويات
-   ============================================================ */
-const SEED_IT={
-A1:[
- {id:'it-a1-01',t:'التحيات',w:[['Ciao','مرحباً'],['Buongiorno','صباح الخير'],['Grazie','شكراً'],['Arrivederci','مع السلامة']],s:[['اسمي سارة','Mi chiamo Sara'],['كيف حالك؟','Come stai?']],c:[['Io ___ studente.',['sono','sei','è'],'sono','مع Io نستخدم sono']]},
- {id:'it-a1-02',t:'العائلة',w:[['Madre','أم'],['Padre','أب'],['Fratello','أخ'],['Sorella','أخت']],s:[['لدي أخ واحد','Ho un fratello'],['هذه أمي','Questa è mia madre']],c:[['Loro ___ i miei genitori.',['sono','è','sei'],'sono','مع Loro نستخدم sono']]}
-],
-A2:[
- {id:'it-a2-01',t:'السفر',w:[['Biglietto','تذكرة'],['Aeroporto','مطار'],['Bagaglio','أمتعة'],['Passaporto','جواز سفر']],s:[['أين المحطة؟',"Dov'è la stazione?"],['أريد تذكرة إلى روما','Vorrei un biglietto per Roma']],c:[['Ieri ___ al museo.',['siamo andati','andiamo','andremo'],'siamo andati','الماضي المركب مع essere']]},
- {id:'it-a2-02',t:'التسوق',w:[['Prezzo','سعر'],['Economico','رخيص'],['Caro','غالٍ'],['Ricevuta','إيصال']],s:[['كم سعر هذا؟','Quanto costa questo?'],['هل يمكنك إعطائي الإيصال؟','Mi può dare la ricevuta?']],c:[['Questa camicia è troppo ___.',['cara','caro','care'],'cara','الصفة تطابق الاسم المؤنث']]}
-],
-B1:[
- {id:'it-b1-01',t:'العمل',w:[['Scadenza','موعد نهائي'],['Riunione','اجتماع'],['Collega','زميل'],['Orario','جدول']],s:[['لدينا اجتماع غداً','Domani abbiamo una riunione'],['عليّ الالتزام بالموعد','Devo rispettare la scadenza']],c:[['Quando siamo arrivati, la riunione ___.',['era già iniziata','inizia','inizierà'],'era già iniziata','الماضي التام (trapassato prossimo)']]},
- {id:'it-b1-02',t:'الصحة',w:[['Ricetta','وصفة طبية'],['Appuntamento','موعد'],['Sintomo','عَرَض'],['Guarigione','تعافٍ']],s:[['أود حجز موعد','Vorrei prendere un appuntamento'],['ينبغي أن ترتاح','Dovresti riposare']],c:[['Dovresti ___ un medico.',['consultare','consulti','consultando'],'consultare','بعد dovresti يأتي مصدر مجرد']]}
-],
-B2:[
- {id:'it-b2-01',t:'الحجة والمنطق',w:[['Tuttavia','ومع ذلك'],['Quindi','لذلك'],['Inoltre','علاوة على ذلك'],['Mentre','بينما']],s:[['رغم المطر استمرت المباراة','Nonostante la pioggia, la partita è continuata'],['تشير البيانات إلى اتجاه واضح','I dati suggeriscono una tendenza chiara']],c:[['___ la pioggia, abbiamo giocato fuori.',['Nonostante','Sebbene','Perché'],'Nonostante','Nonostante تأتي قبل اسم']]},
- {id:'it-b2-02',t:'البيئة',w:[['Sostenibilità','استدامة'],['Emissioni','انبعاثات'],['Rinnovabile','متجدّد'],['Deforestazione','إزالة الغابات']],s:[['يجب على الحكومات خفض الانبعاثات','I governi devono ridurre le emissioni'],["الطاقة المتجددة أرخص","L'energia rinnovabile è più economica"]],c:[['La politica mira a ___ le emissioni.',['ridurre','riduce','riducendo'],'ridurre','بعد mira a يأتي مصدر']]}
-],
-C1:[
- {id:'it-c1-01',t:'لغة البحث',w:[['Ipotesi','فرضية'],['Correlazione','ارتباط'],['Metodologia','منهجية'],['Sfumatura','فارق دقيق']],s:[['الدراسة تفتقر إلى منهجية واضحة','Lo studio manca di una metodologia chiara'],['الارتباط لا يعني السببية','La correlazione non implica causalità']],c:[['La correlazione non implica la ___.',['causalità','sfumatura','allocazione'],'causalità','عبارة علمية شهيرة']]},
- {id:'it-c1-02',t:'الأسلوب الرفيع',w:[['Onnipresente','منتشر في كل مكان'],['Ambiguo','غامض'],['Pragmatico','عملي'],['Convalidare','يدعم بالأدلة']],s:[["تفشل الأدلة في إثبات الادعاء","Le prove non riescono a convalidare l'affermazione"],['كانت إجابته غامضة عمداً','La sua risposta era volutamente ambigua']],c:[['I risultati ___ ricerche precedenti.',['convalidano','deteriorano','proliferano'],'convalidano','تعني تأكيد/دعم نتائج سابقة']]}
-]
-};
-
-const SEED={en:SEED_EN,fr:SEED_FR,es:SEED_ES,de:SEED_DE,it:SEED_IT};
-
-/* ============================================================
-   🎯 اختبار تحديد المستوى — الإنجليزية (كما هو تماماً)
+   🎯 اختبار تحديد المستوى (الإنجليزية 25 سؤالاً + 15 لكل لغة)
    ============================================================ */
 const PLACEMENT_EN=[
   {q:'She ___ a student.',o:['am','is','are','be'],a:'is'},
@@ -457,7 +355,7 @@ const PLACEMENT_IT=[
 const PLACEMENTS={en:PLACEMENT_EN,fr:PLACEMENT_FR,es:PLACEMENT_ES,de:PLACEMENT_DE,it:PLACEMENT_IT};
 
 /* ============================================================
-   🎙️ جمل النطق — الإنجليزية كما هي + الجديد
+   🎙️ جمل النطق
    ============================================================ */
 const PRON_EN=['I would like a cup of tea.','Where is the nearest station?','We should prioritise clear communication.'];
 const PRONS={
@@ -475,12 +373,12 @@ const ORD=['A1','A2','B1','B2','C1'];
 const LV={A1:'مبتدئ A1',A2:'أساسي A2',B1:'متوسط B1',B2:'فوق المتوسط B2',C1:'متقدم C1'};
 const BADGES=[{em:'🌱',t:'البداية',n:1},{em:'🔥',t:'5 دروس',n:5},{em:'⚡',t:'10 دروس',n:10},{em:'💎',t:'200 XP',x:200},{em:'👑',t:'20 درساً',n:20},{em:'🎓',t:'شهادة',c:1}];
 
-const LANG_CFG=()=>({...LANGS[CFG.lang],seed:SEED[CFG.lang],placement:PLACEMENTS[CFG.lang],pron:PRONS[CFG.lang]});
+const LANG_CFG=()=>({...LANGS[CFG.lang],placement:PLACEMENTS[CFG.lang],pron:PRONS[CFG.lang]});
 const stateKey=lang=>`lughat_state_v9_${lang}`;
 const sessionKey=()=>`lughat_session_${CFG.lang}`;
 
 /* ============================================================
-   ♻️ ترقية تلقائية: نقل تقدّم الإنجليزية القديم بدون فقدان
+   ♻️ ترقية تلقائية: نقل تقدّم الإنجليزية القديم
    ============================================================ */
 (function migrateLegacy(){
   try{
@@ -526,15 +424,12 @@ function validLesson(L){
 }
 function sourceOf(lv){
   if(CFG.lang==='en'){
-    /* الإنجليزية: ملفاتك الخارجية أولاً ثم SEED_EN — كما كان */
     const ext=window['LESSONS_'+lv];
-    const src=Array.isArray(ext)&&ext.length?ext:SEED_EN[lv];
-    return src.map(adaptLesson);
+    return Array.isArray(ext)?ext.map(adaptLesson):[];
   }
   const code=CFG.lang.toUpperCase();
-  const ext=window['LESSONS_'+code+'_'+lv];      /* اختياري: fr-a1.js → LESSONS_FR_A1 */
-  const src=Array.isArray(ext)&&ext.length?ext:(SEED[CFG.lang][lv]||[]);
-  return src.map(adaptLesson);
+  const ext=window['LESSONS_'+code+'_'+lv];
+  return Array.isArray(ext)?ext.map(adaptLesson):[];
 }
 let ALL=[],WORDS=[],IPA_MAP={},seen=new Set();
 function rebuildContent(){
@@ -564,7 +459,7 @@ function sanitize(o){
   const d=def(), s={...d,...o,v:VER};
   s.xp=Math.max(0,+s.xp||0);
   s.hearts=Math.min(5,Math.max(0,+s.hearts||0));
-  s.done=(Array.isArray(s.done)?s.done:[]).filter(id=>seen.has(id));
+  s.done=(Array.isArray(s.done)?s.done:[]).filter(id=>!seen.size||seen.has(id));
   s.mistakes=Array.isArray(s.mistakes)?s.mistakes.slice(-50):[];
   s.srs=s.srs&&typeof s.srs==='object'?s.srs:{};
   s.certs=s.certs&&typeof s.certs==='object'?s.certs:{};
@@ -1487,7 +1382,7 @@ try{
 
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   const swCode=`
-    const CACHE='lughat-v4';
+    const CACHE='lughat-v5';
     self.addEventListener('install',e=>self.skipWaiting());
     self.addEventListener('activate',e=>e.waitUntil(
       caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())
