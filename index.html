@@ -77,7 +77,10 @@ button:disabled{cursor:not-allowed}
 .act{background:var(--s);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 6px;font-weight:700;font-size:13px;text-align:center}
 .act.pri{background:var(--prit);border-color:var(--pri);color:var(--pri)}
 .act.warn{background:var(--badt);border-color:var(--bad);color:var(--bad)}
-.act.lucky{background:linear-gradient(135deg,var(--sun),#e0912a);border-color:#c47d1e;color:#fff}
+.act.lucky{background:linear-gradient(135deg,var(--sun),#e0912a);border-color:#c47d1e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.act.lucky.low-xp{opacity:.82;border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.lucky-meter{width:100%;height:5px;background:rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lucky-meter i{display:block;height:100%;background:#fff;border-radius:999px;transition:width .25s ease}
 .act:disabled{opacity:.5}
 .card{background:var(--s);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
 .card h3{margin:0 0 10px;font-size:17px}
@@ -142,6 +145,7 @@ h1{font-size:21px;margin:0 0 16px}
 .bd{flex:none;background:var(--s);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:12px;font-weight:700;text-align:center}
 .bd i{display:block;font-style:normal;font-size:22px}.bd.off{opacity:.35;filter:grayscale(1)}
 .note{background:var(--badt);color:var(--bad);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;margin-bottom:12px}
+.note.ok{background:var(--okt);color:var(--ok)}
 .hint{color:var(--mute);font-size:13px;text-align:center;margin:0 0 12px;font-style:italic}
 .chart{display:flex;gap:6px;align-items:flex-end;height:100px;padding-top:10px}
 .chart > div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -372,6 +376,7 @@ const PRONS={
 const ORD=['A1','A2','B1','B2','C1'];
 const LV={A1:'مبتدئ A1',A2:'أساسي A2',B1:'متوسط B1',B2:'فوق المتوسط B2',C1:'متقدم C1'};
 const BADGES=[{em:'🌱',t:'البداية',n:1},{em:'🔥',t:'5 دروس',n:5},{em:'⚡',t:'10 دروس',n:10},{em:'💎',t:'200 XP',x:200},{em:'👑',t:'20 درساً',n:20},{em:'🎓',t:'شهادة',c:1}];
+const LUCKY_HEART_COST=25;
 
 const LANG_CFG=()=>({...LANGS[CFG.lang],placement:PLACEMENTS[CFG.lang],pron:PRONS[CFG.lang]});
 const stateKey=lang=>`lughat_state_v9_${lang}`;
@@ -450,7 +455,7 @@ rebuildContent();
    ============================================================ */
 const VER=9, HEART_MS=20*60*1000, GOAL=50;
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-const def=()=>({v:VER,xp:0,hearts:5,heartsAt:Date.now(),streak:0,lastDay:null,xpDay:{d:today(),v:0},xpHistory:{},done:[],mistakes:[],srs:{},_paid:{},activeLv:'A1',recLv:null,voice:'',pron:(PRONS[CFG.lang]||PRONS.en)[0],certs:{},name:'',chat:[{r:'bot',t:'اكتب جملة بلغة التعلّم وسأراجع بنيتها.'}]});
+const def=()=>({v:VER,xp:0,hearts:5,heartsAt:Date.now(),streak:0,lastDay:null,xpDay:{d:today(),v:0},xpHistory:{},done:[],mistakes:[],srs:{},_paid:{},luckyHeartDay:null,activeLv:'A1',recLv:null,voice:'',pron:(PRONS[CFG.lang]||PRONS.en)[0],certs:{},name:'',chat:[{r:'bot',t:'اكتب جملة بلغة التعلّم وسأراجع بنيتها.'}]});
 function load(){
   try{const o=JSON.parse(localStorage.getItem(stateKey(CFG.lang))||'null');return o&&typeof o==='object'?sanitize(o):def()}
   catch(e){return def()}
@@ -459,6 +464,7 @@ function sanitize(o){
   const d=def(), s={...d,...o,v:VER};
   s.xp=Math.max(0,+s.xp||0);
   s.hearts=Math.min(5,Math.max(0,+s.hearts||0));
+  s.luckyHeartDay=typeof s.luckyHeartDay==='number'?s.luckyHeartDay:null;
   s.done=(Array.isArray(s.done)?s.done:[]).filter(id=>!seen.size||seen.has(id));
   s.mistakes=Array.isArray(s.mistakes)?s.mistakes.slice(-50):[];
   s.srs=s.srs&&typeof s.srs==='object'?s.srs:{};
@@ -667,7 +673,7 @@ const AUDIO_CTX={
    محرك الدروس
    ============================================================ */
 let view='home',lesson=null,steps=[],idx=0,sel=null,checked=false,right=false,fb='',
-    chips=[],typed='',place={i:0,score:0,done:false},pr=null,rec=null,msg='';
+    chips=[],typed='',place={i:0,score:0,done:false},pr=null,rec=null,msg='',msgType='warn';
 let certLv=null,certJustEarned=null;
 
 const stepKey=s=>s.word||s.expected||s.en||s.q;
@@ -735,8 +741,8 @@ function checkNewBadges(before){
 
 function begin(L,st){
   regen();
-  if(S.hearts<=0){msg='نفدت قلوبك. يعود قلب جديد كل 20 دقيقة.';return render()}
-  msg='';lesson=L;steps=st;idx=0;view='lesson';certJustEarned=null;
+  if(S.hearts<=0){msgType='warn';msg='نفدت قلوبك. يعود قلب جديد كل 20 دقيقة.';return render()}
+  msg='';msgType='warn';lesson={...L,lastLuckyBonusXP:0};steps=st;idx=0;view='lesson';certJustEarned=null;
   resetStep();speakStep();save();saveSession();render();
 }
 function speakStep(){const s=steps[idx];if(s&&!(s.type==='type'&&s.displayAr)&&!s.dictate)speak(s.word||s.en||s.expected)}
@@ -789,8 +795,14 @@ function next(){
   if(idx+1<steps.length){idx++;resetStep();speakStep();saveSession();return render()}
   const before=snapshotBadges();
   const rev=lesson.id.startsWith('review');
+  let luckyBonusXP=0;
   if(!rev&&!S.done.includes(lesson.id)){S.done.push(lesson.id);addXP(25)}
   else if(rev)addXP(20);
+  if(lesson.luckyBonus){
+    luckyBonusXP=5+Math.floor(Math.random()*11);
+    addXP(luckyBonusXP);
+  }
+  lesson.lastLuckyBonusXP=luckyBonusXP;
   touchStreak();
   if(!rev&&lesson.lv){
     const lvLessons=ALL.filter(l=>l.lv===lesson.lv);
@@ -806,7 +818,7 @@ function next(){
 }
 function home(){
   if(rec)try{rec.stop()}catch(e){}
-  rec=null;view='home';lesson=null;steps=[];idx=0;resetStep();msg='';
+  rec=null;view='home';lesson=null;steps=[];idx=0;resetStep();msg='';msgType='warn';
   certLv=null;certJustEarned=null;
   try{localStorage.removeItem(sessionKey())}catch(e){}
   save();render();
@@ -882,6 +894,16 @@ function vHome(){
   const session=loadSession();
   const resumeBtn=session?`<button class="act pri" data-a="resume">▶ استئناف الدرس</button>`:'';
 
+  const canLuckyHeart=S.hearts<5&&S.luckyHeartDay!==today();
+  const insufficientXp=canLuckyHeart&&S.xp<LUCKY_HEART_COST;
+  const needXp=Math.max(0,LUCKY_HEART_COST-S.xp);
+  const xpPct=Math.min(100,Math.round((S.xp/LUCKY_HEART_COST)*100));
+  const luckyLabel=insufficientXp
+    ?`🎲 جرّب حظك (باقي ${needXp} XP)`
+    :canLuckyHeart
+      ?`🎲 جرّب حظك (-${LUCKY_HEART_COST} XP)`
+      :'🎲 جرّب حظك';
+
   const hist=S.xpHistory||{};
   const days=Array.from({length:7},(_,i)=>today()-6+i);
   const maxXP=Math.max(10,...days.map(d=>hist[d]||0));
@@ -912,14 +934,17 @@ function vHome(){
   <div class="toolbar" style="grid-template-columns:repeat(5,1fr);gap:6px">
     ${Object.entries(LANGS).map(([code,m])=>`<button class="act ${CFG.lang===code?'pri':''}" data-a="lang" data-v="${code}" aria-label="${esc(m.ar)}" style="padding:8px 4px;font-size:12px;line-height:1.5">${m.flag}<br>${esc(m.short)}</button>`).join('')}
   </div>
-  ${msg?`<div class="note">${esc(msg)}</div>`:''}
+  ${msg?`<div class="note ${msgType==='ok'?'ok':''}">${esc(msg)}</div>`:''}
   <div class="toolbar">
     <button class="act pri" data-a="place">🎯 تحديد المستوى</button>
     <button class="act ${due?'pri':''}" ${due?'data-a="srs"':'disabled'}>🧠 مراجعة (${due})</button>
     <button class="act ${S.mistakes.length?'warn':''}" ${S.mistakes.length?'data-a="review"':'disabled'}>🔁 أخطاء (${S.mistakes.length})</button>
   </div>
   <div class="toolbar" style="grid-template-columns:repeat(2,1fr)">
-    <button class="act lucky" data-a="lucky">🎲 جرّب حظك</button>
+    <button class="act lucky ${insufficientXp?'low-xp':''}" data-a="lucky" title="${insufficientXp?`تحتاج ${LUCKY_HEART_COST} XP لاستعادة قلب (باقي ${needXp} XP)`:'جرّب حظك'}" aria-label="${luckyLabel}">
+      <span>${luckyLabel}</span>
+      ${insufficientXp?`<span class="lucky-meter" aria-hidden="true"><i style="width:${xpPct}%"></i></span>`:''}
+    </button>
     ${resumeBtn?resumeBtn:`<button class="act" data-a="wotdsay">🔊 كلمة اليوم</button>`}
   </div>
   <div class="banner">
@@ -1063,6 +1088,12 @@ function vPlace(){
 }
 
 function vResult(){
+  const bonusCard=lesson&&lesson.lastLuckyBonusXP?`
+    <div class="card" style="text-align:center;border-color:var(--ok)">
+      <div style="font-size:36px;line-height:1">🎲</div>
+      <h3 style="color:var(--ok);margin:6px 0 2px">مكافأة حظ: +${esc(lesson.lastLuckyBonusXP)} XP</h3>
+      <p style="color:var(--mute);font-size:13px;margin:0">إضافة عشوائية لإكمالك درس «جرّب حظك»</p>
+    </div>`:'';
   const certCard=certJustEarned?`
     <div class="card" style="text-align:center;border-color:var(--sun)">
       <div style="font-size:56px;line-height:1">🎓</div>
@@ -1078,6 +1109,7 @@ function vResult(){
       <div><b>${streakNow()}</b>أيام متتالية</div>
       <div><b>${S.mistakes.length}</b>أخطاء متبقية</div>
     </div>
+    ${bonusCard}
     ${certCard}
     <button class="go" data-a="home">العودة إلى المسار</button>
   </div>`;
@@ -1184,7 +1216,7 @@ const A={
     pickVoice();
     view='home';lesson=null;steps=[];idx=0;resetStep();
     place={i:0,score:0,done:false};
-    certLv=null;certJustEarned=null;msg='';
+    certLv=null;certJustEarned=null;msg='';msgType='warn';
     save();
     render();
   },
@@ -1199,11 +1231,30 @@ const A={
     begin({id:'review-s',t:'مراجعة المفردات'},d.map(([en,r])=>vocabStep(en,r.ar)));
   },
   lucky(){
+    regen();
+    const d=today();
+    if(S.hearts<5&&S.luckyHeartDay!==d){
+      if(S.xp>=LUCKY_HEART_COST){
+        S.xp-=LUCKY_HEART_COST;
+        if(S.xpDay.d===d)S.xpDay.v=Math.max(0,S.xpDay.v-LUCKY_HEART_COST);
+        S.hearts=Math.min(5,S.hearts+1);
+        S.luckyHeartDay=d;
+        if(S.hearts>=5)S.heartsAt=Date.now();
+        AUDIO_CTX.correct();
+        haptic(15);
+        msgType='ok';
+        msg=`حظ سعيد! استبدلت ${LUCKY_HEART_COST} XP واستعدت ❤️ قلباً واحداً.`;
+        save();
+        return render();
+      }
+      msgType='warn';
+      msg=`تحتاج إلى ${LUCKY_HEART_COST} XP لاستعادة قلب من «جرّب حظك».`;
+    }
     const und=ALL.filter(l=>!S.done.includes(l.id));
     const pool=und.length?und:ALL;
-    if(!pool.length){msg='لا توجد دروس متاحة';return render()}
+    if(!pool.length){return render()}
     const L=pool[Math.floor(Math.random()*pool.length)];
-    begin(L,buildSteps(L));
+    begin({...L,luckyBonus:true},buildSteps(L));
   },
   wotdsay(){const w=wordOfDay();if(w&&w[0]&&w[0]!=='—')speak(w[0])},
   place(){place={i:0,score:0,done:false};sel=null;view='place';render()},
@@ -1253,7 +1304,7 @@ const A={
     if(!installPrompt)return;
     installPrompt.prompt();
     installPrompt.userChoice.then(r=>{
-      if(r.outcome==='accepted') msg='تم التثبيت! تجده على شاشتك الرئيسية.';
+      if(r.outcome==='accepted'){msgType='ok';msg='تم التثبيت! تجده على شاشتك الرئيسية.';}
       installPrompt=null;render();
     });
   }
@@ -1272,7 +1323,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='imp'){
     const f=e.target.files[0];if(!f||f.size>1e6)return;
     const r=new FileReader();
-    r.onload=()=>{try{S=sanitize(JSON.parse(r.result));save();msg='تم استيراد التقدم.'}catch(x){msg='ملف غير صالح.'}render()};
+    r.onload=()=>{try{S=sanitize(JSON.parse(r.result));save();msgType='ok';msg='تم استيراد التقدم.'}catch(x){msgType='warn';msg='ملف غير صالح.'}render()};
     r.readAsText(f);
   }
 });
