@@ -132,10 +132,14 @@ h1{font-size:21px;margin:0 0 16px}
 .go{width:100%;border:0;border-radius:14px;padding:14px;font-size:18px;font-weight:800;background:var(--pri);color:var(--on);box-shadow:0 4px 0 var(--prid)}
 .go:disabled{background:var(--line);color:var(--mute);box-shadow:none}
 .foot.bad .go{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 65%,#000)}
-.res{text-align:center;padding-top:24px}.res .em{font-size:64px}
-.rs{display:flex;gap:10px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.res{text-align:center;padding-top:16px}.res .em{font-size:60px}
+.rs{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}
 .rs div{background:var(--s);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-size:13px;color:var(--mute)}
 .rs b{display:block;font-size:22px;color:var(--ink)}
+.lv-grid{display:grid;gap:8px;margin:14px 0 18px;text-align:right}
+.lv-row{background:var(--s);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.lv-row .top-r{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:5px}
+.tag-lv{display:inline-block;background:var(--prit);color:var(--pri);font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;margin-bottom:8px}
 .ti{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 14px;font:600 16px Cairo,sans-serif;background:var(--s);color:var(--ink);cursor:text}
 .pass{background:var(--prit);border-radius:14px;padding:12px 14px;margin-bottom:14px;line-height:1.8;font-size:17px}
 .msg{padding:9px 13px;border-radius:14px;margin-bottom:8px;line-height:1.7;font-size:14px;max-width:92%}
@@ -186,7 +190,7 @@ h1{font-size:21px;margin:0 0 16px}
 <body>
 <div id="app"></div>
 
-<!-- الإنجليزية (ملفاتك كما هي) -->
+<!-- الإنجليزية -->
 <script src="a1.js"></script>
 <script src="a2.js"></script>
 <script src="b1.js"></script>
@@ -254,106 +258,108 @@ if(CFG.sound===undefined)CFG.sound=true;
 const saveCFG=()=>{try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG))}catch(e){}};
 
 /* ============================================================
-   🎯 اختبار تحديد المستوى (الإنجليزية 25 سؤالاً + 15 لكل لغة)
+   🎯 اختبار تحديد المستوى المطوّر (موسوم حسب CEFR والمهارة + تكيّفي)
    ============================================================ */
+const qItem=(lv,skill,q,o,a,audio,passage)=>({lv,skill,q,o,a,audio:audio||null,passage:passage||null});
+
 const PLACEMENT_EN=[
-  {q:'She ___ a student.',o:['am','is','are','be'],a:'is'},
-  {q:'I ___ coffee every morning.',o:['drink','drinks','drinking','drank'],a:'drink'},
-  {q:'They ___ my parents.',o:['are','is','am','be'],a:'are'},
-  {q:'This is ___ apple.',o:['a','an','the','—'],a:'an'},
-  {q:'He ___ to school every day.',o:['go','goes','going','gone'],a:'goes'},
-  {q:'Yesterday we ___ to the museum.',o:['go','went','going','gone'],a:'went'},
-  {q:'She ___ TV when I called.',o:['watches','watched','was watching','is watching'],a:'was watching'},
-  {q:'I have lived here ___ 2010.',o:['for','since','from','during'],a:'since'},
-  {q:"There isn't ___ milk in the fridge.",o:['some','any','many','a'],a:'any'},
-  {q:'This book is ___ than that one.',o:['good','well','better','best'],a:'better'},
-  {q:'By the time we arrived, the meeting ___.',o:['had started','starts','has started','starting'],a:'had started'},
-  {q:'If I ___ rich, I would travel the world.',o:['am','was','were','be'],a:'were'},
-  {q:'She suggested ___ a short break.',o:['take','to take','taking','took'],a:'taking'},
-  {q:'The report ___ by the manager yesterday.',o:['wrote','was written','has written','is writing'],a:'was written'},
-  {q:"I'm looking forward to ___ you.",o:['see','seeing','saw','seen'],a:'seeing'},
-  {q:'___ the heavy rain, the match continued.',o:['Although','Despite','Whereas','Unless'],a:'Despite'},
-  {q:'Hardly ___ when the phone rang.',o:['I had sat down','had I sat down','I sat down','did I sat'],a:'had I sat down'},
-  {q:'I wish I ___ more attention in class.',o:['paid','had paid','pay','have paid'],a:'had paid'},
-  {q:'The company is ___ a new product next month.',o:['launch','launched','launching','to launch'],a:'launching'},
-  {q:"She's used to ___ up early.",o:['wake','waking','woke','woken'],a:'waking'},
-  {q:'Correlation does not imply ___.',o:['causation','hypothesis','allocation','nuance'],a:'causation'},
-  {q:'The proposal was met with ___ enthusiasm.',o:['lukewarm','feeble','vulnerable','abrupt'],a:'lukewarm'},
-  {q:'He was ___ to admit his mistake.',o:['reluctant','redundant','relentless','resilient'],a:'reluctant'},
-  {q:'The findings ___ previous research.',o:['corroborate','deteriorate','proliferate','exacerbate'],a:'corroborate'},
-  {q:"It's ___ that she will win the election.",o:['unlikely','unlike','likeness','likely'],a:'unlikely'}
+  qItem('A1','grammar','She ___ a student.',['am','is','are','be'],'is'),
+  qItem('A1','grammar','They ___ my parents.',['are','is','am','be'],'are'),
+  qItem('A1','grammar','This is ___ apple.',['a','an','the','—'],'an'),
+  qItem('A1','listen','استمع واختر الكلمة المناسبة',['breakfast','library','umbrella','airport'],'breakfast','breakfast'),
+  qItem('A2','grammar','I ___ coffee every morning.',['drink','drinks','drinking','drank'],'drink'),
+  qItem('A2','grammar','He ___ to school every day.',['go','goes','going','gone'],'goes'),
+  qItem('A2','grammar','Yesterday we ___ to the museum.',['go','went','going','gone'],'went'),
+  qItem('A2','grammar',"There isn't ___ milk in the fridge.",['some','any','many','a'],'any'),
+  qItem('B1','grammar','She ___ TV when I called.',['watches','watched','was watching','is watching'],'was watching'),
+  qItem('B1','grammar','I have lived here ___ 2010.',['for','since','from','during'],'since'),
+  qItem('B1','grammar','This book is ___ than that one.',['good','well','better','best'],'better'),
+  qItem('B1','reading','The train was delayed by 20 minutes, so we missed the first session. What happened?',['We arrived early','We missed the start','The train was cancelled','We took a taxi'],'We missed the start',null,'The train was delayed by 20 minutes, so we missed the first session.'),
+  qItem('B2','grammar','By the time we arrived, the meeting ___.',['had started','starts','has started','starting'],'had started'),
+  qItem('B2','grammar','If I ___ rich, I would travel the world.',['am','was','were','be'],'were'),
+  qItem('B2','grammar','She suggested ___ a short break.',['take','to take','taking','took'],'taking'),
+  qItem('B2','grammar','The report ___ by the manager yesterday.',['wrote','was written','has written','is writing'],'was written'),
+  qItem('B2','grammar',"I'm looking forward to ___ you.",['see','seeing','saw','seen'],'seeing'),
+  qItem('B2','grammar','___ the heavy rain, the match continued.',['Although','Despite','Whereas','Unless'],'Despite'),
+  qItem('C1','grammar','Hardly ___ when the phone rang.',['I had sat down','had I sat down','I sat down','did I sat'],'had I sat down'),
+  qItem('C1','grammar','I wish I ___ more attention in class.',['paid','had paid','pay','have paid'],'had paid'),
+  qItem('C1','grammar','The company is ___ a new product next month.',['launch','launched','launching','to launch'],'launching'),
+  qItem('C1','grammar',"She's used to ___ up early.",['wake','waking','woke','woken'],'waking'),
+  qItem('C1','vocab','Correlation does not imply ___.',['causation','hypothesis','allocation','nuance'],'causation'),
+  qItem('C1','vocab','The proposal was met with ___ enthusiasm.',['lukewarm','feeble','vulnerable','abrupt'],'lukewarm'),
+  qItem('C1','vocab','The findings ___ previous research.',['corroborate','deteriorate','proliferate','exacerbate'],'corroborate')
 ];
 
 const PLACEMENT_FR=[
- {q:'Je ___ étudiant.',o:['suis','es','est','sont'],a:'suis'},
- {q:'Tu ___ français ?',o:['parle','parles','parlent','parler'],a:'parles'},
- {q:"C'est ___ pomme.",o:['un','une','des','de'],a:'une'},
- {q:'Hier, nous ___ au musée.',o:['sommes allés','allons','irons','allions'],a:'sommes allés'},
- {q:"Il n'y a pas ___ lait dans le frigo.",o:['de','du','le','un'],a:'de'},
- {q:"Ce livre est ___ que l'autre.",o:['meilleur','bon','bien','mieux'],a:'meilleur'},
- {q:'Quand nous sommes arrivés, la réunion ___.',o:['avait commencé','commence','commencera','commençait'],a:'avait commencé'},
- {q:"Si j'___ riche, je voyagerais.",o:['étais','serais','suis','serai'],a:'étais'},
- {q:'Le rapport ___ par le directeur.',o:['a été écrit','a écrit','écrit','est écrire'],a:'a été écrit'},
- {q:'___ la pluie, nous avons joué dehors.',o:['Malgré','Bien que','Parce que','Alors que'],a:'Malgré'},
- {q:'À peine ___ que le téléphone a sonné.',o:['étais-je assis',"je m'étais assis","j'étais assis",'me suis-je assis'],a:'étais-je assis'},
- {q:"Je regrette qu'il ne ___ pas venu.",o:['soit','est','était','sera'],a:'soit'},
- {q:'Elle est habituée à ___ tôt.',o:['se lever','se lève','se levait','lever'],a:'se lever'},
- {q:"La corrélation n'implique pas la ___.",o:['causalité','hypothèse','allocation','nuance'],a:'causalité'},
- {q:'La proposition a été accueillie avec un enthousiasme ___.',o:['tiède','faible','vulnérable','brusque'],a:'tiède'}
+  qItem('A1','grammar','Je ___ étudiant.',['suis','es','est','sont'],'suis'),
+  qItem('A1','grammar',"C'est ___ pomme.",['un','une','des','de'],'une'),
+  qItem('A1','listen','استمع واختر الكلمة المناسبة',['gare','bibliothèque','parapluie','petit-déjeuner'],'gare','gare'),
+  qItem('A2','grammar','Tu ___ français.',['parle','parles','parlent','parler'],'parles'),
+  qItem('A2','grammar','Hier, nous ___ au musée.',['sommes allés','allons','irons','allions'],'sommes allés'),
+  qItem('A2','grammar',"Il n'y a pas ___ lait dans le frigo.",['de','du','le','un'],'de'),
+  qItem('B1','grammar',"Ce livre est ___ que l'autre.",['meilleur','bon','bien','mieux'],'meilleur'),
+  qItem('B1','grammar','Quand nous sommes arrivés, la réunion ___.',['avait commencé','commence','commencera','commençait'],'avait commencé'),
+  qItem('B1','reading','Le train a eu vingt minutes de retard, nous avons donc raté le début.',['Nous sommes arrivés tôt','Nous avons raté le début','Le train est annulé','Nous avons pris le métro'],'Nous avons raté le début',null,'Le train a eu vingt minutes de retard, nous avons donc raté le début.'),
+  qItem('B2','grammar',"Si j'___ riche, je voyagerais.",['étais','serais','suis','serai'],'étais'),
+  qItem('B2','grammar','Le rapport ___ par le directeur.',['a été écrit','a écrit','écrit','est écrire'],'a été écrit'),
+  qItem('B2','grammar','___ la pluie, nous avons joué dehors.',['Malgré','Bien que','Parce que','Alors que'],'Malgré'),
+  qItem('C1','grammar','À peine ___ que le téléphone a sonné.',['étais-je assis',"je m'étais assis","j'étais assis",'me suis-je assis'],'étais-je assis'),
+  qItem('C1','grammar',"Je regrette qu'il ne ___ pas venu.",['soit','est','était','sera'],'soit'),
+  qItem('C1','vocab',"La corrélation n'implique pas la ___.",['causalité','hypothèse','allocation','nuance'],'causalité')
 ];
 
 const PLACEMENT_ES=[
- {q:'Yo ___ estudiante.',o:['soy','eres','es','son'],a:'soy'},
- {q:'Tú ___ español.',o:['hablas','habla','hablan','hablar'],a:'hablas'},
- {q:'Es ___ manzana.',o:['una','un','unos','el'],a:'una'},
- {q:'Ayer ___ al museo.',o:['fuimos','vamos','iremos','íbamos'],a:'fuimos'},
- {q:'No ___ leche en la nevera.',o:['hay','es','está','tiene'],a:'hay'},
- {q:'Este libro es ___ que el otro.',o:['mejor','bueno','bien','más bueno'],a:'mejor'},
- {q:'Cuando llegamos, la reunión ya ___.',o:['había empezado','empieza','empezará','empezaba'],a:'había empezado'},
- {q:'Si ___ rico, viajaría por el mundo.',o:['fuera','soy','seré','sería'],a:'fuera'},
- {q:'El informe ___ por el director.',o:['fue escrito','escribió','ha escrito','es escribir'],a:'fue escrito'},
- {q:'___ la lluvia, jugamos fuera.',o:['A pesar de','Aunque','Porque','Mientras'],a:'A pesar de'},
- {q:'No creo que ___ capaz de hacerlo.',o:['sea','es','será','sería'],a:'sea'},
- {q:'Ojalá ___ más atención en clase.',o:['hubiera prestado','presto','presté','prestaría'],a:'hubiera prestado'},
- {q:'Está acostumbrada a ___ temprano.',o:['levantarse','se levanta','se levantaba','levantar'],a:'levantarse'},
- {q:'La correlación no implica ___.',o:['causalidad','hipótesis','asignación','matiz'],a:'causalidad'},
- {q:'La propuesta fue recibida con un entusiasmo ___.',o:['tibio','débil','vulnerable','brusco'],a:'tibio'}
+  qItem('A1','grammar','Yo ___ estudiante.',['soy','eres','es','son'],'soy'),
+  qItem('A1','grammar','Es ___ manzana.',['una','un','unos','el'],'una'),
+  qItem('A1','listen','استمع واختر الكلمة المناسبة',['estación','biblioteca','paraguas','desayuno'],'estación','estación'),
+  qItem('A2','grammar','Tú ___ español.',['hablas','habla','hablan','hablar'],'hablas'),
+  qItem('A2','grammar','Ayer ___ al museo.',['fuimos','vamos','iremos','íbamos'],'fuimos'),
+  qItem('A2','grammar','No ___ leche en la nevera.',['hay','es','está','tiene'],'hay'),
+  qItem('B1','grammar','Este libro es ___ que el otro.',['mejor','bueno','bien','más bueno'],'mejor'),
+  qItem('B1','grammar','Cuando llegamos, la reunión ya ___.',['había empezado','empieza','empezará','empezaba'],'había empezado'),
+  qItem('B1','reading','El tren llegó veinte minutos tarde y perdimos el comienzo.',['Llegamos antes','Perdimos el comienzo','Se canceló el tren','Fuimos en barco'],'Perdimos el comienzo',null,'El tren llegó veinte minutos tarde y perdimos el comienzo.'),
+  qItem('B2','grammar','Si ___ rico, viajaría por el mundo.',['fuera','soy','seré','sería'],'fuera'),
+  qItem('B2','grammar','El informe ___ por el director.',['fue escrito','escribió','ha escrito','es escribir'],'fue escrito'),
+  qItem('B2','grammar','___ la lluvia, jugamos fuera.',['A pesar de','Aunque','Porque','Mientras'],'A pesar de'),
+  qItem('C1','grammar','No creo que ___ capaz de hacerlo.',['sea','es','será','sería'],'sea'),
+  qItem('C1','grammar','Ojalá ___ más atención en clase.',['hubiera prestado','presto','presté','prestaría'],'hubiera prestado'),
+  qItem('C1','vocab','La correlación no implica ___.',['causalidad','hipótesis','asignación','matiz'],'causalidad')
 ];
 
 const PLACEMENT_DE=[
- {q:'Ich ___ Student.',o:['bin','bist','ist','sind'],a:'bin'},
- {q:'Du ___ Deutsch.',o:['sprichst','spricht','sprechen','sprachst'],a:'sprichst'},
- {q:'Das ist ___ Apfel.',o:['ein','eine','einen','einem'],a:'ein'},
- {q:'Gestern ___ wir ins Museum gegangen.',o:['sind','haben','werden','waren'],a:'sind'},
- {q:'Es gibt ___ Milch im Kühlschrank.',o:['keine','kein','nicht','nichts'],a:'keine'},
- {q:'Dieses Buch ist ___ als das andere.',o:['besser','gut','wohl','am besten'],a:'besser'},
- {q:'Als wir ankamen, ___ die Besprechung schon begonnen.',o:['hatte','hat','wird','war'],a:'hatte'},
- {q:'Wenn ich reich ___, würde ich die Welt bereisen.',o:['wäre','bin','werde','sein'],a:'wäre'},
- {q:'Der Bericht ___ vom Manager geschrieben.',o:['wurde','hat','war','ist'],a:'wurde'},
- {q:'___ des Regens spielten wir draußen.',o:['Trotz','Obwohl','Weil','Während'],a:'Trotz'},
- {q:'Kaum ___, klingelte das Telefon.',o:['hatte ich Platz genommen','ich hatte Platz genommen','nahm ich Platz','habe ich Platz genommen'],a:'hatte ich Platz genommen'},
- {q:'Ich wünschte, ich ___ mehr aufgepasst.',o:['hätte','habe','hatte','würde'],a:'hätte'},
- {q:'Sie ist daran gewöhnt, früh ___.',o:['aufzustehen','aufsteht','aufstand','aufstehen'],a:'aufzustehen'},
- {q:'Korrelation impliziert keine ___.',o:['Kausalität','Hypothese','Allokation','Nuance'],a:'Kausalität'},
- {q:'Der Vorschlag wurde mit ___ Begeisterung aufgenommen.',o:['lauwarmer','schwacher','verletzlicher','abrupter'],a:'lauwarmer'}
+  qItem('A1','grammar','Ich ___ Student.',['bin','bist','ist','sind'],'bin'),
+  qItem('A1','grammar','Das ist ___ Apfel.',['ein','eine','einen','einem'],'ein'),
+  qItem('A1','listen','استمع واختر الكلمة المناسبة',['Bahnhof','Bibliothek','Regenschirm','Frühstück'],'Bahnhof','Bahnhof'),
+  qItem('A2','grammar','Du ___ Deutsch.',['sprichst','spricht','sprechen','sprachst'],'sprichst'),
+  qItem('A2','grammar','Gestern ___ wir ins Museum gegangen.',['sind','haben','werden','waren'],'sind'),
+  qItem('A2','grammar','Es gibt ___ Milch im Kühlschrank.',['keine','kein','nicht','nichts'],'keine'),
+  qItem('B1','grammar','Dieses Buch ist ___ als das andere.',['besser','gut','wohl','am besten'],'besser'),
+  qItem('B1','grammar','Als wir ankamen, ___ die Besprechung schon begonnen.',['hatte','hat','wird','war'],'hatte'),
+  qItem('B1','reading','Der Zug hatte zwanzig Minuten Verspätung, daher verpassten wir den Anfang.',['Wir kamen zu früh','Wir verpassten den Anfang','Der Zug fiel aus','Wir nahmen ein Taxi'],'Wir verpassten den Anfang',null,'Der Zug hatte zwanzig Minuten Verspätung, daher verpassten wir den Anfang.'),
+  qItem('B2','grammar','Wenn ich reich ___, würde ich die Welt bereisen.',['wäre','bin','werde','sein'],'wäre'),
+  qItem('B2','grammar','Der Bericht ___ vom Manager geschrieben.',['wurde','hat','war','ist'],'wurde'),
+  qItem('B2','grammar','___ des Regens spielten wir draußen.',['Trotz','Obwohl','Weil','Während'],'Trotz'),
+  qItem('C1','grammar','Kaum ___, klingelte das Telefon.',['hatte ich Platz genommen','ich hatte Platz genommen','nahm ich Platz','habe ich Platz genommen'],'hatte ich Platz genommen'),
+  qItem('C1','grammar','Ich wünschte, ich ___ mehr aufgepasst.',['hätte','habe','hatte','würde'],'hätte'),
+  qItem('C1','vocab','Korrelation impliziert keine ___.',['Kausalität','Hypothese','Allokation','Nuance'],'Kausalität')
 ];
 
 const PLACEMENT_IT=[
- {q:'Io ___ studente.',o:['sono','sei','è','siamo'],a:'sono'},
- {q:'Tu ___ italiano.',o:['parli','parla','parlano','parlare'],a:'parli'},
- {q:'È ___ mela.',o:['una','un','uno','il'],a:'una'},
- {q:'Ieri ___ al museo.',o:['siamo andati','andiamo','andremo','andavamo'],a:'siamo andati'},
- {q:"Non ___ latte in frigo.",o:["c'è",'è','sta','ha'],a:"c'è"},
- {q:"Questo libro è ___ dell'altro.",o:['migliore','buono','bene','meglio'],a:'migliore'},
- {q:'Quando siamo arrivati, la riunione ___.',o:['era già iniziata','inizia','inizierà','iniziava'],a:'era già iniziata'},
- {q:'Se ___ ricco, viaggerei per il mondo.',o:['fossi','sono','sarò','sarei'],a:'fossi'},
- {q:'Il rapporto ___ dal direttore.',o:['è stato scritto','ha scritto','è scrivere','scrive'],a:'è stato scritto'},
- {q:'___ la pioggia, abbiamo giocato fuori.',o:['Nonostante','Sebbene','Perché','Mentre'],a:'Nonostante'},
- {q:'Appena ___, squillò il telefono.',o:['mi ero seduto','mi sono seduto','mi siedo','mi siederò'],a:'mi ero seduto'},
- {q:'Vorrei che tu ___ più attento.',o:['fossi','sei','sarai','saresti'],a:'fossi'},
- {q:'È abituata a ___ presto.',o:['alzarsi','si alza','si alzava','alzare'],a:'alzarsi'},
- {q:'La correlazione non implica la ___.',o:['causalità','ipotesi','allocazione','sfumatura'],a:'causalità'},
- {q:'La proposta è stata accolta con un entusiasmo ___.',o:['tiepido','debole','vulnerabile','brusco'],a:'tiepido'}
+  qItem('A1','grammar','Io ___ studente.',['sono','sei','è','siamo'],'sono'),
+  qItem('A1','grammar','È ___ mela.',['una','un','uno','il'],'una'),
+  qItem('A1','listen','استمع واختر الكلمة المناسبة',['stazione','biblioteca','ombrello','colazione'],'stazione','stazione'),
+  qItem('A2','grammar','Tu ___ italiano.',['parli','parla','parlano','parlare'],'parli'),
+  qItem('A2','grammar','Ieri ___ al museo.',['siamo andati','andiamo','andremo','andavamo'],'siamo andati'),
+  qItem('A2','grammar','Non ___ latte in frigo.',["c'è",'è','sta','ha'],"c'è"),
+  qItem('B1','grammar',"Questo libro è ___ dell'altro.",['migliore','buono','bene','meglio'],'migliore'),
+  qItem('B1','grammar','Quando siamo arrivati, la riunione ___.',['era già iniziata','inizia','inizierà','iniziava'],'era già iniziata'),
+  qItem('B1','reading','Il treno era in ritardo di venti minuti, così abbiamo perso l’inizio.',['Siamo arrivati presto','Abbiamo perso l’inizio','Il treno è stato cancellato','Abbiamo preso il tram'],'Abbiamo perso l’inizio',null,'Il treno era in ritardo di venti minuti, così abbiamo perso l’inizio.'),
+  qItem('B2','grammar','Se ___ ricco, viaggerei per il mondo.',['fossi','sono','sarò','sarei'],'fossi'),
+  qItem('B2','grammar','Il rapporto ___ dal direttore.',['è stato scritto','ha scritto','è scrivere','scrive'],'è stato scritto'),
+  qItem('B2','grammar','___ la pioggia, abbiamo giocato fuori.',['Nonostante','Sebbene','Perché','Mentre'],'Nonostante'),
+  qItem('C1','grammar','Appena ___, squillò il telefono.',['mi ero seduto','mi sono seduto','mi siedo','mi siederò'],'mi ero seduto'),
+  qItem('C1','grammar','Vorrei che tu ___ più attento.',['fossi','sei','sarai','saresti'],'fossi'),
+  qItem('C1','vocab','La correlazione non implica la ___.',['causalità','ipotesi','allocazione','sfumatura'],'causalità')
 ];
 
 const PLACEMENTS={en:PLACEMENT_EN,fr:PLACEMENT_FR,es:PLACEMENT_ES,de:PLACEMENT_DE,it:PLACEMENT_IT};
@@ -377,6 +383,7 @@ const ORD=['A1','A2','B1','B2','C1'];
 const LV={A1:'مبتدئ A1',A2:'أساسي A2',B1:'متوسط B1',B2:'فوق المتوسط B2',C1:'متقدم C1'};
 const BADGES=[{em:'🌱',t:'البداية',n:1},{em:'🔥',t:'5 دروس',n:5},{em:'⚡',t:'10 دروس',n:10},{em:'💎',t:'200 XP',x:200},{em:'👑',t:'20 درساً',n:20},{em:'🎓',t:'شهادة',c:1}];
 const LUCKY_HEART_COST=25;
+const CAT_MAX_Q=12;
 
 const LANG_CFG=()=>({...LANGS[CFG.lang],placement:PLACEMENTS[CFG.lang],pron:PRONS[CFG.lang]});
 const stateKey=lang=>`lughat_state_v9_${lang}`;
@@ -455,7 +462,7 @@ rebuildContent();
    ============================================================ */
 const VER=9, HEART_MS=20*60*1000, GOAL=50;
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-const def=()=>({v:VER,xp:0,hearts:5,heartsAt:Date.now(),streak:0,lastDay:null,xpDay:{d:today(),v:0},xpHistory:{},done:[],mistakes:[],srs:{},_paid:{},luckyHeartDay:null,activeLv:'A1',recLv:null,voice:'',pron:(PRONS[CFG.lang]||PRONS.en)[0],certs:{},name:'',chat:[{r:'bot',t:'اكتب جملة بلغة التعلّم وسأراجع بنيتها.'}]});
+const def=()=>({v:VER,xp:0,hearts:5,heartsAt:Date.now(),streak:0,lastDay:null,xpDay:{d:today(),v:0},xpHistory:{},done:[],mistakes:[],srs:{},_paid:{},luckyHeartDay:null,activeLv:'A1',recLv:null,placementHistory:[],voice:'',pron:(PRONS[CFG.lang]||PRONS.en)[0],certs:{},name:'',chat:[{r:'bot',t:'اكتب جملة بلغة التعلّم وسأراجع بنيتها.'}]});
 function load(){
   try{const o=JSON.parse(localStorage.getItem(stateKey(CFG.lang))||'null');return o&&typeof o==='object'?sanitize(o):def()}
   catch(e){return def()}
@@ -471,10 +478,12 @@ function sanitize(o){
   s.certs=s.certs&&typeof s.certs==='object'?s.certs:{};
   s.xpHistory=s.xpHistory&&typeof s.xpHistory==='object'?s.xpHistory:{};
   s._paid=s._paid&&typeof s._paid==='object'?s._paid:{};
+  s.placementHistory=Array.isArray(s.placementHistory)?s.placementHistory.slice(-10):[];
   Object.keys(s.certs).forEach(k=>{if(!ORD.includes(k))delete s.certs[k]});
   s.name=typeof s.name==='string'?s.name.slice(0,40):'';
   s.chat=Array.isArray(s.chat)?s.chat.slice(-20):d.chat;
   if(!ORD.includes(s.activeLv))s.activeLv='A1';
+  if(s.recLv&&!ORD.includes(s.recLv))s.recLv=null;
   if(typeof s.pron!=='string'||!s.pron)s.pron=(PRONS[CFG.lang]||PRONS.en)[0];
   return s;
 }
@@ -554,7 +563,6 @@ function speak(t,r=.95){
 const spk=t=>`<span class="spk-wrap"><button class="spk" data-a="say" data-v="${esc(t)}" aria-label="استمع">🔊</button><button class="spk slow" data-a="say" data-v="${esc(t)}" data-r=".68" aria-label="استمع ببطء">🐢</button></span>`;
 
 const normL=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/[.,!?;:؟،¿¡]/g,'').replace(/\s+/g,' ').trim();
-const normEn=normL;
 const words=s=>normL(s).split(/\s+/).filter(Boolean);
 const tokenize=s=>String(s||'').trim().split(/\s+/).map(x=>x.replace(/^[¿¡]+/,'')).filter(x=>/[A-Za-zÀ-ÿ0-9]/.test(x));
 const normAr=x=>String(x||'').replace(/[،.,!?؟;:]/g,'').replace(/\s+/g,' ').trim();
@@ -670,10 +678,68 @@ const AUDIO_CTX={
 };
 
 /* ============================================================
+   محرك تحديد المستوى التكيّفي (CAT)
+   ============================================================ */
+function pickAdaptiveQuestion(pool, usedSet, curLvIdx, lastCorrect){
+  const unused=pool.map((q,i)=>({...q,i})).filter(x=>!usedSet.has(x.i));
+  if(!unused.length)return null;
+  let targetIdx=curLvIdx;
+  if(lastCorrect===true)targetIdx=Math.min(ORD.length-1,curLvIdx+1);
+  else if(lastCorrect===false)targetIdx=Math.max(0,curLvIdx-1);
+  for(let d=0;d<ORD.length;d++){
+    for(const dir of [0,1,-1]){
+      const candLv=ORD[targetIdx+d*dir];
+      if(!candLv)continue;
+      const match=unused.filter(x=>x.lv===candLv);
+      if(match.length){
+        const pick=match[Math.floor(Math.random()*match.length)];
+        return {...pick,opts:shuffle(pick.o)};
+      }
+    }
+  }
+  const pick=unused[0];
+  return {...pick,opts:shuffle(pick.o)};
+}
+function evaluatePlacement(answers){
+  const stats=Object.fromEntries(ORD.map(l=>[l,{ok:0,total:0}]));
+  for(const a of answers){
+    if(!stats[a.lv])continue;
+    stats[a.lv].total++;
+    if(a.ok)stats[a.lv].ok++;
+  }
+  let ceiling='A1';
+  for(const lv of ORD){
+    const s=stats[lv];
+    if(s.total>0&&s.ok/s.total>=0.65)ceiling=lv;
+    else break;
+  }
+  const total=answers.length, correct=answers.filter(a=>a.ok).length;
+  const ratio=total?correct/total:0;
+  const avgIdx=total?answers.reduce((acc,a)=>acc+ORD.indexOf(a.lv)+(a.ok?0.5:-0.5),0)/total:0;
+  const weightedLv=ORD[Math.max(0,Math.min(ORD.length-1,Math.round(avgIdx)))];
+  const recommended=ORD[Math.max(ORD.indexOf(ceiling),ORD.indexOf(weightedLv))];
+  const covered=ORD.filter(l=>stats[l].total>0).length;
+  const confidence=Math.min(98,Math.max(45,Math.round(covered/ORD.length*65+Math.abs(ratio-0.5)*50)));
+  return {recommended,ceiling,stats,total,correct,confidence};
+}
+function startPlacement(){
+  const pool=LANG_CFG().placement;
+  const used=new Set();
+  const curLvIdx=2; // B1
+  const q=pickAdaptiveQuestion(pool,used,curLvIdx,null);
+  if(q)used.add(q.i);
+  place={answers:[],cur:q,curLvIdx,used,done:false,report:null,xpAwarded:0};
+  sel=null;view='place';
+  if(q&&q.audio)speak(q.audio);
+  render();
+}
+
+/* ============================================================
    محرك الدروس
    ============================================================ */
 let view='home',lesson=null,steps=[],idx=0,sel=null,checked=false,right=false,fb='',
-    chips=[],typed='',place={i:0,score:0,done:false},pr=null,rec=null,msg='',msgType='warn';
+    chips=[],typed='',place={answers:[],cur:null,curLvIdx:2,used:new Set(),done:false,report:null,xpAwarded:0},
+    pr=null,rec=null,msg='',msgType='warn';
 let certLv=null,certJustEarned=null;
 
 const stepKey=s=>s.word||s.expected||s.en||s.q;
@@ -1065,26 +1131,45 @@ function vLesson(){
 }
 
 function vPlace(){
-  const P=LANG_CFG().placement, total=P.length;
-  if(place.done){
-    const lv=S.recLv,pct=Math.round(place.score/total*100);
+  const total=CAT_MAX_Q, curNum=Math.min(total,place.answers.length+1);
+  if(place.done&&place.report){
+    const r=place.report;
+    const rows=ORD.map(lv=>{
+      const s=r.stats[lv]||{ok:0,total:0};
+      const pct=s.total?Math.round(s.ok/s.total*100):0;
+      return `<div class="lv-row">
+        <div class="top-r"><span>${esc(LV[lv])}</span><span>${s.total?`${s.ok}/${s.total} (${pct}%)`:'لم يُختبر'}</span></div>
+        <div class="mbar"><i style="width:${pct}%"></i></div>
+      </div>`;
+    }).join('');
     return `<div class="res"><div class="em">🎯</div>
-      <h1>مستواك المرشح: ${esc(LV[lv])}</h1>
-      <p style="color:var(--mute)">${place.score} من ${total} إجابة صحيحة (${pct}%)</p>
-      <div class="rs"><div><b>${place.score}</b>صحيحة</div><div><b>${total-place.score}</b>خاطئة</div><div><b>${pct}%</b>النسبة</div></div>
-      <button class="go" data-a="home">ابدأ دروس ${esc(LV[lv])}</button>
+      <h1>مستواك المرشح: ${esc(LV[r.recommended])}</h1>
+      <p style="color:var(--mute)">أعلى مستوى متقن: ${esc(LV[r.ceiling])} · ثقة التقدير ${r.confidence}% · +${place.xpAwarded} XP</p>
+      <div class="rs"><div><b>${r.correct}/${r.total}</b>صحيحة</div><div><b>${r.confidence}%</b>الثقة</div><div><b>+${place.xpAwarded}</b>XP</div></div>
+      <div class="lv-grid">${rows}</div>
+      <div style="display:grid;gap:10px">
+        <button class="go" data-a="goRecLv">ابدأ أول درس في ${esc(LV[r.recommended])}</button>
+        <button class="mini" data-a="home" style="padding:12px">العودة إلى المسار</button>
+      </div>
     </div>`;
   }
-  const q=P[place.i];
+  const q=place.cur;
+  if(!q)return vHome();
+  const skillLbl=q.skill==='listen'?'استماع':q.skill==='reading'?'فهم مقروء':q.skill==='vocab'?'مفردات':'قواعد';
+  const audioBox=q.audio?`<div style="text-align:center;margin-bottom:14px">${spk(q.audio)}</div>`:'';
+  const passBox=q.passage?`<div class="pass ltr" style="margin-bottom:12px">${esc(q.passage)} ${spk(q.passage)}</div>`:'';
   return `<div class="lt">
       <button class="x" data-a="home" aria-label="خروج">✕</button>
-      <div class="bar"><i style="width:${place.i/total*100}%"></i></div>
-      <span class="pill">${place.i+1}/${total}</span>
+      <div class="bar"><i style="width:${place.answers.length/total*100}%"></i></div>
+      <span class="pill">${curNum}/${total}</span>
     </div>
+    <span class="tag-lv">تكيّفي · ${esc(LV[q.lv])} · ${esc(skillLbl)}</span>
     <h1>اختبار تحديد المستوى · ${esc(LANGS[CFG.lang].ar)}</h1>
+    ${passBox}
+    ${audioBox}
     <div class="big sm ltr"><span>${esc(q.q)}</span></div>
-    <div class="opts">${q.o.map((o,i)=>`<button class="opt ${sel===o?'sel':''}" data-a="pickp" data-v="${i}">${esc(o)}</button>`).join('')}</div>
-    <div class="foot"><div class="in"><button class="go" ${sel===null?'disabled':''} data-a="pnext">${place.i+1<total?'التالي':'عرض النتيجة'}</button></div></div>`;
+    <div class="opts">${q.opts.map((o,i)=>`<button class="opt ${sel===o?'sel':''}" data-a="pickp" data-v="${i}">${esc(o)}</button>`).join('')}</div>
+    <div class="foot"><div class="in"><button class="go" ${sel===null?'disabled':''} data-a="pnext">${curNum<total?'التالي':'عرض التقرير'}</button></div></div>`;
 }
 
 function vResult(){
@@ -1215,7 +1300,7 @@ const A={
     S=load();
     pickVoice();
     view='home';lesson=null;steps=[];idx=0;resetStep();
-    place={i:0,score:0,done:false};
+    place={answers:[],cur:null,curLvIdx:2,used:new Set(),done:false,report:null,xpAwarded:0};
     certLv=null;certJustEarned=null;msg='';msgType='warn';
     save();
     render();
@@ -1257,21 +1342,46 @@ const A={
     begin({...L,luckyBonus:true},buildSteps(L));
   },
   wotdsay(){const w=wordOfDay();if(w&&w[0]&&w[0]!=='—')speak(w[0])},
-  place(){place={i:0,score:0,done:false};sel=null;view='place';render()},
-  pickp(v){sel=LANG_CFG().placement[place.i].o[+v];render()},
+  place:startPlacement,
+  pickp(v){if(!place.cur)return;sel=place.cur.opts[+v];render()},
   pnext(){
-    const P=LANG_CFG().placement;
-    if(sel===P[place.i].a)place.score++;
+    const q=place.cur;if(!q||sel===null)return;
+    const ok=sel===q.a;
+    place.answers.push({lv:q.lv,skill:q.skill,ok});
+    ok?AUDIO_CTX.correct():AUDIO_CTX.wrong();
     sel=null;
-    if(place.i+1<P.length)place.i++;
-    else{
+    const pool=LANG_CFG().placement;
+    const reachedMax=place.answers.length>=CAT_MAX_Q||place.used.size>=pool.length;
+    const lastTwo=place.answers.slice(-2);
+    const earlyStop=place.answers.length>=6&&lastTwo.length===2&&lastTwo.every(x=>x.ok===ok)&&Math.abs(place.curLvIdx-(ok?ORD.length-1:0))===0;
+    if(reachedMax||earlyStop){
+      const report=evaluatePlacement(place.answers);
+      const xpAwarded=place.answers.filter(a=>a.ok).length*10;
+      S.recLv=report.recommended;
+      S.activeLv=report.recommended;
+      S.placementHistory.push({date:new Date().toISOString(),recommended:report.recommended,ceiling:report.ceiling,confidence:report.confidence,score:`${report.correct}/${report.total}`});
+      S.placementHistory=S.placementHistory.slice(-10);
+      addXP(xpAwarded);
+      place.xpAwarded=xpAwarded;
+      place.report=report;
       place.done=true;
-      const per=Math.max(1,Math.round(P.length/5));
-      S.recLv=ORD[Math.min(4,Math.floor(place.score/per))];
-      S.activeLv=S.recLv;
-      addXP(place.score*6);
+      save();render();return;
     }
-    save();render();
+    const curIdx=ORD.indexOf(q.lv);
+    const nextIdx=ok?Math.min(ORD.length-1,curIdx+1):Math.max(0,curIdx-1);
+    place.curLvIdx=nextIdx;
+    const nextQ=pickAdaptiveQuestion(pool,place.used,nextIdx,ok);
+    if(nextQ){place.used.add(nextQ.i);place.cur=nextQ;if(nextQ.audio)speak(nextQ.audio);save();render();}
+    else{A.pnext()}
+  },
+  goRecLv(){
+    const targetLv=S.recLv||S.activeLv;
+    S.activeLv=targetLv;save();
+    const list=ALL.filter(l=>l.lv===targetLv);
+    const nextL=list.find(l=>!S.done.includes(l.id))||list[0];
+    view='home';
+    if(nextL)begin(nextL,buildSteps(nextL));
+    else render();
   },
   pick(v){if(!checked){sel=steps[idx].opts[+v];render()}},
   chip(v){const i=+v;if(!checked&&!chips.some(c=>c.i===i)){chips.push({i,w:steps[idx].tokens[i]});render()}},
@@ -1367,12 +1477,12 @@ document.addEventListener('keydown',e=>{
       if(!checked&&steps[idx].opts[i]!==undefined){sel=steps[idx].opts[i];render()}
     }
   }
-  if(view==='place'){
-    const P=LANG_CFG().placement;
+  if(view==='place'&&!place.done&&place.cur){
+    const o=place.cur.opts;
     if(e.key==='Escape'){e.preventDefault();home()}
     else if(/^[1-4]$/.test(e.key)){
       const i=+e.key-1;
-      if(P[place.i].o[i]!==undefined){sel=P[place.i].o[i];render()}
+      if(o[i]!==undefined){sel=o[i];render()}
     }
     else if(e.key==='Enter'&&sel!==null){e.preventDefault();A.pnext()}
   }
