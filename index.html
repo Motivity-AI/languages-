@@ -128,15 +128,25 @@ button:disabled{cursor:not-allowed}
 .tab.on{background:var(--prit);border-color:var(--pri);color:var(--pri)}
 .mini.sun{border-color:var(--sun);color:var(--sun)}
 .mini.pri{background:var(--prit);border-color:var(--pri);color:var(--pri)}
-.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:10px}
-.path::before{content:"";position:absolute;top:38px;bottom:38px;width:4px;border-radius:99px;background:repeating-linear-gradient(to bottom,var(--line) 0 10px,transparent 10px 18px);z-index:0}
-.node{position:relative;z-index:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(var(--o,0px));width:170px}
-.node .c{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--on);background:var(--pri);box-shadow:0 6px 0 var(--prid);transition:transform .16s ease}
-.node:not(:disabled):hover .c{transform:translateY(-3px) scale(1.04)}
-.node.done .c{background:var(--ok);box-shadow:0 6px 0 color-mix(in srgb,var(--ok) 65%,#000)}
-.node.lock .c{background:var(--line);box-shadow:0 6px 0 color-mix(in srgb,var(--line) 70%,#000);color:var(--mute)}
-.node b{font-size:14px;text-align:center;line-height:1.4;background:var(--bg);padding:0 6px;border-radius:8px}
+
+.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:14px;padding:12px 0}
+.path::before{content:"";position:absolute;top:24px;bottom:24px;width:8px;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--pri) 35%,transparent),color-mix(in srgb,var(--sun) 45%,transparent),color-mix(in srgb,var(--pri) 35%,transparent));z-index:0}
+.path::after{content:"";position:absolute;top:24px;bottom:24px;width:2px;background:repeating-linear-gradient(to bottom,var(--s) 0 8px,transparent 8px 18px);opacity:.7;z-index:0;pointer-events:none}
+.node{position:relative;z-index:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(var(--o,0px));width:176px}
+.node .c{position:relative;width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:21px;font-weight:800;line-height:1.05;color:var(--on);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,#fff 26%,var(--pri)),var(--prid));border:4px solid var(--s);box-shadow:0 7px 0 color-mix(in srgb,var(--prid) 82%,#000),0 12px 22px color-mix(in srgb,var(--pri) 26%,transparent),inset 0 2px 6px rgba(255,255,255,.35);transition:transform .18s ease,box-shadow .18s ease}
+.node .lv-ico{font-size:12px;line-height:1;opacity:.92;margin-top:2px}
+.node .c::after{position:absolute;top:-5px;inset-inline-end:-5px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--s);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.node.done .c::after{content:"✓";background:var(--ok);color:#fff}
+.node.next .c::after{content:"★";background:var(--sun);color:#16233B}
+.node.lock .c::after{content:"🔒";background:var(--s);color:var(--mute);font-size:11px}
+.node:not(:disabled):hover .c{transform:translateY(-4px) scale(1.05)}
+.node.next .c{border-color:var(--sun);box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 28%,transparent),0 7px 0 var(--prid),0 14px 26px color-mix(in srgb,var(--pri) 32%,transparent);animation:nextGlow 2.4s ease-in-out infinite}
+@keyframes nextGlow{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 24%,transparent),0 7px 0 var(--prid)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--sun) 10%,transparent),0 7px 0 var(--prid)}}
+.node.done .c{background:radial-gradient(circle at 30% 25%,color-mix(in srgb,#fff 24%,var(--ok)),color-mix(in srgb,var(--ok) 72%,#000));border-color:color-mix(in srgb,var(--ok) 35%,var(--s));box-shadow:0 7px 0 color-mix(in srgb,var(--ok) 58%,#000),0 10px 18px color-mix(in srgb,var(--ok) 24%,transparent)}
+.node.lock .c{background:linear-gradient(145deg,var(--line),color-mix(in srgb,var(--line) 75%,var(--s)));border-color:var(--s);box-shadow:0 6px 0 color-mix(in srgb,var(--line) 72%,#000);color:var(--mute)}
+.node b{font-size:14px;text-align:center;line-height:1.4;background:var(--s);border:1px solid var(--line);padding:2px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
 .node small{font-size:11px;color:var(--mute);font-weight:700}
+
 .lt{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .x{background:none;border:0;font-size:26px;color:var(--mute);padding:4px 8px}
 h1{font-size:21px;margin:0 0 16px}
@@ -439,6 +449,7 @@ const PRONS={
 
 const ORD=['A1','A2','B1','B2','C1'];
 const LV={A1:'مبتدئ A1',A2:'أساسي A2',B1:'متوسط B1',B2:'فوق المتوسط B2',C1:'متقدم C1'};
+const LV_ICON={A1:'🌱',A2:'📘',B1:'⚡',B2:'🚀',C1:'👑'};
 const BADGES=[
   {em:'🌱',t:'البداية',n:1},
   {em:'🔥',t:'5 دروس',n:5},
@@ -1185,9 +1196,11 @@ function vHome(){
   const nextUndone=lvl.find(l=>!S.done.includes(l.id));
   const path=lvl.length?lvl.map((l,i)=>{
     const d=S.done.includes(l.id),u=i===0||S.done.includes(lvl[i-1].id);
-    const isNext=nextUndone&&nextUndone.id===l.id;
-    return `<button class="node ${d?'done':u?'':'lock'}" style="--o:${off[i%8]}px" ${u?`data-a="start" data-v="${esc(l.id)}"`:'disabled'}>
-      <div class="c">${d?'✓':isNext?'★':i+1}</div><b>${esc(l.t)}</b><small>${isNext?'التالي · ':''}درس ${i+1} / ${lvl.length}</small>
+    const isNext=!d&&nextUndone&&nextUndone.id===l.id;
+    const lvIco=LV_ICON[l.lv]||'';
+    const cls=d?'done':isNext?'next':u?'':'lock';
+    return `<button class="node ${cls}" style="--o:${off[i%8]}px" ${u?`data-a="start" data-v="${esc(l.id)}"`:'disabled'}>
+      <div class="c"><span>${i+1}</span><span class="lv-ico" aria-hidden="true">${lvIco}</span></div><b>${esc(l.t)}</b><small>${isNext?'التالي · ':''}درس ${i+1} / ${lvl.length}</small>
     </button>`;
   }).join(''):'<p style="color:var(--mute);text-align:center">لا توجد دروس في هذا المستوى بعد.</p>';
 
@@ -1337,7 +1350,7 @@ function vHome(){
     <div style="margin:10px 0;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap">${spk(S.pron)}${voiceSel()}</div>
     ${pronBox('lab',S.pron)}
   </div>
-  <div class="tabs">${ORD.map(l=>`<button class="tab ${S.activeLv===l?'on':''}" data-a="lv" data-v="${l}">${LV[l]}${S.recLv===l?' ★':''}${S.certs[l]?' 🏆':''}</button>`).join('')}</div>
+  <div class="tabs">${ORD.map(l=>`<button class="tab ${S.activeLv===l?'on':''}" data-a="lv" data-v="${l}">${LV_ICON[l]} ${LV[l]}${S.recLv===l?' ★':''}${S.certs[l]?' 🏆':''}</button>`).join('')}</div>
   <div class="path">${path}</div>
   <div class="card" style="margin-top:26px">
     <h3>محلل الجمل</h3>
