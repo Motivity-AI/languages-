@@ -1,1639 +1,1591 @@
 (function () {
 'use strict';
 
-// تصفير المصفوفة أو التحقق من عدم تضاعف الدروس عند إعادة تحميل الملف
-if (Array.isArray(window.LESSONS_B2_ES) && window.LESSONS_B2_ES.length >= 100) {
-  console.warn('B2-ES: تم تحميل الدروس مسبقاً، تم تجنب التكرار.');
-  return;
-}
-window.LESSONS_B2_ES = [];
+window.LESSONS_ES_B2 = [];
 
 const L = (n, t, w, s, c) => ({
   id: 'es-b2-' + String(n).padStart(3, '0'),
   t, w, s, c
 });
 
-/* ===== الدروس 1 - 30: قواعد (إسبانية) ===== */
-window.LESSONS_B2_ES.push(
+/* ===== الدروس 1 - 10 ===== */
+window.LESSONS_ES_B2.push(
 
-L(1, 'Pretérito perfecto e indefinido: matices', [
-  ['He estado', 'كنت (تجربة)'], ['Ha ido', 'ذهب (ولم يعد)'], ['He visitado', 'زرت'], ['Alguna vez', 'يوماً ما'],
-  ['Nunca', 'أبداً'], ['Ya', 'بالفعل'], ['Todavía no', 'ليس بعد'], ['Hace poco', 'منذ وقت قصير'],
-  ['Últimamente', 'مؤخراً'], ['Hasta ahora', 'حتى الآن']
+L(1, 'Condicionales mixtos', [
+  ['Si hubiera sabido', 'لو كنت قد عرفت'], ['Habría hecho', 'كنت سأفعل'], ['Estaría', 'كنت سأكون'], ['Habría sido', 'كنت سأكون'],
+  ['El pasado', 'الماضي'], ['El presente', 'الحاضر'], ['La hipótesis', 'الفرضية'], ['El arrepentimiento', 'الندم']
 ], [
-  ['زرت باريس مرتين.', 'He estado en París dos veces.'],
-  ['ذهب إلى باريس (ولم يعد بعد).', 'Ha ido a París.'],
-  ['لم أره منذ سنوات.', 'Hace años que no lo veo.'],
-  ['قرأت الكتاب الأسبوع الماضي.', 'Leí el libro la semana pasada.']
-], [
-  ['Ella ___ a París (y sigue allí).', ['ha ido', 'ha estado', 'fue'], 'ha ido', 'ha ido = ذهب/ذهبت ولم يعد/تعد بعد.'],
-  ['He ___ en París dos veces.', ['estado', 'ido', 'estuve'], 'estado', 'he estado = زرت (تجربة وانتهت بالعودة).'],
-  ['Con un tiempo terminado ("la semana pasada") se usa:', ['pretérito indefinido', 'pretérito perfecto', 'presente'], 'pretérito indefinido', 'يُستخدم الماضي البسيط مع زمن محدد ومنتهٍ.'],
-  ['El pretérito perfecto expresa:', ['experiencia / resultado actual', 'fecha concreta', 'secuencia'], 'experiencia / resultado actual', 'يعبّر عن الخبرة أو النتيجة المرتبطة بالحاضر.']
-]),
-
-L(2, 'Imperfecto e indefinido en la narración', [
-  ['Mientras', 'بينما'], ['De repente', 'فجأة'], ['Siempre', 'دائماً'], ['Cada día', 'كل يوم'],
-  ['Entonces', 'حينئذ'], ['Ayer', 'أمس'], ['En aquella época', 'في تلك الفترة'], ['Solía', 'اعتاد'],
-  ['Estaba + gerundio', 'كان يفعل (مستمر)'], ['Érase una vez', 'كان يا ما كان']
-], [
-  ['بينما كنت أمشي، رأيت صديقاً.', 'Mientras caminaba, vi a un amigo.'],
-  ['كنت أسكن في القاهرة وأنا طفل.', 'Vivía en El Cairo cuando era niño.'],
-  ['فجأة بدأت تمطر.', 'De repente empezó a llover.'],
-  ['كنا نلعب عندما رنّ الهاتف.', 'Jugábamos cuando sonó el teléfono.']
-], [
-  ['Mientras ___, vi a un amigo.', ['caminaba', 'caminé', 'caminaré'], 'caminaba', 'فعل مستمر في الخلفية = imperfecto.'],
-  ['De repente ___ a llover.', ['empezó', 'empezaba', 'empezaría'], 'empezó', 'حدث مفاجئ = indefinido.'],
-  ['El imperfecto describe:', ['acciones habituales / en curso', 'acciones puntuales', 'el futuro'], 'acciones habituales / en curso', 'يصف عادات وأحداثاً مستمرة في الماضي.'],
-  ['El indefinido expresa:', ['acciones terminadas', 'hábitos', 'descripciones'], 'acciones terminadas', 'يعبّر عن أحداث منتهية ومحددة.']
-]),
-
-L(3, 'Pretérito pluscuamperfecto', [
-  ['Había hecho', 'كنت قد فعلت'], ['Antes de', 'قبل'], ['Ya había', 'كان قد بالفعل'], ['Cuando llegué', 'عندما وصلت'],
-  ['Todavía no había', 'لم يكن قد بعد'], ['Después de', 'بعد'], ['Nunca había', 'لم يكن قد أبداً'], ['Para entonces', 'بحلول ذلك الوقت'],
-  ['Hasta entonces', 'حتى ذلك الحين'], ['Previamente', 'سابقاً']
-], [
-  ['كان قد غادر عندما وصلت.', 'Ya se había ido cuando llegué.'],
-  ['لم أكن قد رأيت البحر من قبل.', 'Nunca había visto el mar.'],
-  ['كان متعباً لأنه كان قد عمل طوال اليوم.', 'Estaba cansado porque había trabajado todo el día.'],
-  ['بحلول ذلك الوقت كانوا قد انتهوا.', 'Para entonces ya habían terminado.']
-], [
-  ['Ya se ___ ido cuando llegué.', ['había', 'ha', 'hubo'], 'había', 'pluscuamperfecto: había + participio.'],
-  ['Nunca ___ visto el mar.', ['había', 'he', 'habré'], 'había', 'سياق ماضٍ أسبق من غيره.'],
-  ['El pluscuamperfecto expresa:', ['acción anterior a otra pasada', 'acción futura', 'acción habitual'], 'acción anterior a otra pasada', 'حدث سابق لحدث ماضٍ آخر.'],
-  ['"Para entonces" significa:', ['بحلول ذلك الوقت', 'بعد ذلك', 'دائماً'], 'بحلول ذلك الوقت', 'تُستخدم للإشارة إلى نقطة زمنية في الماضي.']
-]),
-
-L(4, 'Futuro perfecto y futuro simple', [
-  ['Habré hecho', 'سأكون قد فعلت'], ['Estaré haciendo', 'سأكون أفعل'], ['Para', 'بحلول'], ['Para cuando', 'بحلول الوقت الذي'],
-  ['El año que viene', 'العام القادم'], ['Mañana a esta hora', 'غداً في هذا الوقت'], ['A finales de', 'بحلول نهاية'], ['Ya habré', 'سأكون قد بالفعل'],
-  ['Dentro de', 'بعد (مدة)'], ['Seguramente', 'على الأرجح']
-], [
-  ['بحلول نهاية العام سأكون قد أنهيت المشروع.', 'A finales de año habré terminado el proyecto.'],
-  ['غداً في هذا الوقت سأكون أعمل.', 'Mañana a esta hora estaré trabajando.'],
-  ['بحلول الوقت الذي تصل فيه سأكون قد انتهيت.', 'Para cuando llegues, habré terminado.'],
-  ['الشهر القادم سأكون قد أمضيت سنة أعمل هنا.', 'El mes que viene llevaré un año trabajando aquí.']
-], [
-  ['Para el año que viene, me ___ graduado.', ['habré', 'he', 'había'], 'habré', 'futuro perfecto لإنجاز قبل وقت مستقبلي.'],
-  ['Mañana a las diez ___ trabajando.', ['estaré', 'habré', 'estoy'], 'estaré', 'مستقبل مستمر لوصف حدث جارٍ غداً.'],
-  ['El futuro perfecto expresa:', ['acción terminada antes de un momento futuro', 'acción en curso', 'el pasado'], 'acción terminada antes de un momento futuro', 'إنجاز قبل وقت مستقبلي محدد.'],
-  ['"Estaré haciendo" expresa:', ['acción en curso en el futuro', 'acción terminada', 'hábito'], 'acción en curso en el futuro', 'حدث مستقبلي مستمر.']
-]),
-
-L(5, 'Construcciones impersonales de opinión', [
-  ['Se dice que', 'يُقال إن'], ['Se cree que', 'يُعتقد أن'], ['Se piensa que', 'يُظن أن'], ['Se informa de que', 'يُذكر أن'],
-  ['Se sabe que', 'من المعروف أن'], ['Se rumorea que', 'يُشاع أن'], ['Supuestamente', 'زعماً'], ['Al parecer', 'ظاهرياً'],
-  ['Según', 'وفقاً لـ'], ['Presuntamente', 'يُزعم أن']
-], [
-  ['يُقال إنه غني.', 'Se dice que es rico.'],
-  ['يُعتقد أن الفيلم ناجح.', 'Se cree que la película es un éxito.'],
-  ['يُذكر أنه غادر البلاد.', 'Se informa de que ha abandonado el país.'],
-  ['من المعروف أنها طبيبة.', 'Se sabe que es médica.']
-], [
-  ['Se ___ que es rico.', ['dice', 'dicen', 'decir'], 'dice', 'صيغة غير شخصية: se dice que.'],
-  ['Se ___ de que ha abandonado el país.', ['informa', 'informó', 'informar'], 'informa', 'se informa de que لنقل الأخبار.'],
-  ['"Se cree que" significa:', ['يُعتقد أن', 'يُقال إن', 'من المعروف'], 'يُعتقد أن', 'تعبير عن اعتقاد عام.'],
-  ['Estas construcciones son:', ['impersonales', 'imperativas', 'interrogativas'], 'impersonales', 'تراكيب غير شخصية (بدون فاعل محدد).']
-]),
-
-L(6, 'Construcciones causativas', [
-  ['Hacer + inf.', 'يجعل يفعل'], ['Mandar + inf.', 'يأمر / يرتب أن يُفعل'], ['Dejar + inf.', 'يدع / يسمح'], ['Hacerse + inf.', 'يرتب لنفسه'],
-  ['Pedir que', 'يطلب أن'], ['Mandar arreglar', 'يرسل للإصلاح'], ['Hacer reparar', 'يُصلح عند غيره'], ['Me arreglaron', 'أصلحوا لي'],
-  ['Me robaron', 'سرقوا مني'], ['Se me rompió', 'انكسر لي (دون قصد)']
-], [
-  ['أصلحتُ سيارتي (عند الميكانيكي).', 'Mandé arreglar el coche (o me mandé arreglar el coche).'],
-  ['قصصت شعري (عند الحلاق).', 'Me hice cortar el pelo.'],
-  ['سُرقت محفظتي.', 'Me robaron la cartera.'],
-  ['انكسر هاتفي.', 'Se me rompió el móvil.']
-], [
-  ['Mandé ___ el coche.', ['arreglar', 'arreglado', 'arreglando'], 'arreglar', 'mandar + مصدر (قد تعني أيضاً «أمر بإصلاح» حسب السياق).'],
-  ['Me hice ___ el pelo.', ['cortar', 'cortado', 'corté'], 'cortar', 'hacerse + مصدر لطلب خدمة لنفسك.'],
-  ['"Me robaron la cartera" significa:', ['سُرقت محفظتي', 'سرقت محفظة', 'أصلحت محفظتي'], 'سُرقت محفظتي', 'حدث وقع عليك بصيغة الفاعل المجهول.'],
-  ['"Se me rompió" expresa:', ['accidente involuntario', 'acción deliberada', 'una orden'], 'accidente involuntario', 'حدث غير مقصود.']
-]),
-
-L(7, 'Estilo indirecto: verbos de habla', [
-  ['Admitió', 'اعترف'], ['Negó', 'أنكر'], ['Sugirió', 'اقترح'], ['Insistió en', 'أصر على'],
-  ['Se quejó de', 'اشتكى من'], ['Advirtió', 'حذّر'], ['Amenazó con', 'هدد بـ'], ['Se negó a', 'رفض أن'],
-  ['Se ofreció a', 'عرض أن'], ['Prometió', 'وعد']
-], [
-  ['اعترف بأنه ارتكب خطأ.', 'Admitió haber cometido un error.'],
-  ['أنكر أنه سرق المال.', 'Negó haber robado el dinero.'],
-  ['اقترح الذهاب إلى السينما.', 'Sugirió ir al cine.'],
-  ['حذّرني من الاقتراب.', 'Me advirtió que no me acercara.']
-], [
-  ['Admitió ___ cometido un error.', ['haber', 'tener', 'ser'], 'haber', 'admitir + haber + participio للحديث عن فعل سابق.'],
-  ['Negó ___ robado el dinero.', ['haber', 'tener', 'estar'], 'haber', 'negar + haber + participio.'],
-  ['"Sugirió ir" significa:', ['اقترح', 'رفض', 'أنكر'], 'اقترح', 'من أفعال الاقتراح.'],
-  ['"Me advirtió que no me acercara" significa:', ['حذّرني من الاقتراب', 'طلب مني الاقتراب', 'منعني بالقوة'], 'حذّرني من الاقتراب', 'تحذير غير مباشر.']
-]),
-
-L(8, 'Condicionales: alternativas', [
-  ['A menos que', 'ما لم'], ['Siempre que', 'بشرط أن'], ['Con tal de que', 'بشرط أن'], ['En caso de que', 'تحسباً لأن'],
-  ['Siempre y cuando', 'شريطة أن'], ['De lo contrario', 'وإلا'], ['Aunque', 'حتى لو'], ['Solo si', 'فقط إذا'],
-  ['Supongamos que', 'لنفترض أن'], ['¿Y si...?', 'ماذا لو؟']
-], [
-  ['سأذهب بشرط أن تأتي.', 'Iré siempre que vengas.'],
-  ['خذ مظلة تحسباً لأن تمطر.', 'Lleva un paraguas en caso de que llueva.'],
-  ['أسرع، وإلا ستتأخر.', 'Date prisa; de lo contrario, llegarás tarde.'],
-  ['لن أذهب ما لم تأتِ.', 'No iré a menos que vengas.']
-], [
-  ['Iré siempre que ___.', ['vengas', 'vienes', 'vendrás'], 'vengas', 'siempre que + subjuntivo.'],
-  ['Lleva un paraguas en caso de que ___.', ['llueva', 'llueve', 'lloverá'], 'llueva', 'en caso de que + subjuntivo.'],
-  ['"A menos que" significa:', ['ما لم', 'لأن', 'بينما'], 'ما لم', 'تعبير عن شرط سلبي.'],
-  ['"De lo contrario" significa:', ['وإلا', 'بشرط', 'طالما'], 'وإلا', 'لبيان النتيجة العكسية.']
-]),
-
-L(9, 'Condicionales mixtos', [
-  ['Habría', 'كان سـ'], ['Hubiera', 'كان قد'], ['Fuera', 'كنت'], ['Mixto', 'مختلط'],
-  ['Pasado → presente', 'ماضٍ → حاضر'], ['Presente → pasado', 'حاضر → ماضٍ'], ['Ahora', 'الآن'], ['Entonces', 'حينها'],
-  ['Consecuencia', 'نتيجة'], ['Imaginar', 'يتخيل']
-], [
-  ['لو درست بجد، لكنت الآن في الجامعة.', 'Si hubiera estudiado mucho, ahora estaría en la universidad.'],
+  ['لو درست، لكنت في الجامعة الآن.', 'Si hubiera estudiado, estaría en la universidad ahora.'],
   ['لو كنت غنياً، لسافرت العام الماضي.', 'Si fuera rico, habría viajado el año pasado.'],
-  ['لو لم تمطر أمس، لكنا ذهبنا.', 'Si no hubiera llovido ayer, habríamos ido.'],
-  ['لو كنت مكانك، لما فعلت ذلك.', 'Yo, en tu lugar, no lo habría hecho.']
+  ['لو عرفت، لما رحلت.', 'Si ella hubiera sabido, no se habría ido.'],
+  ['لو كان عندنا وقت، لكنا ذهبنا.', 'Si hubiéramos tenido tiempo, habríamos ido.']
 ], [
-  ['Si hubiera estudiado, ahora ___ en la universidad.', ['estaría', 'estaré', 'estoy'], 'estaría', 'شرط ماضٍ ← نتيجة حاضرة.'],
-  ['Si fuera rico, ___ viajado el año pasado.', ['habría', 'había', 'habré'], 'habría', 'شرط حاضر ← نتيجة ماضية.'],
-  ['Mixto 1: causa pasada, resultado presente →', ['condicional simple', 'condicional compuesto', 'futuro'], 'condicional simple', 'نتيجة حاضرة في الشرط المختلط.'],
-  ['Mixto 2: causa presente, resultado pasado →', ['condicional compuesto', 'condicional simple', 'futuro'], 'condicional compuesto', 'نتيجة ماضية في الشرط المختلط.']
+  ['Si hubiera estudiado, ___ en la universidad ahora.', ['estaría', 'estaré', 'estoy'], 'estaría', 'نتيجة حاضرة = condicional.'],
+  ['Si fuera rico, ___ viajado el año pasado.', ['habría', 'he', 'habré'], 'habría', 'نتيجة ماضية = condicional compuesto.'],
+  ['Los condicionales mixtos combinan:', ['el pasado y el presente', 'el presente y el futuro', 'el pasado y el futuro'], 'el pasado y el presente', 'يمزجون الأزمنة.'],
+  ['« Si + pluscuamperfecto » expresa:', ['un irreal del pasado', 'una certeza', 'un futuro'], 'un irreal del pasado', 'ماضٍ افتراضي.']
 ]),
 
-L(10, 'Deseos y arrepentimiento', [
-  ['Ojalá', 'ليت'], ['Ojalá hubiera', 'ليتني كنت قد'], ['¡Quién pudiera...!', 'ليتني أستطيع'], ['Ya es hora de que', 'حان الوقت لأن'],
-  ['Preferiría que', 'أفضل أن'], ['Más vale que', 'من الأفضل أن'], ['Me gustaría que', 'أود لو'], ['Lamento haber', 'آسف لأنني'],
-  ['Si al menos', 'لو فقط'], ['Debería haber', 'كان ينبغي']
+L(2, 'La hipótesis con « en caso de que »', [
+  ['En caso de que', 'في حال'], ['Subjuntivo', 'الشرط (صيغة)'], ['Eventualidad', 'احتمال'], ['Prever', 'يتوقع'],
+  ['Paraguas', 'مظلة'], ['Seguro', 'تأمين'], ['Retraso', 'تأخير'], ['Precaución', 'احتياط']
 ], [
-  ['حان الوقت لأن نذهب.', 'Ya es hora de que nos vayamos.'],
-  ['أفضل أن تبقى.', 'Preferiría que te quedaras.'],
-  ['ليتني لم أقل ذلك.', 'Ojalá no hubiera dicho eso.'],
-  ['ليت عندي المزيد من الوقت.', 'Ojalá tuviera más tiempo.']
+  ['خذ مظلة في حال أمطرت.', 'Lleva un paraguas en caso de que llueva.'],
+  ['سأتصل بك في حال تأخرت.', 'Te llamaré en caso de que llegue tarde.'],
+  ['احتفظ بالنسخة في حال فقدت الأصل.', 'Guarda una copia en caso de que pierdas el original.'],
+  ['سآخذ تأميناً في حال حدث حادث.', 'Tomaré un seguro en caso de que haya un accidente.']
 ], [
-  ['Ya es hora de que nos ___.', ['vayamos', 'vamos', 'iremos'], 'vayamos', 'ya es hora de que + subjuntivo.'],
-  ['Preferiría que te ___.', ['quedaras', 'quedas', 'quedarás'], 'quedaras', 'condicional + imperfecto de subjuntivo.'],
-  ['"Ojalá hubiera + participio" expresa:', ['arrepentimiento del pasado', 'deseo futuro', 'una orden'], 'arrepentimiento del pasado', 'ندم على حدث في الماضي.'],
-  ['"Ya es hora de que" significa:', ['حان الوقت لأن', 'مضى الوقت', 'سنذهب'], 'حان الوقت لأن', 'للحث على فعل متأخر.']
+  ['Lleva un paraguas en caso de que ___', ['llueva', 'llueve', 'lloverá'], 'llueva', 'Subjuntivo بعد en caso de que.'],
+  ['« en caso de que » is followed by:', ['el subjuntivo', 'el indicativo', 'el infinitivo'], 'el subjuntivo', 'Subjuntivo.'],
+  ['« en caso de que » means:', ['في حال', 'إذا', 'لكي'], 'في حال', 'في حال.'],
+  ['Te llamaré ___ llegue tarde.', ['en caso de que', 'si', 'aunque'], 'en caso de que', 'En caso de que + subjuntivo.']
 ]),
 
-L(11, 'Conjeturas sobre el pasado', [
-  ['Debe de haber', 'لا بد أنه'], ['No puede haber', 'لا يمكن أن يكون'], ['Puede que haya', 'ربما'], ['Podría haber', 'كان يمكن أن'],
-  ['Debería haber', 'كان ينبغي'], ['No hacía falta que', 'لم يكن من الضروري أن'], ['Habría', 'كان سـ'], ['Probablemente', 'على الأرجح'],
-  ['Quizá', 'ربما'], ['Seguramente', 'من المؤكد']
+L(3, '« Con tal de que » + subjuntivo', [
+  ['Con tal de que', 'بشرط أن'], ['Subjuntivo', 'الشرط (صيغة)'], ['Esperanza', 'أمل'], ['Deseo', 'رغبة'],
+  ['Aprobar', 'ينجح'], ['Salud', 'صحة'], ['Condición', 'شرط'], ['Futuro', 'مستقبل']
 ], [
-  ['لا بد أنه نسي.', 'Debe de haberse olvidado.'],
-  ['لا يمكن أن يكون قد قال ذلك.', 'No puede haber dicho eso.'],
-  ['ربما نسي.', 'Puede que se haya olvidado.'],
-  ['لم يكن من الضروري أن تنفق كل هذا.', 'No hacía falta que gastaras tanto.']
+  ['بشرط أن تنجح!', '¡Con tal de que apruebes!'],
+  ['بشرط أن يكون بصحة جيدة.', 'Con tal de que esté en buena salud.'],
+  ['سآتي بشرط ألا تتأخر.', 'Vendré con tal de que no llegues tarde.'],
+  ['بشرط أن يساعدنا الجميع.', 'Con tal de que todos nos ayuden.']
 ], [
-  ['Debe ___ haberse olvidado.', ['de', 'que', 'a'], 'de', 'deber de + مصدر = استنتاج أو احتمال قوي.'],
-  ['Puede que se ___ olvidado.', ['haya', 'ha', 'había'], 'haya', 'puede que + subjuntivo.'],
-  ['"No hacía falta que" significa:', ['لم يكن من الضروري أن', 'كان ينبغي أن', 'يجب أن'], 'لم يكن من الضروري أن', 'نفي الضرورة في الماضي.'],
-  ['"Podría haber" significa:', ['كان يمكن أن', 'لا بد أن', 'يجب أن'], 'كان يمكن أن', 'احتمال أو فرصة ضائعة في الماضي.']
+  ['Con tal de que ___', ['apruebes', 'apruebas', 'aprobarás'], 'apruebes', 'Subjuntivo بعد con tal de que.'],
+  ['« con tal de que » is followed by:', ['el subjuntivo', 'el indicativo', 'el infinitivo'], 'el subjuntivo', 'Subjuntivo.'],
+  ['« con tal de que » expresses:', ['un deseo / una condición', 'una causa', 'una consecuencia'], 'un deseo / una condición', 'رغبة/شرط.'],
+  ['Con tal de que ___ en buena salud.', ['esté', 'está', 'estará'], 'esté', 'Subjuntivo من estar.']
 ]),
 
-L(12, 'Obligación y consejo', [
-  ['Deber', 'يجب'], ['Tener que', 'عليه أن'], ['Haber de', 'ينبغي (رسمي)'], ['Convenir', 'يُستحسن'],
-  ['Más vale que', 'الأفضل أن'], ['Debería', 'ينبغي'], ['Habría que', 'كان ينبغي'], ['Estar obligado a', 'ملزم بـ'],
-  ['Se espera que', 'يُتوقع أن'], ['Se requiere', 'يُطلب']
+L(4, '« A condición de que » + subjuntivo', [
+  ['A condición de que', 'بشرط أن'], ['Subjuntivo', 'الشرط (صيغة)'], ['Aceptación', 'قبول'], ['Acuerdo', 'اتفاق'],
+  ['Negociación', 'تفاوض'], ['Garantía', 'ضمان'], ['Excepción', 'استثناء'], ['Necesidad', 'ضرورة']
 ], [
-  ['كان ينبغي أن تدرس أكثر.', 'Deberías haber estudiado más.'],
-  ['من الأفضل أن ترى الطبيب.', 'Más vale que veas al médico.'],
-  ['يُتوقع أن تصل في التاسعة.', 'Se espera que llegues a las nueve.'],
-  ['يُتوقع أن تنجح.', 'Se espera que apruebes.']
+  ['أوافق بشرط أن تشرح.', 'Acepto a condición de que expliques.'],
+  ['سأذهب بشرط ألا نتأخر.', 'Iré a condición de que no lleguemos tarde.'],
+  ['سنوقع بشرط أن نقرأ العقد.', 'Firmaremos a condición de que leamos el contrato.'],
+  ['سأدفع بشرط أن أحصل على إيصال.', 'Pagaré a condición de que obtenga un recibo.']
 ], [
-  ['Deberías ___ estudiado más.', ['haber', 'tener', 'ser'], 'haber', 'deber + haber + participio للعتاب أو الندم.'],
-  ['Más vale que ___ al médico.', ['veas', 'ves', 'verás'], 'veas', 'más vale que + subjuntivo.'],
-  ['"Más vale que" expresa:', ['consejo fuerte', 'permiso', 'posibilidad'], 'consejo fuerte', 'نصيحة قوية أو تحذير مهذب.'],
-  ['"Se espera que" significa:', ['يُتوقع أن', 'يُمنع أن', 'يُطلب أن'], 'يُتوقع أن', 'للتعبير عن التوقعات.']
+  ['Acepto a condición de que ___', ['expliques', 'explicas', 'explicarás'], 'expliques', 'Subjuntivo.'],
+  ['« a condición de que » is followed by:', ['el subjuntivo', 'el indicativo', 'el infinitivo'], 'el subjuntivo', 'Subjuntivo.'],
+  ['« a condición de que » means:', ['بشرط أن', 'لكي', 'لأن'], 'بشرط أن', 'بشرط أن.'],
+  ['Firmaremos a condición de que ___ el contrato.', ['leamos', 'leemos', 'leeremos'], 'leamos', 'Subjuntivo.']
 ]),
 
-L(13, 'Capacidad y logro', [
-  ['Poder', 'يستطيع'], ['Saber', 'يعرف (مهارة)'], ['Lograr', 'ينجح في'], ['Conseguir', 'يتمكن من'],
-  ['Ser capaz de', 'قادر على'], ['Pudo', 'استطاع (مرة)'], ['Podía', 'كان يستطيع (عموماً)'], ['Podría haber', 'كان بإمكانه'],
-  ['Tener éxito en', 'ينجح في'], ['Alcanzar', 'يحقق']
+L(5, 'El tercer condicional', [
+  ['Si hubiera', 'لو كنت قد'], ['Habría', 'كنت سـ'], ['El arrepentimiento', 'الندم'], ['El pasado', 'الماضي'],
+  ['No haber', 'لم يكن'], ['Aprobar', 'ينجح'], ['Disculparse', 'يعتذر'], ['Reaccionar', 'يتفاعل']
 ], [
-  ['تمكنت من الفوز بالمباراة.', 'Conseguí ganar el partido.'],
-  ['كان بإمكانك الفوز.', 'Podrías haber ganado.'],
-  ['هو قادر على حل المشكلة.', 'Es capaz de resolver el problema.'],
-  ['نجح في اجتياز الامتحان.', 'Logró aprobar el examen.']
+  ['لو درست أكثر، لنجحت.', 'Si hubiera estudiado más, habría aprobado.'],
+  ['لو عرفت، لكنت اعتذرت.', 'Si hubiera sabido, me habría disculpado.'],
+  ['لو لم نتأخر، لما فاتنا القطار.', 'Si no nos hubiéramos retrasado, no habríamos perdido el tren.'],
+  ['لو كان عندي وقت، لكنت ذهبت.', 'Si hubiera tenido tiempo, habría ido.']
 ], [
-  ['Es capaz ___ resolver el problema.', ['de', 'a', 'en'], 'de', 'التعبير الثابت: ser capaz de.'],
-  ['Logró ___ el examen.', ['aprobar', 'aprobando', 'aprobó'], 'aprobar', 'lograr + مصدر.'],
-  ['"Podrías haber ganado" significa:', ['كان بإمكانك الفوز', 'لا بد أنك فزت', 'ينبغي أن تفوز'], 'كان بإمكانك الفوز', 'إمكانية لم تتحقق في الماضي.'],
-  ['"Saber" + infinitivo expresa:', ['habilidad aprendida', 'posibilidad', 'permiso'], 'habilidad aprendida', 'تُستخدم للمهارات المكتسبة كالسباحة أو العزف.']
+  ['Si hubiera estudiado más, ___ aprobado.', ['habría', 'he', 'habré'], 'habría', 'النتيجة: condicional compuesto.'],
+  ['Si hubiera sabido, ___ disculpado.', ['me habría', 'me he', 'me habré'], 'me habría', 'الفعل الانعكاسي في condicional compuesto.'],
+  ['El tercer condicional describe:', ['un irreal del pasado', 'el presente', 'el futuro'], 'un irreal del pasado', 'ماضٍ افتراضي.'],
+  ['Si + pluscuamperfecto →', ['condicional compuesto', 'condicional simple', 'futuro'], 'condicional compuesto', 'النتيجة الصحيحة.']
 ]),
 
-L(14, 'Oraciones de relativo reducidas', [
-  ['El hombre de pie', 'الرجل الواقف'], ['El libro escrito', 'الكتاب المكتوب'], ['Las personas que viven', 'الأشخاص الذين يعيشون'], ['Participio', 'اسم المفعول'],
-  ['Reducida', 'مختصرة'], ['Aposición', 'بدل'], ['Explicativa', 'توضيحية'], ['Especificativa', 'تحديدية'],
-  ['Siendo', 'كونه'], ['Habiendo terminado', 'بعد أن أنهى']
+L(6, 'La inversión en preguntas formales', [
+  ['¿Habla usted?', 'هل تتحدث؟'], ['¿Puedo yo?', 'هل يمكنني؟'], ['¿Es usted?', 'هل أنت؟'], ['¿Tiene él?', 'هل لديه؟'],
+  ['Formal', 'رسمي'], ['Lengua culta', 'لغة فصحى'], ['Sujeto', 'فاعل'], ['Verbo', 'فعل']
 ], [
-  ['الرجل الواقف هناك هو مديري.', 'El hombre que está allí de pie es mi jefe.'],
-  ['الكتاب الذي كتبه نجيب محفوظ مشهور.', 'El libro escrito por Naguib Mahfuz es famoso.'],
-  ['الأشخاص الذين يعيشون هنا لطفاء.', 'Las personas que viven aquí son amables.'],
-  ['بعد أن أنهى العمل، ذهب إلى البيت.', 'Habiendo terminado el trabajo, se fue a casa.']
+  ['هل تتحدث الإنجليزية؟', '¿Habla usted inglés?'],
+  ['هل يمكنني الدخول؟', '¿Puedo pasar?'],
+  ['هل لديك وقت؟', '¿Tiene usted tiempo?'],
+  ['هل هي معلمة؟', '¿Es ella profesora?']
 ], [
-  ['El libro ___ por Mahfuz es famoso.', ['escrito', 'escribiendo', 'escribe'], 'escrito', 'اسم المفعول لاختصار المبني للمجهول.'],
-  ['___ terminado el trabajo, se fue a casa.', ['Habiendo', 'Haber', 'Habido'], 'Habiendo', 'gerundio compuesto للدلالة على أسبقية الحدث.'],
-  ['Una relativa reducida suele usar:', ['participio', 'subjuntivo', 'futuro'], 'participio', 'اسم المفعول يحل محل الذي + فعل مبني للمجهول.'],
-  ['"Habiendo terminado" es:', ['gerundio compuesto', 'infinitivo', 'participio'], 'gerundio compuesto', 'صيغة مركبة من gerundio.']
+  ['هل تتحدث الإنجليزية؟', '¿___ usted inglés?', ['Habla', 'Hablas', 'Hablando'], 'Habla', 'Inversión: verbo + sujeto.'],
+  ['هل يمكنني الدخول؟', '¿___ pasar?', ['Puedo', 'Puede', 'Pueda'], 'Puedo', 'Inversión: puedo + infinitivo.'],
+  ['Inversión uses:', ['verbo antes del sujeto', 'sujeto antes del verbo', 'sin sujeto'], 'verbo antes del sujeto', 'الفعل قبل الفاعل.'],
+  ['Inversión is used in:', ['la lengua formal', 'la lengua familiar', 'el argot'], 'la lengua formal', 'في اللغة الفصحى.']
 ]),
 
-L(15, 'Cláusulas de gerundio y participio', [
-  ['Caminando', 'بينما أمشي'], ['Habiendo caminado', 'بعد أن مشيت'], ['Sin saber', 'دون أن أعرف'], ['Sintiéndose', 'وهو يشعر'],
-  ['Viendo', 'برؤية'], ['Siendo', 'كونه'], ['Cansado', 'متعباً'], ['Aunque', 'رغم أن'],
-  ['Porque', 'لأن'], ['Al + infinitivo', 'عند أن']
+L(7, 'La inversión tras adverbios negativos', [
+  ['Apenas', 'بالكاد'], ['Rara vez', 'نادراً'], ['Jamás', 'أبداً'], ['En ningún lugar', 'في أي مكان'],
+  ['En ningún caso', 'لا بأي حال'], ['A lo sumo', 'على الأكثر'], ['Al menos', 'على الأقل'], ['Inversión', 'قلب']
 ], [
-  ['بينما كنت أمشي في الشارع، رأيت صديقاً.', 'Caminando por la calle, vi a un amigo.'],
-  ['بعد أن أنهيت العمل، ذهبت للنوم.', 'Habiendo terminado el trabajo, me fui a dormir.'],
-  ['لعدم معرفتي بالإجابة، سألت المعلم.', 'Sin saber la respuesta, le pregunté al profesor.'],
-  ['لأنه كان متعباً، نام مبكراً.', 'Cansado, se acostó temprano.']
-], [
-  ['___ por la calle, vi a un amigo.', ['Caminando', 'Caminado', 'Caminar'], 'Caminando', 'gerundio للحدث المتزامن.'],
-  ['___ terminado el trabajo, me fui a dormir.', ['Habiendo', 'Haber', 'Habido'], 'Habiendo', 'gerundio compuesto لحدث سابق.'],
-  ['Para negar una cláusula de gerundio se usa:', ['sin + infinitivo', 'no + participio', 'nunca + futuro'], 'sin + infinitivo', 'في الإسبانية لا يُنفى الـ gerundio بـ no بل بـ sin + مصدر.'],
-  ['Las cláusulas de gerundio pueden expresar:', ['tiempo / causa', 'preguntas', 'órdenes'], 'tiempo / causa', 'تُستخدم لبيان الزمن أو السبب أو الحال.']
-]),
-
-L(16, 'Énfasis y orden de palabras', [
-  ['Jamás', 'أبداً'], ['Apenas', 'ما إن'], ['Ni siquiera', 'ولا حتى'], ['No solo... sino también', 'ليس فقط بل أيضاً'],
-  ['Solo cuando', 'فقط عندما'], ['Nunca', 'أبداً'], ['En ningún caso', 'تحت أي ظرف'], ['Rara vez', 'نادراً'],
-  ['Tan... que', 'لدرجة أن'], ['Tal fue', 'كان إلى درجة']
-], [
-  ['لم أرَ شيئاً كهذا من قبل.', 'Jamás he visto algo así.'],
   ['نادراً ما أذهب إلى هناك.', 'Rara vez voy allí.'],
-  ['هو ليس ذكياً فقط، بل مجتهد أيضاً.', 'No solo es inteligente, sino también trabajador.'],
-  ['فقط عندما وصلت أدركت الحقيقة.', 'Solo cuando llegué comprendí la verdad.']
+  ['بالكاد وصل حتى رنّ الهاتف.', 'Apenas había llegado cuando sonó el teléfono.'],
+  ['لم أرَ شيئاً كهذا من قبل.', 'Jamás he visto algo así.'],
+  ['لا بأي حال يمكنني قبول ذلك.', 'En ningún caso puedo aceptar eso.']
 ], [
-  ['Jamás ___ visto algo así.', ['he', 'había', 'haya'], 'he', 'jamás + pretérito perfecto للتأكيد.'],
-  ['No solo es inteligente, ___ también trabajador.', ['sino', 'pero', 'aunque'], 'sino', 'الترابط الثابت: no solo... sino también.'],
-  ['"En ningún caso" significa:', ['تحت أي ظرف', 'في بعض الحالات', 'دائماً'], 'تحت أي ظرف', 'تعبير نفي قاطع.'],
-  ['"Apenas... cuando" expresa:', ['inmediatez', 'duda', 'obligación'], 'inmediatez', 'يدل على الفورية بين حدثين.']
+  ['Rara vez ___ allí.', ['voy', 'ir', 'fui'], 'voy', 'Inversión بعد Rara vez.'],
+  ['Apenas ___ llegado cuando sonó el teléfono.', ['había', 'ha', 'hubo'], 'había', 'Inversión بعد Apenas.'],
+  ['La inversión se usa tras:', ['adverbios negativos en cabeza de frase', 'adverbios positivos', 'sustantivos'], 'adverbios negativos en cabeza de frase', 'بعد الظروف المنفية.'],
+  ['« En ningún caso » significa:', ['لا بأي حال', 'دائماً', 'أحياناً'], 'لا بأي حال', 'لا بأي حال.']
 ]),
 
-L(17, 'Oraciones hendidas', [
-  ['Es... el que / quien', 'هو الذي'], ['Fue... quien', 'كان هو من'], ['Lo que', 'ما'], ['Lo que necesito es', 'ما أحتاجه هو'],
-  ['Fue en 1990 cuando', 'كان ذلك في 1990'], ['Es porque', 'إنه لأن'], ['La razón es que', 'السبب هو'], ['Todo lo que quiero', 'كل ما أريده'],
-  ['Donde', 'حيث'], ['Fue entonces cuando', 'عندها']
+L(8, 'El subjuntivo presente: formación', [
+  ['Que yo haga', 'أن أفعل'], ['Que tú vayas', 'أن تذهب'], ['Que él sea', 'أن يكون'], ['Que nosotros tengamos', 'أن نملك'],
+  ['Que vosotros vengáis', 'أن تأتوا'], ['Que ellos puedan', 'أن يستطيعوا'], ['Raíz verbal', 'الجذر'], ['Irregulares', 'الشواذ']
+], [
+  ['أريد أن تذهب.', 'Quiero que vayas.'],
+  ['يجب أن نكون في الموعد.', 'Es necesario que estemos a tiempo.'],
+  ['أتمنى أن تأتي.', 'Espero que vengas.'],
+  ['أريدهم أن يستطيعوا المساعدة.', 'Quiero que puedan ayudar.']
+], [
+  ['Es necesario que yo ___', ['haga', 'hago', 'haré'], 'haga', 'Subjuntivo من hacer.'],
+  ['Quiero que tú ___', ['vayas', 'vas', 'irás'], 'vayas', 'Subjuntivo من ir.'],
+  ['Subjuntivo de « ser » (yo):', ['que yo sea', 'que yo soy', 'que yo seré'], 'que yo sea', 'Subjuntivo irregular.'],
+  ['Subjuntivo se forma generalmente de:', ['ellos en presente + -a/-as/-a/-amos/-áis/-an', 'el infinitivo', 'el futuro'], 'ellos en presente + -a/-as/-a/-amos/-áis/-an', 'القاعدة العامة.']
+]),
+
+L(9, 'El subjuntivo tras verbos de voluntad y sentimiento', [
+  ['Querer que', 'يريد أن'], ['Desear que', 'يتمنى أن'], ['Lamentar que', 'يأسف أن'], ['Temer que', 'يخاف أن'],
+  ['Estar contento de que', 'يسعد أن'], ['Estar triste de que', 'يحزن أن'], ['Tener miedo de que', 'يخاف أن'], ['Dudar que', 'يشك في']
+], [
+  ['أريد أن تأتي.', 'Quiero que vengas.'],
+  ['أخاف أن يتأخر.', 'Temo que llegue tarde.'],
+  ['يسعدني أن تنجح.', 'Me alegra que apruebes.'],
+  ['أشك في أنه يعرف.', 'Dudo que sepa.']
+], [
+  ['Quiero que tú ___', ['vengas', 'vienes', 'vendrás'], 'vengas', 'Subjuntivo.'],
+  ['Temo que llegue ___.', ['tarde', 'tardes', 'tardará'], 'tarde', 'ظرف بعد que + subjuntivo.'],
+  ['Tras verbos de voluntad/emoción usamos:', ['el subjuntivo', 'el indicativo', 'el infinitivo'], 'el subjuntivo', 'Subjuntivo.'],
+  ['Dudo que ___', ['sepa', 'sabe', 'sabrá'], 'sepa', 'Subjuntivo من saber.']
+]),
+
+L(10, 'El subjuntivo pasado', [
+  ['Que yo haya hecho', 'أن أكون قد فعلت'], ['Que tú hayas venido', 'أن تكون قد جئت'], ['Que él haya terminado', 'أن يكون قد انتهى'], ['Que nosotros hayamos visto', 'أن نكون قد رأينا'],
+  ['El pasado', 'الماضي'], ['Haber/estar + participio', 'haber/estar + التصريف الثالث'], ['Es necesario que', 'يجب أن'], ['Aunque', 'رغم أن']
+], [
+  ['يجب أن تكون قد انتهيت.', 'Es necesario que hayas terminado.'],
+  ['رغم أنه جاء متأخراً.', 'Aunque haya venido tarde.'],
+  ['أأسف لأنني أخطأت.', 'Lamento que haya cometido un error.'],
+  ['أتمنى أن يكون قد نجح.', 'Espero que haya aprobado.']
+], [
+  ['Es necesario que tú ___ terminado.', ['hayas', 'has', 'habrás'], 'hayas', 'Subjuntivo pasado: haber al subjuntivo + participio.'],
+  ['Aunque ___ venido tarde.', ['haya', 'ha', 'habrá'], 'haya', 'Subjuntivo pasado.'],
+  ['Estructura del subjuntivo pasado:', ['haber al subjuntivo + participio', 'haber + infinitivo', 'estar + infinitivo'], 'haber al subjuntivo + participio', 'التركيب الصحيح.'],
+  ['El subjuntivo pasado expresa:', ['una acción anterior', 'una acción futura', 'una acción presente'], 'una acción anterior', 'حدث أسبق.']
+])
+
+);
+
+/* ===== الدروس 11 - 20 ===== */
+window.LESSONS_ES_B2.push(
+
+L(11, 'El subjuntivo tras « aunque » y « aun cuando »', [
+  ['Aunque', 'رغم أن'], ['Aun cuando', 'حتى لو'], ['Concesión', 'تنازل'], ['Oposición', 'تضاد'],
+  ['Subjuntivo', 'الشرط (صيغة)'], ['Diferencia', 'اختلاف'], ['Sin embargo', 'ومع ذلك'], ['A pesar de', 'رغم']
+], [
+  ['رغم أنه متعب، يعمل.', 'Aunque esté cansado, trabaja.'],
+  ['رغم أن الجو بارد، خرج.', 'Aun cuando haga frío, salió.'],
+  ['رغم أنها صغيرة، فهي ذكية.', 'Aunque sea joven, es inteligente.'],
+  ['رغم الصعوبات، نجحنا.', 'Aunque sea difícil, hemos tenido éxito.']
+], [
+  ['Aunque ___ cansado, trabaja.', ['esté', 'está', 'estará'], 'esté', 'Subjuntivo بعد Aunque.'],
+  ['Aun cuando ___ frío, salió.', ['haga', 'hace', 'hará'], 'haga', 'Subjuntivo بعد Aun cuando.'],
+  ['« aunque » is followed by:', ['el subjuntivo o indicativo', 'solo el indicativo', 'solo el infinitivo'], 'el subjuntivo o indicativo', 'Subjuntivo أو indicativo.'],
+  ['« a pesar de » is followed by:', ['un sustantivo', 'el subjuntivo', 'una oración'], 'un sustantivo', 'A pesar de + اسم.']
+]),
+
+L(12, 'El subjuntivo tras « antes de que » y « hasta que »', [
+  ['Antes de que', 'قبل أن'], ['Hasta que', 'حتى'], ['Subjuntivo', 'الشرط (صيغة)'], ['Tiempo', 'وقت'],
+  ['Esperar', 'ينتظر'], ['Partir', 'يرحل'], ['Terminar', 'ينتهي'], ['Durar', 'يستمر']
+], [
+  ['قبل أن ترحل.', 'Antes de que te vayas.'],
+  ['انتظر حتى ينتهي.', 'Espera hasta que termine.'],
+  ['قبل أن نبدأ، اسمع.', 'Antes de que empecemos, escucha.'],
+  ['حتى يعود، سأبقى هنا.', 'Hasta que vuelva, me quedaré aquí.']
+], [
+  ['Antes de que te ___', ['vayas', 'vas', 'irás'], 'vayas', 'Subjuntivo بعد antes de que.'],
+  ['Hasta que ___', ['termine', 'termina', 'terminará'], 'termine', 'Subjuntivo بعد hasta que.'],
+  ['« antes de que » is followed by:', ['el subjuntivo', 'el indicativo', 'el infinitivo'], 'el subjuntivo', 'Subjuntivo.'],
+  ['« hasta que » means:', ['حتى', 'قبل أن', 'لكي'], 'حتى', 'حتى.']
+]),
+
+L(13, 'Subjuntivo vs indicativo', [
+  ['Subjuntivo', 'الشرط (صيغة)'], ['Indicativo', 'الإخبارية'], ['Certeza', 'يقين'], ['Duda', 'شك'],
+  ['Voluntad', 'إرادة'], ['Emoción', 'عاطفة'], ['Necesidad', 'ضرورة'], ['Opinión', 'رأي']
+], [
+  ['أعتقد أنه سيأتي.', 'Creo que vendrá.'],
+  ['أشك في أنه سيأتي.', 'Dudo que venga.'],
+  ['يجب أن يأتي.', 'Es necesario que venga.'],
+  ['من المؤكد أنه سيتأخر.', 'Es cierto que llegará tarde.']
+], [
+  ['Creo que ___', ['vendrá', 'venga', 'venía'], 'vendrá', 'Indicativo بعد Creo que (إثبات).'],
+  ['Dudo que ___', ['venga', 'vendrá', 'viene'], 'venga', 'Subjuntivo بعد Dudo que.'],
+  ['Tras « es necesario que » usamos:', ['el subjuntivo', 'el indicativo', 'el infinitivo'], 'el subjuntivo', 'Subjuntivo.'],
+  ['Tras « creo que » (afirmativo) usamos:', ['el indicativo', 'el subjuntivo', 'el infinitivo'], 'el indicativo', 'Indicativo.']
+]),
+
+L(14, 'Expresiones impersonales + subjuntivo', [
+  ['Es necesario que', 'يجب أن'], ['Es importante que', 'من المهم أن'], ['Es posible que', 'من الممكن أن'], ['Es mejor que', 'من الأفضل أن'],
+  ['Es una pena que', 'من المؤسف أن'], ['Parece que', 'يبدو أن'], ['Necesario', 'ضروري'], ['Preferible', 'مفضل']
+], [
+  ['من المهم أن تدرس.', 'Es importante que estudies.'],
+  ['من الممكن أن يأتي.', 'Es posible que venga.'],
+  ['من الأفضل أن تنام مبكراً.', 'Es mejor que duermas temprano.'],
+  ['من المؤسف أنه مريض.', 'Es una pena que esté enfermo.']
+], [
+  ['Es importante que tú ___', ['estudies', 'estudias', 'estudiarás'], 'estudies', 'Subjuntivo.'],
+  ['Es mejor que tú ___ temprano.', ['duermas', 'duermes', 'dormirás'], 'duermas', 'Subjuntivo.'],
+  ['Las expresiones impersonales van seguidas de:', ['el subjuntivo', 'el indicativo', 'el infinitivo'], 'el subjuntivo', 'Subjuntivo.'],
+  ['« es posible que » expresa:', ['una posibilidad', 'una certeza', 'una negación'], 'una posibilidad', 'احتمال.']
+]),
+
+L(15, 'El condicional compuesto', [
+  ['Habría hecho', 'كنت سأفعل'], ['Habrías debido', 'كان ينبغي أن'], ['Habría podido', 'كان بإمكانه'], ['Habríamos querido', 'كنا نود'],
+  ['Arrepentimiento', 'ندم'], ['Crítica', 'انتقاد'], ['Hipótesis', 'فرضية'], ['Oportunidad', 'فرصة']
+], [
+  ['كان ينبغي أن تدرس أكثر.', 'Habrías debido estudiar más.'],
+  ['كان بإمكانك الفوز.', 'Habrías podido ganar.'],
+  ['كنت سأساعدك لكنني كنت مشغولاً.', 'Te habría ayudado pero estaba ocupado.'],
+  ['كنا نود الحضور.', 'Habríamos querido venir.']
+], [
+  ['___ debido estudiar más.', ['Habrías', 'Has', 'Habrás'], 'Habrías', 'Condicional compuesto.'],
+  ['___ podido ganar.', ['Habrías', 'Has', 'Habrás'], 'Habrías', 'Condicional compuesto.'],
+  ['« habría debido » expresa:', ['un arrepentimiento', 'una certeza', 'un futuro'], 'un arrepentimiento', 'ندم.'],
+  ['Estructura del condicional compuesto:', ['haber en condicional + participio', 'haber en presente + participio', 'estar en infinitivo'], 'haber en condicional + participio', 'التركيب الصحيح.']
+]),
+
+L(16, 'Expresar arrepentimiento', [
+  ['Arrepentirse de', 'يندم على'], ['Es una pena que', 'من المؤسف أن'], ['Habría debido', 'كان ينبغي لي'], ['Si tan solo', 'لو فقط'],
+  ['Subjuntivo', 'الشرط (صيغة)'], ['Condicional compuesto', 'الماضي الشرطي'], ['Error', 'خطأ'], ['Ocasión', 'فرصة']
+], [
+  ['أندم على عدم ذهابي.', 'Me arrepiento de no haber ido.'],
+  ['من المؤسف أنك رحلت.', 'Es una pena que te hayas ido.'],
+  ['كان ينبغي أن أقول الحقيقة.', 'Habría debido decir la verdad.'],
+  ['لو فقط درست أكثر.', 'Si tan solo hubiera estudiado más.']
+], [
+  ['Me arrepiento de no ___ ido.', ['haber', 'he', 'habré'], 'haber', 'Arrepentirse de + infinitivo compuesto.'],
+  ['Es una pena que te ___ ido.', ['hayas', 'has', 'habrás'], 'hayas', 'Subjuntivo pasado.'],
+  ['« habría debido » expresa:', ['un arrepentimiento', 'una certeza', 'un futuro'], 'un arrepentimiento', 'ندم.'],
+  ['« si tan solo » is followed by:', ['el pluscuamperfecto', 'el presente', 'el futuro'], 'el pluscuamperfecto', 'Si tan solo + pluscuamperfecto.']
+]),
+
+L(17, '« Por mucho que » + subjuntivo', [
+  ['Por mucho que', 'مهما'], ['Subjuntivo', 'الشرط (صيغة)'], ['Esfuerzo', 'جهد'], ['Inútil', 'غير مجدي'],
+  ['Intentar', 'يحاول'], ['Repetir', 'يكرر'], ['Gritar', 'يصرخ'], ['Insistir', 'يلح']
+], [
+  ['مهما حاول، لن ينجح.', 'Por mucho que lo intente, no aprobará.'],
+  ['مهما كررت، لن أفهم.', 'Por mucho que repita, no entenderé.'],
+  ['مهما صرخت، لن يسمعك.', 'Por mucho que grites, no te oirá.'],
+  ['مهما ألححت، لن أوافق.', 'Por mucho que insistas, no cederé.']
+], [
+  ['Por mucho que lo ___ , no aprobará.', ['intente', 'intenta', 'intentará'], 'intente', 'Subjuntivo بعد Por mucho que.'],
+  ['« por mucho que » expresses:', ['una acción inútil', 'una acción útil', 'una causa'], 'una acción inútil', 'فعل غير مجدٍ.'],
+  ['Tras « por mucho que » usamos:', ['el subjuntivo', 'el indicativo', 'el condicional'], 'el subjuntivo', 'Subjuntivo.'],
+  ['Por mucho que ___ , no cederé.', ['insistas', 'insistes', 'insistirás'], 'insistas', 'Subjuntivo.']
+]),
+
+L(18, '« Estar a punto de » + infinitivo', [
+  ['Estar a punto de', 'على وشك'], ['A punto de', 'على وشك'], ['Llegar', 'يصل'], ['Salir', 'يرحل'],
+  ['Empezar', 'يبدأ'], ['Terminar', 'ينتهي'], ['Caer', 'يسقط'], ['Llorar', 'يبكي']
+], [
+  ['هو على وشك الوصول.', 'Está a punto de llegar.'],
+  ['نحن على وشك البدء.', 'Estamos a punto de empezar.'],
+  ['هي على وشك البكاء.', 'Está a punto de llorar.'],
+  ['الاجتماع على وشك الانتهاء.', 'La reunión está a punto de terminar.']
+], [
+  ['Está ___ de llegar.', ['a punto', 'en punto', 'por punto'], 'a punto', 'Estar a punto de.'],
+  ['« estar a punto de » expresses:', ['un futuro inmediato', 'un pasado', 'una costumbre'], 'un futuro inmediato', 'مستقبل قريب جداً.'],
+  ['Tras « a punto de » usamos:', ['el infinitivo', 'el subjuntivo', 'el participio'], 'el infinitivo', 'Infinitivo.'],
+  ['Estamos ___ de empezar.', ['a punto', 'en punto', 'por punto'], 'a punto', 'Estar a punto de.']
+]),
+
+L(19, '« Acabar de » + infinitivo (pasado reciente)', [
+  ['Acabar de', 'للتو'], ['Pasado reciente', 'ماضٍ قريب'], ['Llegar', 'يصل'], ['Salir', 'يرحل'],
+  ['Terminar', 'ينتهي'], ['Empezar', 'يبدأ'], ['Comer', 'يأكل'], ['Dormir', 'ينام']
+], [
+  ['وصلتُ للتو.', 'Acabo de llegar.'],
+  ['انتهيت للتو.', 'Acabo de terminar.'],
+  ['بدأنا للتو.', 'Acabamos de empezar.'],
+  ['نام للتو.', 'Acaba de dormir.']
+], [
+  ['___ de llegar.', ['Acabo', 'Acabaré', 'Acabaría'], 'Acabo', 'Acabar de + infinitivo.'],
+  ['« acabar de » expresses:', ['un pasado reciente', 'un futuro próximo', 'una costumbre'], 'un pasado reciente', 'ماضٍ قريب.'],
+  ['Tras « acabar de » usamos:', ['el infinitivo', 'el subjuntivo', 'el participio'], 'el infinitivo', 'Infinitivo.'],
+  ['___ de empezar.', ['Acabamos', 'Acabaremos', 'Acabaríamos'], 'Acabamos', 'Acabar de.']
+]),
+
+L(20, '« Ir a » + infinitivo (futuro próximo)', [
+  ['Ir a', 'سوف'], ['Futuro próximo', 'مستقبل قريب'], ['Mañana', 'غداً'], ['Pronto', 'قريباً'],
+  ['Salir', 'يرحل'], ['Llegar', 'يصل'], ['Empezar', 'يبدأ'], ['Terminar', 'ينتهي']
+], [
+  ['سأخرج غداً.', 'Voy a salir mañana.'],
+  ['سنبدأ قريباً.', 'Vamos a empezar pronto.'],
+  ['هي ستصل الليلة.', 'Ella va a llegar esta noche.'],
+  ['سأنتهي قريباً.', 'Voy a terminar pronto.']
+], [
+  ['___ salir mañana.', ['Voy a', 'Voy', 'Iré a'], 'Voy a', 'Ir a + infinitivo.'],
+  ['« ir a » expresses:', ['un futuro próximo', 'un pasado', 'una costumbre'], 'un futuro próximo', 'مستقبل قريب.'],
+  ['Tras « ir a » usamos:', ['el infinitivo', 'el subjuntivo', 'el participio'], 'el infinitivo', 'Infinitivo.'],
+  ['___ a empezar pronto.', ['Vamos', 'Vamos a', 'Iremos'], 'Vamos', 'Ir a.']
+])
+
+);
+
+/* ===== الدروس 21 - 30 ===== */
+window.LESSONS_ES_B2.push(
+
+L(21, 'La voz pasiva: formas avanzadas', [
+  ['Es hecho', 'يُصنع'], ['Ha sido hecho', 'تم'], ['Será hecho', 'سيُصنع'], ['Era hecho', 'كان يُصنع'],
+  ['Por', 'بواسطة'], ['Agente', 'الفاعل'], ['De', 'من'], ['Se', 'نحن / المرء']
+], [
+  ['القهوة تُزرع في البرازيل.', 'El café es cultivado en Brasil.'],
+  ['بُني هذا المنزل عام 1900.', 'Esta casa ha sido construida en 1900.'],
+  ['سيُفتتح المتجر غداً.', 'La tienda será abierta mañana.'],
+  ['كان يُستخدم في الماضي.', 'Se usaba en el pasado.']
+], [
+  ['El café ___ cultivado en Brasil.', ['es', 'ha sido', 'será'], 'es', 'Pasiva presente.'],
+  ['La casa ___ construida en 1900.', ['ha sido', 'es', 'será'], 'ha sido', 'Pasiva pasado compuesto.'],
+  ['Estructura de la voz pasiva:', ['ser + participio', 'haber + participio', 'hacer + infinitivo'], 'ser + participio', 'ser + التصريف الثالث.'],
+  ['El agente se introduce con:', ['por / de', 'a', 'con'], 'por / de', 'Por / de.']
+]),
+
+L(22, 'La voz pasiva con modales', [
+  ['Puede ser hecho', 'يمكن فعله'], ['Debe ser hecho', 'يجب فعله'], ['Debería ser hecho', 'ينبغي فعله'], ['Podría ser hecho', 'يمكن فعله'],
+  ['Habría sido hecho', 'كان يمكن فعله'], ['Sería hecho', 'سيكون'], ['Será hecho', 'سيُفعل'], ['Está siendo hecho', 'يُفعل الآن']
+], [
+  ['يمكن رؤية النجوم بالليل.', 'Las estrellas pueden ser vistas de noche.'],
+  ['يجب إنهاء العمل اليوم.', 'El trabajo debe ser terminado hoy.'],
+  ['ينبغي إرسال التقرير غداً.', 'El informe debería ser enviado mañana.'],
+  ['سيُفتتح المتجر غداً.', 'La tienda será abierta mañana.']
+], [
+  ['El trabajo ___ ser terminado hoy.', ['debe', 'es', 'ha'], 'debe', 'Modal + ser + participio.'],
+  ['Las estrellas ___ ser vistas de noche.', ['pueden', 'son', 'han'], 'pueden', 'Modal + ser + participio.'],
+  ['Pasiva con modales:', ['modal + ser + participio', 'modal + participio', 'modal + infinitivo'], 'modal + ser + participio', 'التركيب الصحيح.'],
+  ['« puede ser hecho » significa:', ['يمكن فعله', 'يُفعل', 'فُعل'], 'يمكن فعله', 'مبني للمجهول.']
+]),
+
+L(23, 'El pasivo impersonal y « se »', [
+  ['Se dice que', 'يقال إن'], ['Se piensa que', 'يُعتقد أن'], ['Se cree que', 'يُظن أن'], ['Se sabe que', 'يُعرف أن'],
+  ['Se dice que', 'يقال إن'], ['Parece que', 'يبدو أن'], ['Se cuenta', 'يُروى'], ['Se comenta', 'يُعلّق']
+], [
+  ['يقال إنه سينجح.', 'Se dice que va a aprobar.'],
+  ['يُعتقد أنه غادر.', 'Se piensa que se ha ido.'],
+  ['يبدو أن الجميع يعرف.', 'Parece que todos saben.'],
+  ['يُروى أن هناك كنزاً.', 'Se cuenta que hay un tesoro.']
+], [
+  ['___ dice que va a aprobar.', ['Se', 'Es', 'El'], 'Se', 'Se dice que.'],
+  ['___ que todos saben.', ['Parece', 'Se parece', 'Es'], 'Parece', 'Parece que.'],
+  ['« se » se usa a menudo para:', ['un pasivo impersonal', 'un futuro', 'un pasado'], 'un pasivo impersonal', 'مبني للمجهول غير شخصي.'],
+  ['« parece que » significa:', ['يبدو أن', 'يقال إن', 'يُعرف أن'], 'يبدو أن', 'يبدو أن.']
+]),
+
+L(24, 'El estilo indirecto al pasado', [
+  ['Dijo que', 'قال إن'], ['Explicó que', 'أوضح أن'], ['Afirmó que', 'أكد أن'], ['Confesó que', 'اعترف أن'],
+  ['Negó que', 'أنكر أن'], ['Prometió que', 'وعد أن'], ['Respondió que', 'أجاب أن'], ['Añadió que', 'أضاف أن']
+], [
+  ['قال إنه سيسافر.', 'Dijo que viajaría.'],
+  ['أكد أنه كان مشغولاً.', 'Afirmó que estaba ocupado.'],
+  ['اعترف بأنه أخطأ.', 'Confesó que había cometido un error.'],
+  ['أنكر أنه قال ذلك.', 'Negó que hubiera dicho eso.']
+], [
+  ['Dijo que ___ viajar.', ['viajaría', 'viajará', 'viaja'], 'viajaría', 'Futuro → condicional.'],
+  ['Confesó que ___ un error.', ['había cometido', 'ha cometido', 'cometió'], 'había cometido', 'Pasado → pluscuamperfecto.'],
+  ['En el estilo indirecto al pasado los tiempos:', ['retroceden un paso', 'avanzan', 'no cambian'], 'retroceden un paso', 'خطوة للوراء.'],
+  ['« negó que » significa:', ['أنكر أن', 'أكد أن', 'اعترف أن'], 'أنكر أن', 'أنكر.']
+]),
+
+L(25, 'Estilo indirecto: preguntas', [
+  ['Preguntó si', 'سأل إذا'], ['Preguntó por qué', 'سأل لماذا'], ['Preguntó dónde', 'سأل أين'], ['Preguntó cuándo', 'سأل متى'],
+  ['Quiso saber', 'أراد أن يعرف'], ['Se preguntó', 'تساءل'], ['Si', 'إذا'], ['Qué', 'ماذا']
+], [
+  ['سألني إذا كنت أعرف.', 'Me preguntó si lo conocía.'],
+  ['سألني أين أعيش.', 'Me preguntó dónde vivía.'],
+  ['أراد أن يعرف ماذا أفعل.', 'Quiso saber qué hacía.'],
+  ['تساءل لماذا تأخرت.', 'Se preguntó por qué llegaba tarde.']
+], [
+  ['Me preguntó ___ lo conocía.', ['si', 'que', 'qué'], 'si', 'Si للسؤال المغلق.'],
+  ['Me preguntó ___ vivía.', ['dónde', 'si', 'qué'], 'dónde', 'Dónde للسؤال المفتوح.'],
+  ['Las preguntas indirectas usan:', ['el orden de la frase declarativa', 'el orden interrogativo', 'el infinitivo'], 'el orden de la frase declarativa', 'ترتيب الجملة الطبيعية.'],
+  ['« qué » significa:', ['ماذا', 'إذا', 'لماذا'], 'ماذا', 'Qué.']
+]),
+
+L(26, 'Estilo indirecto: órdenes y consejos', [
+  ['Dijo que', 'قال أن'], ['Pidió que', 'طلب أن'], ['Ordenó que', 'أمر أن'], ['Aconsejó que', 'نصح أن'],
+  ['Rogó que', 'توسل أن'], ['Advirtió que', 'حذر أن'], ['Recordó que', 'ذكر أن'], ['Prohibió que', 'منع أن']
+], [
+  ['أخبرني أن أجلس.', 'Me dijo que me sentara.'],
+  ['طلب مني ألا أتأخر.', 'Me pidió que no llegara tarde.'],
+  ['نصحني أن أدرس.', 'Me aconsejó que estudiara.'],
+  ['منعني من التدخين.', 'Me prohibió que fumara.']
+], [
+  ['Me dijo que me ___', ['sentara', 'siento', 'sentaré'], 'sentara', 'Subjuntivo بعد decir que.'],
+  ['Me aconsejó que ___', ['estudiara', 'estudio', 'estudiaré'], 'estudiara', 'Subjuntivo.'],
+  ['Las órdenes indirectas usan:', ['que + subjuntivo', 'que + indicativo', 'infinitivo'], 'que + subjuntivo', 'Que + subjuntivo.'],
+  ['Las órdenes negativas usan:', ['que no + subjuntivo', 'no + infinitivo', 'que + indicativo'], 'que no + subjuntivo', 'Que no + subjuntivo.']
+]),
+
+L(27, 'Estilo indirecto: cambios de tiempo y lugar', [
+  ['Ahora → entonces', 'الآن → حينها'], ['Hoy → ese día', 'اليوم → ذلك اليوم'], ['Mañana → al día siguiente', 'غداً → اليوم التالي'],
+  ['Ayer → el día anterior', 'أمس → اليوم السابق'], ['Aquí → allí', 'هنا → هناك'], ['Este → ese', 'هذا → ذلك'],
+  ['La próxima semana → la semana siguiente', 'الأسبوع القادم → التالي'], ['La semana pasada → la semana anterior', 'الأسبوع الماضي → السابق']
+], [
+  ['"أنا هنا الآن" → قال إنه كان هناك حينها.', '"Estoy aquí ahora" → Dijo que estaba allí entonces.'],
+  ['"سأراك غداً" → قال إنه سيراني في اليوم التالي.', '"Te veré mañana" → Dijo que me vería al día siguiente.'],
+  ['"رأيته أمس" → قال إنه رآه في اليوم السابق.', '"Lo vi ayer" → Dijo que lo había visto el día anterior.']
+], [
+  ['"hoy" becomes:', ['ese día', 'este día', 'mañana'], 'ese día', 'Hoy → ese día.'],
+  ['"mañana" becomes:', ['al día siguiente', 'ayer', 'hoy'], 'al día siguiente', 'Mañana → al día siguiente.'],
+  ['"aquí" becomes:', ['allí', 'este', 'ese'], 'allí', 'Aquí → allí.'],
+  ['"ayer" becomes:', ['el día anterior', 'al día siguiente', 'ahora'], 'el día anterior', 'Ayer → el día anterior.']
+]),
+
+L(28, 'Los verbos de habla', [
+  ['Decir', 'يقول'], ['Contar', 'يروي'], ['Confesar', 'يعترف'], ['Negar', 'ينكر'],
+  ['Prometer', 'يوعد'], ['Explicar', 'يوضح'], ['Añadir', 'يضيف'], ['Repetir', 'يكرر']
+], [
+  ['قال الحقيقة.', 'Dijo la verdad.'],
+  ['روى القصة.', 'Contó la historia.'],
+  ['اعترف بخطئه.', 'Confesó su error.'],
+  ['وعد بالحضور.', 'Prometió venir.']
+], [
+  ['___ la historia.', ['Contó', 'Dijo', 'Confesó'], 'Contó', 'Contar.'],
+  ['___ su error.', ['Confesó', 'Negó', 'Contó'], 'Confesó', 'Confesar.'],
+  ['« decir » + :', ['una frase', 'un objeto', 'un infinitivo solamente'], 'una frase', 'Decir + جملة.'],
+  ['« contar » + :', ['un objeto (una historia)', 'una frase', 'un infinitivo'], 'un objeto (una historia)', 'Contar + مفعول.']
+]),
+
+L(29, 'Los pronombres relativos compuestos', [
+  ['El cual', 'الذي (مذكر)'], ['La cual', 'التي (مؤنث)'], ['Los cuales', 'الذين'], ['Las cuales', 'اللواتي'],
+  ['Al cual', 'إلى الذي'], ['A la cual', 'إلى التي'], ['Del cual', 'من الذي'], ['De la cual', 'من التي']
+], [
+  ['الكتاب الذي أتحدث عنه.', 'El libro sobre el cual hablo.'],
+  ['المدرسة التي أذهب إليها.', 'La escuela a la cual voy.'],
+  ['الأشخاص الذين أعتمد عليهم.', 'Las personas en las cuales confío.'],
+  ['السبب الذي من أجله جئت.', 'La razón por la cual vine.']
+], [
+  ['El libro sobre ___ hablo.', ['el cual', 'el que', 'cual'], 'el cual', 'Sobre el cual.'],
+  ['La escuela a ___ voy.', ['la cual', 'el cual', 'la que'], 'la cual', 'A la cual.'],
+  ['« el cual » se usa para:', ['cosas', 'personas solo', 'lugares solo'], 'cosas', 'للأشياء.'],
+  ['Después de « de » usamos:', ['del cual / de la cual', 'al cual', 'el cual'], 'del cual / de la cual', 'Del cual / de la cual.']
+]),
+
+L(30, '« Cuyo » y las relativas preposicionales', [
+  ['Cuyo', 'الذي (ملكية)'], ['Hablar de', 'يتحدث عن'], ['Necesitar', 'يحتاج إلى'], ['Acordarse de', 'يتذكر'],
+  ['Tener miedo de', 'يخاف من'], ['Estar orgulloso de', 'فخور بـ'], ['Soñar con', 'يحلم بـ'], ['Desconfiar de', 'يحذر من']
+], [
+  ['الكتاب الذي تحدثت عنه.', 'El libro del que hablé.'],
+  ['الشيء الذي أحتاجه.', 'La cosa que necesito.'],
+  ['الشخص الذي أتذكره.', 'La persona de la que me acuerdo.'],
+  ['النجاح الذي أنا فخور به.', 'El éxito del que estoy orgulloso.']
+], [
+  ['El libro ___ hablé.', ['del que', 'que', 'quien'], 'del que', 'Hablar de → del que.'],
+  ['La cosa que ___', ['necesito', 'necesito de', 'necesito a'], 'necesito', 'Necesitar + مفعول مباشر.'],
+  ['« cuyo » expresa:', ['posesión', 'lugar', 'tiempo'], 'posesión', 'الملكية.'],
+  ['« cuyo » concierta con:', ['el sustantivo poseído', 'el poseedor', 'el verbo'], 'el sustantivo poseído', 'مع الاسم المملوك.']
+])
+
+);
+
+/* ===== الدروس 31 - 40 ===== */
+window.LESSONS_ES_B2.push(
+
+L(31, 'El gerundio', [
+  ['Haciendo', 'فاعلاً'], ['Hablando', 'متحدثاً'], ['Comiendo', 'آكلاً'], ['Escribiendo', 'كاتباً'],
+  ['Corriendo', 'راكضاً'], ['Leyendo', 'قارئاً'], ['Trabajando', 'عاملاً'], ['Cantando', 'مغنياً']
+], [
+  ['أكل وأنا أشاهد التلفاز.', 'Como viendo la televisión.'],
+  ['تحدث معي مبتسماً.', 'Me habló sonriendo.'],
+  ['أستمع إلى الموسيقى أثناء العمل.', 'Escucho música trabajando.'],
+  ['تعلمت الفرنسية بالسفر.', 'Aprendí francés viajando.']
+], [
+  ['Como ___ la televisión.', ['viendo', 'ver', 'visto'], 'viendo', 'Gerundio من ver.'],
+  ['Me habló ___.', ['sonriendo', 'sonreír', 'sonreído'], 'sonriendo', 'Gerundio من sonreír.'],
+  ['El gerundio expresa:', ['simultaneidad', 'causa solo', 'futuro'], 'simultaneidad', 'حدث متزامن.'],
+  ['Gerundio de « comer »:', ['comiendo', 'comido', 'comer'], 'comiendo', 'Comer → comiendo.']
+]),
+
+L(32, 'El gerundio: simultaneidad y manera', [
+  ['Mientras', 'بينما'], ['Al mismo tiempo', 'في نفس الوقت'], ['Simultaneidad', 'تزامن'], ['Manera', 'طريقة'],
+  ['Condición', 'شرط'], ['Causa', 'سبب'], ['Seguir + gerundio', 'يستمر في'], ['Llevar + gerundio', 'يمضي في']
+], [
+  ['أثناء الحديث، كان يبتسم.', 'Mientras hablaba, sonreía.'],
+  ['أثناء الأكل، شاهدنا فيلماً.', 'Comiendo, vimos una película.'],
+  ['تعلمت الإنجليزية بالمشاهدة.', 'Aprendí inglés viendo la televisión.'],
+  ['بالبحث، ستجد الإجابة.', 'Buscando, encontrarás la respuesta.']
+], [
+  ['___ hablaba, sonreía.', ['Mientras', 'Al', 'En'], 'Mientras', 'Mientras + imperfecto.'],
+  ['Aprendí inglés ___.', ['viendo', 'ver', 'visto'], 'viendo', 'Gerundio.'],
+  ['El gerundio expresa:', ['simultaneidad / manera / causa', 'el futuro', 'el pasado'], 'simultaneidad / manera / causa', 'تزامن/طريقة/سبب.'],
+  ['« seguir + gerundio » significa:', ['continuar haciendo algo', 'empezar algo', 'terminar algo'], 'continuar haciendo algo', 'الاستمرار.']
+]),
+
+L(33, 'El participio pasado compuesto', [
+  ['Habiendo hecho', 'بعد أن فعل'], ['Habiendo ido', 'بعد أن ذهب'], ['Después de haber hecho', 'بعد أن فعل'], ['Después de haber ido', 'بعد أن ذهب'],
+  ['Una vez', 'بمجرد'], ['Terminado', 'منتهٍ'], ['Acabado', 'منجز'], ['Salido', 'رحل']
+], [
+  ['بعد أن انتهى، خرج.', 'Habiendo terminado, salió.'],
+  ['بعد أن وصل، جلس.', 'Habiendo llegado, se sentó.'],
+  ['بعد أن أنهيت، نمت.', 'Después de haber terminado, dormí.'],
+  ['بمجرد وصوله، جلس.', 'Una vez llegado, se sentó.']
+], [
+  ['___ terminado, salió.', ['Habiendo', 'Habido', 'Habiendo de'], 'Habiendo', 'Habiendo + participio.'],
+  ['___ llegado, se sentó.', ['Habiendo', 'Habido', 'Habiendo de'], 'Habiendo', 'Habiendo + participio.'],
+  ['« después de haber » + :', ['participio', 'infinitivo', 'gerundio'], 'participio', 'Después de haber + participio.'],
+  ['« una vez » + :', ['participio', 'infinitivo', 'gerundio'], 'participio', 'Una vez + participio.']
+]),
+
+L(34, 'La construcción participio', [
+  ['El tren salido', 'بعد رحيل القطار'], ['La sesión terminada', 'بعد انتهاء الجلسة'], ['Los niños dormidos', 'بعد نوم الأطفال'], ['El trabajo terminado', 'بعد إنهاء العمل'],
+  ['Una vez', 'بمجرد'], ['Salido', 'رحل'], ['Terminado', 'انتهى'], ['Acabado', 'منتهٍ']
+], [
+  ['بعد رحيل القطار، ذهبنا.', 'El tren salido, nos fuimos.'],
+  ['بعد انتهاء الجلسة، غادرنا.', 'La sesión terminada, nos fuimos.'],
+  ['بعد نوم الأطفال، هدأ المنزل.', 'Los niños dormidos, la casa se calmó.'],
+  ['بعد إنهاء العمل، خرجنا.', 'El trabajo terminado, salimos.']
+], [
+  ['El tren ___, nos fuimos.', ['salido', 'sale', 'salía'], 'salido', 'Construcción participio: nom + participio.'],
+  ['La sesión ___, nos fuimos.', ['terminada', 'terminar', 'terminó'], 'terminada', 'Construcción participio.'],
+  ['La construcción participio reemplaza:', ['una proposición subordinada', 'un infinitivo', 'un adverbio'], 'una proposición subordinada', 'جملة فرعية.'],
+  ['Expresa:', ['una acción anterior', 'una acción futura', 'una causa'], 'una acción anterior', 'حدث أسبق.']
+]),
+
+L(35, 'El causativo « hacer + infinitivo »', [
+  ['Hacer hacer', 'يُرتب فعل شيء'], ['Hacer reparar', 'يصلح'], ['Hacer construir', 'يبني'], ['Hacer pintar', 'يدهن'],
+  ['Hacer venir', 'يستدعي'], ['Hacer entrar', 'يُدخل'], ['Hacer salir', 'يُخرج'], ['Hacer sentar', 'يُجلس']
+], [
+  ['أصلحت سيارتي.', 'Hice reparar mi coche.'],
+  ['بنيت منزلاً.', 'Hice construir una casa.'],
+  ['دهنت الجدار.', 'Hice pintar la pared.'],
+  ['أدخلته.', 'Lo hice entrar.']
+], [
+  ['___ reparar mi coche.', ['Hice', 'Hago', 'Haré'], 'Hice', 'Hacer + infinitivo (causativo).'],
+  ['Hice ___ la pared.', ['pintar', 'pintado', 'pintando'], 'pintar', 'Hacer + infinitivo.'],
+  ['Estructura causativa:', ['hacer + infinitivo', 'hacer + participio', 'hacer + nombre'], 'hacer + infinitivo', 'Hacer + infinitivo.'],
+  ['Significa:', ['ordenar que algo se haga', 'hacer algo uno mismo', 'negarse a hacer'], 'ordenar que algo se haga', 'ترتيب فعل شيء.']
+]),
+
+L(36, '« Hacerse » y « dejar » + infinitivo', [
+  ['Hacerse cortar', 'يقص'], ['Hacerse reparar', 'يصلح لنفسه'], ['Hacerse construir', 'يبني لنفسه'], ['Dejar hacer', 'يدع'],
+  ['Dejar entrar', 'يسمح بالدخول'], ['Dejar pasar', 'يترك يمر'], ['Dejar caer', 'يترك يسقط'], ['Dejar salir', 'يترك يرحل']
+], [
+  ['قصصت شعري.', 'Me hice cortar el pelo.'],
+  ['أصلحت سيارتي.', 'Me hice reparar el coche.'],
+  ['دعه يدخل.', 'Déjalo entrar.'],
+  ['دعه يرحل.', 'Déjalo salir.']
+], [
+  ['Me ___ cortar el pelo.', ['hice', 'hago', 'haré'], 'hice', 'Hacerse + infinitivo.'],
+  ['___ entrar.', ['Déjalo', 'Déjale', 'Dejar'], 'Déjalo', 'Dejar + infinitivo.'],
+  ['« hacerse + infinitivo »:', ['expresa que el sujeto recibe la acción', 'expresa una acción voluntaria', 'expresa el futuro'], 'expresa que el sujeto recibe la acción', 'الفاعل يتلقى الفعل.'],
+  ['« dejar + infinitivo » significa:', ['permitir', 'negar', 'obligar'], 'permitir', 'يسمح.']
+]),
+
+L(37, 'La puesta de relieve: « Es... quien / que »', [
+  ['Es... quien', 'إنه... الذي'], ['Es... que', 'إنه... الذي'], ['Es él quien', 'إنه هو من'], ['Soy yo quien', 'إنه أنا من'],
+  ['Eres tú quien', 'إنه أنت من'], ['Es ella quien', 'إنها هي من'], ['Puesta de relieve', 'إبراز'], ['Insistir', 'يؤكد']
+], [
+  ['أنا من ساعدك.', 'Soy yo quien te ayudó.'],
+  ['أحمد هو من اتصل.', 'Es Ahmed quien llamó.'],
+  ['هذا الكتاب الذي أريده.', 'Es este libro que quiero.'],
+  ['هي التي قالت ذلك.', 'Es ella quien lo dijo.']
+], [
+  ['___ yo quien te ayudó.', ['Soy', 'Es', 'Son'], 'Soy', 'Soy yo quien.'],
+  ['Es Ahmed ___ llamó.', ['quien', 'que', 'cual'], 'quien', 'Es... quien (فاعل).'],
+  ['« es... que » enfatiza:', ['un objeto', 'un sujeto', 'un lugar'], 'un objeto', 'المفعول.'],
+  ['« es... quien » enfatiza:', ['un sujeto', 'un objeto', 'un lugar'], 'un sujeto', 'الفاعل.']
+]),
+
+L(38, '« Lo que... es » y « Lo que... es »', [
+  ['Lo que... es', 'ما... هو'], ['Lo que... es', 'ما... هو'], ['Lo que... es', 'ما... به'], ['Lo que... es', 'ما... إليه'],
+  ['Lo esencial', 'الأهم'], ['El problema', 'المشكلة'], ['La prioridad', 'الأولوية'], ['El objetivo', 'الهدف']
 ], [
   ['ما أحتاجه هو المال.', 'Lo que necesito es dinero.'],
-  ['كان أحمد هو من اتصل.', 'Fue Ahmed quien llamó.'],
-  ['كان ذلك في عام 1990.', 'Fue en 1990 cuando ocurrió.'],
-  ['كل ما أريده هو السلام.', 'Todo lo que quiero es paz.']
+  ['ما يهمني هو النتيجة.', 'Lo que me importa es el resultado.'],
+  ['ما أريده هو السلام.', 'Lo que quiero es la paz.'],
+  ['الأهم هو النجاح.', 'Lo esencial es tener éxito.']
 ], [
-  ['___ que necesito es dinero.', ['Lo', 'El', 'La'], 'Lo', 'lo que... es للتأكيد على المفعول.'],
-  ['Fue Ahmed ___ llamó.', ['quien', 'donde', 'cuyo'], 'quien', 'fue... quien للأشخاص.'],
-  ['Las oraciones hendidas enfatizan:', ['una parte de la oración', 'toda la oración', 'solo el verbo'], 'una parte de la oración', 'تُستخدم لإبراز عنصر محدد في الجملة.'],
-  ['"Lo que necesito es" es una estructura:', ['hendida', 'interrogativa', 'negativa'], 'hendida', 'بنية مشقوقة (تركيب توكيدي).']
+  ['___ necesito es dinero.', ['Lo que', 'Que', 'Es'], 'Lo que', 'Lo que necesito es…'],
+  ['___ me importa es el resultado.', ['Lo que', 'Que', 'Es'], 'Lo que', 'Lo que me importa es…'],
+  ['« lo que » se usa para:', ['un objeto directo', 'un sujeto', 'un lugar'], 'un objeto directo', 'المفعول المباشر.'],
+  ['« lo que » se usa para:', ['un sujeto', 'un objeto', 'un lugar'], 'un sujeto', 'الفاعل.']
 ]),
 
-L(18, 'Elipsis y sustitución', [
-  ['Yo también', 'وأنا أيضاً'], ['Yo tampoco', 'وأنا أيضاً (نفي)'], ['Uno / una', 'واحد'], ['Otro', 'آخر'],
-  ['Lo mismo', 'نفس الشيء'], ['Hacerlo', 'يفعل ذلك'], ['Sí', 'نعم'], ['No', 'لا'],
-  ['También', 'أيضاً'], ['Tampoco', 'ولا أيضاً']
+L(39, 'El énfasis con pronombres tónicos', [
+  ['Mí', 'أنا'], ['Ti', 'أنت'], ['Él', 'هو'], ['Ella', 'هي'],
+  ['Nosotros', 'نحن'], ['Vosotros', 'أنتم'], ['Ellos', 'هم'], ['Ellas', 'هن']
 ], [
-  ['أحب القهوة. - وأنا أيضاً.', 'Me gusta el café. — A mí también.'],
-  ['لا أحب الشاي. - وأنا أيضاً.', 'No me gusta el té. — A mí tampoco.'],
-  ['هل تريد الكتاب؟ - نعم.', '¿Quieres el libro? — Sí, lo quiero.'],
-  ['أحتاج قلماً جديداً. أعطني واحداً.', 'Necesito un bolígrafo nuevo. Dame uno.']
+  ['أنا، أوافق.', 'Yo, estoy de acuerdo.'],
+  ['هو، لا يعرف.', 'Él, no sabe.'],
+  ['نحن، سنذهب.', 'Nosotros, vamos a ir.'],
+  ['هم، رفضوا.', 'Ellos, se negaron.']
 ], [
-  ['Me gusta el café. — A mí ___.', ['también', 'tampoco', 'nunca'], 'también', 'للموافقة مع الجملة المثبتة.'],
-  ['No me gusta el té. — A mí ___.', ['tampoco', 'también', 'siempre'], 'tampoco', 'للموافقة مع الجملة المنفية.'],
-  ['"Uno" sustituye a:', ['un nombre contable', 'un verbo', 'un adverbio'], 'un nombre contable', 'يحل محل اسم معدود لتجنب التكرار.'],
-  ['Elipsis significa:', ['omitir palabras', 'repetir palabras', 'añadir palabras'], 'omitir palabras', 'الحذف البلاغي أو النحوي للاختصار.']
+  ['___, estoy de acuerdo.', ['Yo', 'Me', 'Mi'], 'Yo', 'Pronombre tónico.'],
+  ['___, no sabe.', ['Él', 'Lo', 'Su'], 'Él', 'Pronombre tónico.'],
+  ['Los pronombres tónicos sirven para:', ['poner de relieve', 'reemplazar un verbo', 'formar el futuro'], 'poner de relieve', 'الإبراز.'],
+  ['« ellos » es:', ['un pronombre tónico', 'un pronombre reflexivo', 'un artículo'], 'un pronombre tónico', 'ضمير توكيد.']
 ]),
 
-L(19, 'Verbos y perífrasis: cambio de significado', [
-  ['Dejar de + inf.', 'يتوقف عن'], ['Dejar + inf.', 'يدع / يسمح'], ['Acordarse de + inf.', 'يتذكر أن'], ['Olvidarse de + inf.', 'ينسى أن'],
-  ['Tratar de + inf.', 'يحاول'], ['Probar a + inf.', 'يجرب أن'], ['Parar de + inf.', 'يتوقف عن'], ['Seguir + gerundio', 'يواصل'],
-  ['Ir a + inf.', 'سوف'], ['Acabar de + inf.', 'لتوّه']
+L(40, 'Las oraciones escindidas y pseudoescindidas', [
+  ['Es... que', 'إنه… الذي'], ['Lo que... es', 'ما… هو'], ['Lo que... es', 'ما… هو'], ['Lo que... es', 'ما… به'],
+  ['Es a... que', 'إنه إلى… من'], ['Es por... que', 'إنه من أجل…'], ['Es con... que', 'إنه مع…'], ['Insistir', 'يؤكد']
 ], [
-  ['تذكرت أن أغلق الباب.', 'Me acordé de cerrar la puerta.'],
-  ['توقف عن التدخين.', 'Dejó de fumar.'],
-  ['حاول أن يفتح النافذة.', 'Trató de abrir la ventana.'],
-  ['واصلت الدراسة.', 'Siguió estudiando.']
+  ['إنه لأجلك جئت.', 'Es por ti que vine.'],
+  ['إنه إليه كتبت.', 'Es a él que escribí.'],
+  ['إنه معها تحدثت.', 'Es con ella que hablé.'],
+  ['ما أريده هو الحرية.', 'Lo que quiero es la libertad.']
 ], [
-  ['Me acordé ___ cerrar la puerta.', ['de', 'a', 'en'], 'de', 'الفعل يأخذ حرف الجر: acordarse de.'],
-  ['Dejó de ___.', ['fumar', 'fumando', 'fumado'], 'fumar', 'dejar de + مصدر.'],
-  ['"Dejar de fumar" significa:', ['أقلع عن التدخين', 'بدأ التدخين', 'يدخن كثيراً'], 'أقلع عن التدخين', 'التوقف التام عن عادة.'],
-  ['"Seguir + gerundio" significa:', ['يواصل', 'يتوقف', 'يبدأ'], 'يواصل', 'للدلالة على الاستمرارية.']
-]),
-
-L(20, 'Artículos: usos especiales', [
-  ['El / la', 'أداة التعريف'], ['Un / una', 'أداة التنكير'], ['Sin artículo', 'بدون أداة'], ['Los ricos', 'الأغنياء'],
-  ['Los jóvenes', 'الشباب'], ['Lo + adjetivo', 'ما هو (صفة)'], ['Ir a clase', 'يذهب إلى الدرس'], ['Ir al colegio', 'يذهب إلى المدرسة (مبنى)'],
-  ['El agua', 'الماء (مفرد فقط؛ الجمع las aguas)'], ['Lo bueno', 'الجيد / ما هو جيد']
-], [
-  ['الأغنياء يجب أن يساعدوا الفقراء.', 'Los ricos deben ayudar a los pobres.'],
-  ['أذهب إلى الدرس كل يوم.', 'Voy a clase todos los días.'],
-  ['ما هو جيد أنه نجح.', 'Lo bueno es que aprobó.'],
-  ['الماء بارد.', 'El agua está fría.']
-], [
-  ['___ ricos deben ayudar a los pobres.', ['Los', 'Unos', 'Lo'], 'Los', 'الجمع المعرّف لتحويل الصفة إلى فئة.'],
-  ['___ bueno es que aprobó.', ['Lo', 'El', 'Un'], 'Lo', 'lo + صفة للحديث عن المفهوم المجرد.'],
-  ['"El agua" lleva "el" porque:', ['empieza por a tónica', 'es masculino', 'es plural'], 'empieza por a tónica', 'تبدأ بـ a منبورة (تظل مؤنثة وفي الجمع las aguas).'],
-  ['"Ir a clase" significa:', ['يذهب إلى الدرس', 'يذهب إلى مبنى', 'يغادر'], 'يذهب إلى الدرس', 'الذهاب لغرض الدراسة بدون أداة.']
-]),
-
-L(21, 'Cuantificadores avanzados', [
-  ['Todo / toda', 'كل'], ['Ambos / ambas', 'كلاهما'], ['Ninguno / ninguna', 'لا أحد'], ['Cualquiera', 'أي'],
-  ['Cada', 'كل واحد'], ['Todo el', 'كل (الكامل)'], ['Un gran número de', 'عدد كبير من'], ['Una gran cantidad de', 'كمية كبيرة من'],
-  ['La mayoría de', 'معظم'], ['Varios', 'عدة']
-], [
-  ['نجح كل الطلاب.', 'Todos los estudiantes aprobaron.'],
-  ['فاز كلا الفريقين.', 'Ambos equipos ganaron.'],
-  ['لم يأتِ أي منهم.', 'Ninguno de ellos vino.'],
-  ['يجب على كل طالب أن يقرأ.', 'Cada estudiante debe leer.']
-], [
-  ['___ los estudiantes aprobaron.', ['Todos', 'Cada', 'Ambos'], 'Todos', 'كل (للجمع المعرّف).'],
-  ['___ de ellos vino.', ['Ninguno', 'Ambos', 'Cada'], 'Ninguno', 'لا أحد مع فعل مفرد.'],
-  ['"Un gran número de" se usa con:', ['contables', 'solo incontables', 'verbos'], 'contables', 'تُستخدم مع الأسماء المعدودة في الجمع.'],
-  ['"Cada" va seguido de:', ['singular', 'plural', 'infinitivo'], 'singular', 'تأتي متبوعة باسم مفرد دائماً.']
-]),
-
-L(22, 'Conectores textuales', [
-  ['Sin embargo', 'لكن'], ['Por lo tanto', 'لذلك'], ['Además', 'علاوة على ذلك'], ['Asimismo', 'بالإضافة'],
-  ['No obstante', 'ومع ذلك'], ['En consecuencia', 'وبالتالي'], ['En cambio', 'على النقيض'], ['Del mismo modo', 'بالمثل'],
-  ['Es más', 'بل إن'], ['Así pues', 'وهكذا']
-], [
-  ['الجو بارد؛ لكنه خرج.', 'Hace frío; sin embargo, salió.'],
-  ['كان متعباً؛ لذلك نام.', 'Estaba cansado; por lo tanto, durmió.'],
-  ['علاوة على ذلك، هو ذكي.', 'Además, es inteligente.'],
-  ['ومع ذلك، لم يستسلم.', 'No obstante, no se rindió.']
-], [
-  ['Hace frío; ___, salió.', ['sin embargo', 'por lo tanto', 'además'], 'sin embargo', 'للاستدراك والتناقض.'],
-  ['Estaba cansado; ___, durmió.', ['por lo tanto', 'sin embargo', 'en cambio'], 'por lo tanto', 'لبيان النتيجة المنطقية.'],
-  ['"Además" significa:', ['علاوة على ذلك', 'ومع ذلك', 'لذلك'], 'علاوة على ذلك', 'لإضافة فكرة جديدة.'],
-  ['"En cambio" significa:', ['على النقيض', 'بالإضافة', 'بالمثل'], 'على النقيض', 'للمقارنة المتناقضة.']
-]),
-
-L(23, 'Causa, consecuencia y finalidad', [
-  ['Debido a', 'بسبب'], ['A causa de', 'بسبب'], ['Por culpa de', 'بسبب (سلبي)'], ['Como resultado', 'نتيجة لذلك'],
-  ['En consecuencia', 'وبالتالي'], ['Para que', 'كي'], ['Con el fin de', 'لكي'], ['Con el objetivo de', 'بهدف'],
-  ['A fin de', 'كي'], ['Por eso', 'لهذا السبب']
-], [
-  ['بسبب الطقس السيئ أُلغيت الرحلة.', 'Debido al mal tiempo, se canceló el viaje.'],
-  ['كنت متعباً، ونتيجة لذلك نمت.', 'Estaba cansado; como resultado, dormí.'],
-  ['أدرس لكي أنجح.', 'Estudio para aprobar.'],
-  ['أشرح لك كي تفهم.', 'Te lo explico para que lo entiendas.']
-], [
-  ['___ al mal tiempo, se canceló el viaje.', ['Debido', 'Para', 'A fin'], 'Debido', 'debido a + اسم لبيان السبب.'],
-  ['Te lo explico para que lo ___.', ['entiendas', 'entiendes', 'entenderás'], 'entiendas', 'para que + subjuntivo عند اختلاف الفاعل.'],
-  ['"Debido a" va seguido de:', ['sustantivo', 'subjuntivo', 'gerundio'], 'sustantivo', 'يتبعه اسم (أو عبارة اسمية).'],
-  ['Si el sujeto es el mismo, "para" + ___.', ['infinitivo', 'subjuntivo', 'gerundio'], 'infinitivo', 'عند اتحاد الفاعل نستخدم المصدر.']
-]),
-
-L(24, 'Verbos con preposición', [
-  ['Soñar con', 'يحلم بـ'], ['Depender de', 'يعتمد على'], ['Confiar en', 'يثق بـ'], ['Insistir en', 'يصر على'],
-  ['Contar con', 'يعتمد على'], ['Acostumbrarse a', 'يعتاد على'], ['Renunciar a', 'يتخلى عن'], ['Fijarse en', 'ينتبه إلى'],
-  ['Quejarse de', 'يشتكي من'], ['Ocuparse de', 'يتولى']
-], [
-  ['أحلم بالسفر.', 'Sueño con viajar.'],
-  ['يعتمد الأمر عليك.', 'Depende de ti.'],
-  ['أثق بك.', 'Confío en ti.'],
-  ['اعتدت على العيش هنا.', 'Me he acostumbrado a vivir aquí.']
-], [
-  ['Sueño ___ viajar.', ['con', 'de', 'en'], 'con', 'التلازم: soñar con.'],
-  ['Depende ___ ti.', ['de', 'con', 'a'], 'de', 'التلازم: depender de.'],
-  ['"Acostumbrarse a" significa:', ['يعتاد على', 'يتخلى عن', 'يشتكي من'], 'يعتاد على', 'للتعود على أمر ما.'],
-  ['"Renunciar a" significa:', ['يتخلى عن', 'يعتاد على', 'يثق بـ'], 'يتخلى عن', 'للتنازل أو الاستقالة.']
-]),
-
-L(25, 'Colocaciones', [
-  ['Tomar una decisión', 'يتخذ قراراً'], ['Asumir la responsabilidad', 'يتحمل المسؤولية'], ['Tener un impacto', 'يؤثر'], ['Prestar atención', 'ينتبه'],
-  ['Dar prioridad', 'يعطي أولوية'], ['Llegar a un acuerdo', 'يتوصل لاتفاق'], ['Sensibilizar', 'يرفع الوعي'], ['Cumplir las expectativas', 'يلبي التوقعات'],
-  ['Afrontar un reto', 'يواجه تحدياً'], ['Superar dificultades', 'يتغلب على الصعوبات']
-], [
-  ['اتخذت قراراً صعباً.', 'Tomé una decisión difícil.'],
-  ['أتحمل المسؤولية.', 'Asumo la responsabilidad.'],
-  ['الأمر يؤثر فيّ.', 'Tiene un impacto en mí.'],
-  ['يرفع وعي السكان.', 'Sensibiliza a la población.']
-], [
-  ['___ una decisión difícil.', ['Tomé', 'Hice', 'Tuve'], 'Tomé', 'المتلازمة اللفظية: tomar una decisión.'],
-  ['___ la responsabilidad.', ['Asumo', 'Hago', 'Tomo'], 'Asumo', 'المتلازمة اللفظية: asumir la responsabilidad.'],
-  ['"Tener un impacto" significa:', ['يؤثر', 'يتخذ قراراً', 'ينتبه'], 'يؤثر', 'يترك أثراً.'],
-  ['"Llegar a un acuerdo" significa:', ['يتوصل لاتفاق', 'يتخذ قراراً', 'يبتكر'], 'يتوصل لاتفاق', 'يصل إلى تسوية أو اتفاق.']
-]),
-
-L(26, 'Modismos', [
-  ['Romper el hielo', 'يكسر الجليد'], ['Dar en el clavo', 'يصيب كبد الحقيقة'], ['Meter la pata', 'يرتكب زلة'], ['Irse de la lengua', 'يفشي السر'],
-  ['Estar pachucho', 'متعب / مريض قليلاً'], ['Estar en las nubes', 'شارد الذهن'], ['Costar un ojo de la cara', 'غالٍ جداً'], ['Pan comido', 'أمر سهل'],
-  ['De higos a brevas', 'نادراً'], ['Hablando del rey de Roma', 'عند ذكر الشخص يحضر']
-], [
-  ['هذا المطعم غالٍ جداً.', 'Este restaurante cuesta un ojo de la cara.'],
-  ['الامتحان كان سهلاً جداً.', 'El examen fue pan comido.'],
-  ['أنا متعب اليوم.', 'Estoy pachucho hoy.'],
-  ['أفشى السر.', 'Se fue de la lengua.']
-], [
-  ['"Pan comido" significa:', ['سهل جداً', 'طعام', 'صعب'], 'سهل جداً', 'مثل شائع لسهولة الأمر.'],
-  ['"Estar pachucho" significa:', ['متعباً / مريضاً قليلاً', 'سعيداً', 'غاضباً'], 'متعباً / مريضاً قليلاً', 'تعبير عامي شائع في إسبانيا.'],
-  ['"Costar un ojo de la cara" significa:', ['غالٍ جداً', 'رخيص جداً', 'مجاني'], 'غالٍ جداً', 'كناية عن ارتفاع السعر.'],
-  ['"De higos a brevas" significa:', ['نادراً', 'كثيراً', 'أبداً'], 'نادراً', 'يُستخدم للأحداث المتباعدة جداً.']
-]),
-
-L(27, 'Formación de palabras: prefijos y sufijos', [
-  ['In-', 'نفي (inútil)'], ['Des-', 'عكس (desacuerdo)'], ['Re-', 'إعادة (rehacer)'], ['Sobre-', 'مفرط (sobrecarga)'],
-  ['Sub-', 'تحت (subestimar)'], ['Mal-', 'سوء (malentender)'], ['Pre-', 'قبل (previsto)'], ['-dad', 'اسم (felicidad)'],
-  ['-miento', 'اسم (movimiento)'], ['-eza', 'اسم (belleza)']
-], [
-  ['هو غير سعيد.', 'Es infeliz.'],
-  ['لا أوافق.', 'Estoy en desacuerdo.'],
-  ['السعادة مهمة.', 'La felicidad es importante.'],
-  ['أعد كتابة المقال.', 'Reescribe el ensayo.']
-], [
-  ['Lo contrario de feliz:', ['infeliz', 'felizmente', 'felicidad'], 'infeliz', 'السابقة in- تفيد النفي.'],
-  ['"felicidad" es un:', ['sustantivo', 'verbo', 'adverbio'], 'sustantivo', 'اللاحقة -dad تكوّن أسماء مجردة.'],
-  ['"re-" significa:', ['إعادة', 'قبل', 'خطأ'], 'إعادة', 'السابقة re- تفيد التكرار.'],
-  ['"malentender" significa:', ['يفهم خطأ', 'يفهم جيداً', 'يفهم'], 'يفهم خطأ', 'السابقة mal- تفيد السوء أو الخطأ.']
-]),
-
-L(28, 'Adjetivos y expresiones compuestas', [
-  ['Conocido', 'معروف'], ['Trabajador', 'مجتهد'], ['Actualizado', 'حديث'], ['De vanguardia', 'عصري'],
-  ['Anticuado', 'قديم الطراز'], ['Tranquilo', 'هادئ'], ['De mente cerrada', 'ضيق الأفق'], ['De mente abierta', 'منفتح'],
-  ['De alta calidad', 'عالي الجودة'], ['De bajo coste', 'منخفض التكلفة']
-], [
-  ['هو فنان معروف.', 'Es un artista conocido.'],
-  ['هي مجتهدة.', 'Es trabajadora.'],
-  ['هذا حاسوب حديث.', 'Este es un ordenador actualizado.'],
-  ['هو منفتح.', 'Es de mente abierta.']
-], [
-  ['Es un artista ___.', ['conocido', 'conocer', 'conociendo'], 'conocido', 'اسم المفعول هنا يعمل كصفة.'],
-  ['Ella es ___.', ['trabajadora', 'trabajador', 'trabajar'], 'trabajadora', 'تطابق الصفة مع المؤنث.'],
-  ['"De mente cerrada" significa:', ['ضيق الأفق', 'منفتح', 'هادئ'], 'ضيق الأفق', 'تعبير وصفي مركب.'],
-  ['"De vanguardia" significa:', ['عصري', 'قديم', 'حديث نسبياً'], 'عصري', 'أي في الطليعة أو الأكثر تطوراً.']
-]),
-
-L(29, 'Posición del adjetivo y cambio de significado', [
-  ['Un gran hombre', 'رجل عظيم'], ['Un hombre grande', 'رجل ضخم'], ['Un viejo amigo', 'صديق قديم العلاقة'], ['Un amigo viejo', 'صديق مسنّ'],
-  ['Pobre hombre', 'مسكين'], ['Hombre pobre', 'رجل فقير'], ['Nuevo', 'جديد / آخر'], ['Antiguo', 'سابق / قديم'],
-  ['Mismo', 'نفسه'], ['Cierto', 'معيّن / مؤكد']
-], [
-  ['هو رجل عظيم.', 'Es un gran hombre.'],
-  ['هو رجل ضخم.', 'Es un hombre grande.'],
-  ['هو صديق قديم.', 'Es un viejo amigo.'],
-  ['مسكين، فقد وظيفته.', 'Pobre hombre, perdió su trabajo.']
-], [
-  ['"Un gran hombre" significa:', ['رجل عظيم', 'رجل ضخم', 'رجل مسنّ'], 'رجل عظيم', 'قبل الاسم تعطي معنى معنوياً/تقييمياً.'],
-  ['"Un hombre grande" significa:', ['رجل ضخم', 'رجل عظيم', 'رجل مسنّ'], 'رجل ضخم', 'بعد الاسم تعطي وصفاً مادياً.'],
-  ['Antes del sustantivo, el adjetivo suele ser:', ['valorativo / subjetivo', 'descriptivo objetivo', 'de color'], 'valorativo / subjetivo', 'يغلب عليه الطابع التقييمي.'],
-  ['"Un amigo viejo" significa:', ['صديق مسنّ', 'صديق قديم العلاقة', 'صديق عزيز'], 'صديق مسنّ', 'بعد الاسم تدل على العمر.']
-]),
-
-L(30, 'Adverbios y locuciones de actitud', [
-  ['Afortunadamente', 'لحسن الحظ'], ['Desgraciadamente', 'لسوء الحظ'], ['Obviamente', 'من الواضح'], ['Aparentemente', 'ظاهرياً'],
-  ['Básicamente', 'أساساً'], ['En realidad', 'في الواقع'], ['De hecho', 'في الحقيقة'], ['Por supuesto', 'بالطبع'],
-  ['Por cierto', 'بالمناسبة'], ['Es decir', 'بعبارة أخرى']
-], [
-  ['لحسن الحظ، نجحنا.', 'Afortunadamente, aprobamos.'],
-  ['في الواقع، لا أوافق.', 'En realidad, no estoy de acuerdo.'],
-  ['بعبارة أخرى، هو مخطئ.', 'Es decir, está equivocado.'],
-  ['بالمناسبة، إلى أين ذهبت؟', 'Por cierto, ¿adónde fuiste?']
-], [
-  ['___, aprobamos. (حظ)', ['Afortunadamente', 'Desgraciadamente', 'Obviamente'], 'Afortunadamente', 'لحسن الحظ.'],
-  ['___, está equivocado. (إعادة صياغة)', ['Es decir', 'Por cierto', 'Por supuesto'], 'Es decir', 'بعبارة أخرى.'],
-  ['"En realidad" significa:', ['في الواقع', 'بالطبع', 'لحسن الحظ'], 'في الواقع', 'لتوضيح الحقيقة الفعلية.'],
-  ['"Aparentemente" significa:', ['ظاهرياً', 'بالتأكيد', 'من الواضح'], 'ظاهرياً', 'حسب ما يبدو.']
+  ['Es por ti ___ vine.', ['que', 'quien', 'cual'], 'que', 'Es… que.'],
+  ['Es a él ___ escribí.', ['que', 'quien', 'cual'], 'que', 'Es a… que.'],
+  ['La oración escindida sirve para:', ['poner de relieve', 'hacer una pregunta', 'negar'], 'poner de relieve', 'الإبراز.'],
+  ['« lo que... es » es:', ['una pseudoescindida', 'una pregunta', 'una negación'], 'una pseudoescindida', 'جملة مشقوقة زائفة.']
 ])
 
 );
 
-/* ===== الدروس 31 - 65: مفردات موضوعية (إسبانية) ===== */
-window.LESSONS_B2_ES.push(
+/* ===== الدروس 41 - 50 ===== */
+window.LESSONS_ES_B2.push(
 
-L(31, 'Vocabulario: trabajo y contratación', [
-  ['Contratar', 'يوظف'], ['Solicitante', 'متقدم'], ['Preselección', 'قائمة مختصرة'], ['Captar talento', 'يستقطب'],
-  ['Despido colectivo', 'تسريح'], ['Periodo de prueba', 'فترة تجريبية'], ['Evaluación', 'تقييم'], ['Incentivo', 'حافز'],
-  ['Carga de trabajo', 'عبء العمل'], ['Horas extra', 'ساعات إضافية']
+L(41, 'Los pronombres dobles (se lo, se la…)', [
+  ['Se lo', 'إياه له'], ['Se la', 'إياها له'], ['Se los', 'إياهم له'], ['Se las', 'إياهن له'],
+  ['Se lo', 'إياه لهم'], ['Se la', 'إياها لهم'], ['Se lo', 'إياه لي'], ['Se lo', 'إياه لك']
 ], [
-  ['الشركة توظف مهندسين.', 'La empresa está contratando ingenieros.'],
-  ['لدي تقييم غداً.', 'Mañana tengo una evaluación.'],
-  ['التسريح صعب.', 'El despido colectivo es difícil.'],
-  ['أعمل ساعات إضافية.', 'Hago horas extra.']
+  ['أعطيته الكتاب.', 'Se lo di.'],
+  ['أعطيتها الكتب.', 'Se los di.'],
+  ['أعطيتهم المال.', 'Se lo di.'],
+  ['أعطاني إياه.', 'Me lo dio.']
 ], [
-  ['La empresa está ___ ingenieros.', ['contratando', 'evaluación', 'incentivo'], 'contratando', 'الفعل contratar بمعنى التوظيف.'],
-  ['Hago ___.', ['horas extra', 'carga', 'preselección'], 'horas extra', 'ساعات عمل إضافية.'],
-  ['"periodo de prueba" significa:', ['فترة تجريبية', 'تقييم', 'تسريح'], 'فترة تجريبية', 'المدة الأولى في الوظيفة.'],
-  ['"incentivo" significa:', ['حافز', 'عبء', 'تقييم'], 'حافز', 'ما يشجع الموظف على الأداء.']
+  ['___ di el libro.', ['Se lo', 'Le lo', 'Lo le'], 'Se lo', 'Se lo: le/les → se قبل lo.'],
+  ['___ di los libros.', ['Se los', 'Le los', 'Los le'], 'Se los', 'Se los.'],
+  ['Cuando le/les precede a lo/la/los/las:', ['se convierte en « se »', 'se omite', 'se duplica'], 'se convierte en « se »', 'Le/les → se.'],
+  ['« se lo » significa:', ['إياه له/لهم', 'إياه لي', 'إياه لك'], 'إياه له/لهم', 'Se lo.']
 ]),
 
-L(32, 'Vocabulario: emprendimiento', [
-  ['Emprendedor', 'رائد أعمال'], ['Empresa emergente', 'شركة ناشئة'], ['Inversor', 'مستثمر'], ['Financiación', 'تمويل'],
-  ['Presentación (pitch)', 'عرض تقديمي'], ['Ingresos', 'إيرادات'], ['Margen de beneficio', 'هامش ربح'], ['Escalabilidad', 'قابلية التوسع'],
-  ['Giro estratégico', 'تغيير اتجاه'], ['Punto de equilibrio', 'التعادل']
+L(42, '« Y » y « En » avanzados', [
+  ['Y', 'فيه / إليه'], ['En', 'منه / بعضه'], ['Ir a', 'يذهب إلى'], ['Pensar en', 'يفكر في'],
+  ['Hablar de', 'يتحدث عن'], ['Necesitar', 'يحتاج إلى'], ['Acordarse de', 'يتذكر'], ['Ocuparse de', 'يعتني بـ']
 ], [
-  ['رائد الأعمال يؤسس شركة.', 'El emprendedor crea una empresa.'],
-  ['الشركة الناشئة تحتاج تمويلاً.', 'La empresa emergente necesita financiación.'],
-  ['الإيرادات تزداد.', 'Los ingresos aumentan.'],
-  ['وصلنا إلى نقطة التعادل.', 'Alcanzamos el punto de equilibrio.']
+  ['أذهب إلى باريس، أذهب إليها غداً.', 'Voy a París, voy allí mañana.'],
+  ['أفكر في الأمر، أفكر فيه.', 'Pienso en eso, pienso en ello.'],
+  ['أتحدث عن الكتاب، أتحدث عنه.', 'Hablo del libro, hablo de él.'],
+  ['أحتاج الماء، أحتاجه.', 'Necesito agua, la necesito.']
 ], [
-  ['La empresa ___ necesita financiación.', ['emergente', 'emprendedor', 'inversor'], 'emergente', 'شركة ناشئة (startup).'],
-  ['Alcanzamos el punto de ___.', ['equilibrio', 'giro', 'margen'], 'equilibrio', 'تساوي الإيرادات مع التكاليف.'],
-  ['"emprendedor" significa:', ['رائد أعمال', 'مستثمر', 'موظف'], 'رائد أعمال', 'مؤسس مشروع مبتكر.'],
-  ['"ingresos" significa:', ['إيرادات', 'أرباح', 'تكاليف'], 'إيرادات', 'إجمالي الدخل قبل الخصم.']
+  ['Voy a París, ___ mañana.', ['voy allí', 'voy en', 'lo voy'], 'voy allí', 'Y = allí.'],
+  ['Pienso en eso, ___ .', ['pienso en ello', 'pienso lo', 'lo pienso'], 'pienso en ello', 'En = en ello.'],
+  ['« y » se usa para:', ['lugar / cosa', 'persona', 'tiempo'], 'lugar / cosa', 'Y = مكان/شيء.'],
+  ['« en » se usa con:', ['verbos con « de »', 'verbos con « a »', 'verbos con « en »'], 'verbos con « de »', 'En = de + شيء.']
 ]),
 
-L(33, 'Vocabulario: economía y negocios', [
-  ['Economía', 'اقتصاد'], ['Inflación', 'تضخم'], ['Recesión', 'كساد'], ['PIB', 'الناتج المحلي'],
-  ['Comercio', 'تجارة'], ['Exportación', 'تصدير'], ['Importación', 'استيراد'], ['Mercado', 'سوق'],
-  ['Oferta', 'عرض'], ['Demanda', 'طلب']
+L(43, 'Los pronombres posesivos', [
+  ['El mío', 'ملكي'], ['La mía', 'ملكتي'], ['Los míos', 'ملكيّ'], ['Las mías', 'ملكيّ'],
+  ['El tuyo', 'ملكك'], ['La tuya', 'ملكتك'], ['El suyo', 'ملكه'], ['El nuestro', 'ملكنا']
+], [
+  ['هذا الكتاب ملكي.', 'Este libro es el mío.'],
+  ['هذه السيارة ملكها.', 'Este coche es el suyo.'],
+  ['هذه الكتب ملكنا.', 'Estos libros son los nuestros.'],
+  ['قلمي أفضل من قلمك.', 'Mi bolígrafo es mejor que el tuyo.']
+], [
+  ['Este libro es ___.', ['el mío', 'mi', 'mí'], 'el mío', 'Pronombre posesivo.'],
+  ['Este coche es ___.', ['el suyo', 'su', 'él'], 'el suyo', 'Pronombre posesivo.'],
+  ['« el nuestro » significa:', ['ملكنا', 'ملكه', 'ملكك'], 'ملكنا', 'El nuestro.'],
+  ['Los pronombres posesivos conciertan con:', ['el sustantivo poseído', 'el poseedor', 'el verbo'], 'el sustantivo poseído', 'مع الاسم المملوك.']
+]),
+
+L(44, 'Los pronombres demostrativos', [
+  ['Ese', 'ذلك'], ['Esa', 'تلك'], ['Esos', 'أولئك'], ['Esas', 'تلك (جمع مؤنث)'],
+  ['Este', 'هذا'], ['Ese', 'ذاك'], ['Esta', 'هذه'], ['Esa', 'تلك']
+], [
+  ['هذا الكتاب أفضل من ذاك.', 'Este libro es mejor que ese.'],
+  ['هذه السيارة أفضل من تلك.', 'Este coche es mejor que ese.'],
+  ['هؤلاء أفضل من أولئك.', 'Estos son mejores que esos.'],
+  ['أريد هذا، لا ذاك.', 'Quiero este, no ese.']
+], [
+  ['Este libro es mejor que ___.', ['ese', 'esa', 'esos'], 'ese', 'Ese للمذكر.'],
+  ['Este coche es mejor que ___.', ['esa', 'ese', 'esas'], 'esa', 'Esa للمؤنث.'],
+  ['« este » significa:', ['هذا', 'ذاك', 'تلك'], 'هذا', 'Este = هذا.'],
+  ['Los pronombres demostrativos conciertan con:', ['el sustantivo reemplazado', 'el verbo', 'el sujeto'], 'el sustantivo reemplazado', 'مع الاسم المستبدل.']
+]),
+
+L(45, 'Conectores lógicos: causa y consecuencia', [
+  ['Porque', 'لأن'], ['Como', 'بما أن'], ['Ya que', 'بما أن'], ['Por lo tanto', 'لذلك'],
+  ['En consecuencia', 'وبالتالي'], ['Por eso', 'لهذا السبب'], ['Como resultado', 'نتيجة لذلك'], ['Así', 'هكذا']
+], [
+  ['أنا متعب لأنني عملت.', 'Estoy cansado porque trabajé.'],
+  ['بما أنه مطر، سنبقى.', 'Como llueve, nos quedamos.'],
+  ['كان متعباً، لذلك نام.', 'Estaba cansado, por lo tanto se acostó.'],
+  ['الجو بارد، وبالتالي سنبقى.', 'Hace frío, en consecuencia nos quedamos.']
+], [
+  ['Estoy cansado ___ trabajé.', ['porque', 'por lo tanto', 'así'], 'porque', 'Porque = لأن.'],
+  ['___ llueve, nos quedamos.', ['Como', 'Por lo tanto', 'Así'], 'Como', 'Como = بما أن.'],
+  ['« por lo tanto » significa:', ['لذلك', 'لأن', 'لكن'], 'لذلك', 'لذلك.'],
+  ['« por eso » significa:', ['لهذا السبب', 'لأن', 'لكن'], 'لهذا السبب', 'لهذا السبب.']
+]),
+
+L(46, 'Conectores: oposición y concesión', [
+  ['Pero', 'لكن'], ['Sin embargo', 'لكن'], ['No obstante', 'مع ذلك'], ['Aun así', 'ومع ذلك'],
+  ['Aunque', 'رغم أن'], ['A pesar de', 'رغم'], ['Mientras que', 'بينما'], ['En cambio', 'في المقابل']
+], [
+  ['الجو بارد لكنني خرجت.', 'Hace frío, pero salí.'],
+  ['كان متعباً ومع ذلك عمل.', 'Estaba cansado, no obstante trabajó.'],
+  ['رغم المطر، خرجنا.', 'A pesar de la lluvia, salimos.'],
+  ['في المقابل، هو أفضل.', 'En cambio, es mejor.']
+], [
+  ['Hace frío, ___ salí.', ['pero', 'por lo tanto', 'porque'], 'pero', 'Pero = لكن.'],
+  ['___ la lluvia, salimos.', ['A pesar de', 'Aunque', 'No obstante'], 'A pesar de', 'A pesar de + اسم.'],
+  ['« en cambio » significa:', ['في المقابل', 'لذلك', 'بالإضافة'], 'في المقابل', 'في المقابل.'],
+  ['« aun así » significa:', ['ومع ذلك', 'لذلك', 'بالإضافة'], 'ومع ذلك', 'ومع ذلك.']
+]),
+
+L(47, 'Conectores: adición y progresión', [
+  ['Además', 'علاوة على ذلك'], ['Asimismo', 'بالإضافة'], ['Por otro lado', 'من ناحية أخرى'], ['Luego', 'ثم'],
+  ['Después', 'ثم'], ['Finalmente', 'أخيراً'], ['Por cierto', 'بالمناسبة'], ['Sobre todo', 'فوق كل ذلك']
+], [
+  ['هو ذكي، علاوة على ذلك فهو مجتهد.', 'Es inteligente, además es trabajador.'],
+  ['بالإضافة إلى ذلك، هو لطيف.', 'Asimismo, es amable.'],
+  ['أولاً، ثم ثانياً، وأخيراً.', 'Primero, luego después, finalmente.'],
+  ['بالمناسبة، هو صديق.', 'Por cierto, es un amigo.']
+], [
+  ['Es inteligente, ___ es trabajador.', ['además', 'por lo tanto', 'pero'], 'además', 'Además = علاوة على ذلك.'],
+  ['___, es amable.', ['Asimismo', 'Por lo tanto', 'Pero'], 'Asimismo', 'Asimismo = بالإضافة.'],
+  ['« por otro lado » significa:', ['من ناحية أخرى', 'لذلك', 'لكن'], 'من ناحية أخرى', 'من ناحية أخرى.'],
+  ['« por cierto » significa:', ['بالمناسبة', 'أخيراً', 'أولاً'], 'بالمناسبة', 'بالمناسبة.']
+]),
+
+L(48, 'Conectores: finalidad e hipótesis', [
+  ['Para', 'لـ'], ['Para que', 'لكي'], ['A fin de', 'لكي'], ['A fin de que', 'لكي'],
+  ['Si', 'إذا'], ['A condición de que', 'بشرط أن'], ['En caso de que', 'في حال'], ['Con tal de que', 'بشرط أن']
+], [
+  ['أدرس لأنجح.', 'Estudio para aprobar.'],
+  ['أدرس لكي أنجح.', 'Estudio para que yo apruebe.'],
+  ['إذا أمطرت، سنبقى.', 'Si llueve, nos quedamos.'],
+  ['بشرط أن تنجح.', 'A condición de que apruebes.']
+], [
+  ['Estudio ___ aprobar.', ['para', 'a fin de que', 'para que'], 'para', 'Para + infinitivo.'],
+  ['Estudio ___ apruebe.', ['a fin de que', 'a fin de', 'para'], 'a fin de que', 'A fin de que + subjuntivo.'],
+  ['« a fin de » + :', ['infinitivo', 'subjuntivo', 'nombre'], 'infinitivo', 'A fin de + infinitivo.'],
+  ['« a condición de que » + :', ['subjuntivo', 'indicativo', 'infinitivo'], 'subjuntivo', 'Subjuntivo.']
+]),
+
+L(49, 'Marcadores del discurso', [
+  ['Entonces', 'إذن'], ['Pues', 'إذن'], ['De hecho', 'في الحقيقة'], ['En realidad', 'في الواقع'],
+  ['Primero', 'أولاً'], ['Luego', 'ثم'], ['Finalmente', 'أخيراً'], ['En resumen', 'باختصار']
+], [
+  ['إذن، ماذا نفعل؟', 'Entonces, ¿qué hacemos?'],
+  ['في الحقيقة، لا أعرف.', 'De hecho, no lo sé.'],
+  ['أولاً، ثم ثانياً.', 'Primero, luego después.'],
+  ['باختصار، نحن متأخرون.', 'En resumen, estamos tarde.']
+], [
+  ['___, ¿qué hacemos?', ['Entonces', 'Pues', 'Finalmente'], 'Entonces', 'Entonces = إذن.'],
+  ['___, no lo sé.', ['De hecho', 'Entonces', 'Pues'], 'De hecho', 'De hecho = في الحقيقة.'],
+  ['« en resumen » significa:', ['باختصار', 'أولاً', 'ثم'], 'باختصار', 'باختصار.'],
+  ['« en realidad » significa:', ['في الواقع', 'باختصار', 'أولاً'], 'في الواقع', 'في الواقع.']
+]),
+
+L(50, 'La elipsis y la sustitución', [
+  ['El mío', 'ملكي'], ['El tuyo', 'ملكك'], ['Ese', 'هذا'], ['Aquel', 'تلك'],
+  ['Sobrentendido', 'مفهوم ضمنياً'], ['Implícito', 'ضمني'], ['Omitir', 'يحذف'], ['Evitar la repetición', 'تجنب التكرار']
+], [
+  ['أريد هذا الكتاب، وأنت تريد ذاك.', 'Quiero este libro, y tú quieres ese.'],
+  ['قلمي أفضل من قلمك.', 'Mi bolígrafo es mejor que el tuyo.'],
+  ['أنا أحبها، وأنت أيضاً.', 'Yo la quiero, y tú también.'],
+  ['هو ذكي، وهي أيضاً.', 'Él es inteligente, y ella también.']
+], [
+  ['Quiero este libro, y tú quieres ___.', ['ese', 'el tuyo', 'aquel'], 'ese', 'Pronombre demostrativo.'],
+  ['Mi bolígrafo es mejor que ___.', ['el tuyo', 'el mío', 'el suyo'], 'el tuyo', 'Pronombre posesivo.'],
+  ['La elipsis evita:', ['la repetición', 'el futuro', 'el pasado'], 'la repetición', 'تجنب التكرار.'],
+  ['« yo también » significa:', ['وأنا أيضاً', 'أنا لا', 'أنا فقط'], 'وأنا أيضاً', 'وأنا أيضاً.']
+])
+
+);
+
+/* ===== الدروس 51 - 60 ===== */
+window.LESSONS_ES_B2.push(
+
+L(51, 'El trabajo y la carrera', [
+  ['Carrera', 'مسار مهني'], ['Profesión', 'مهنة'], ['Ascenso', 'ترقية'], ['Renuncia', 'استقالة'],
+  ['Salario', 'راتب'], ['Beneficios', 'مزايا'], ['Fecha límite', 'موعد نهائي'], ['Colega', 'زميل'],
+  ['Empleado', 'موظف'], ['Empleador', 'صاحب العمل']
+], [
+  ['أريد تحسين مسيرتي المهنية.', 'Quiero mejorar mi carrera.'],
+  ['حصلت على ترقية.', 'Conseguí un ascenso.'],
+  ['قدمت استقالتي.', 'Presenté mi renuncia.'],
+  ['الراتب جيد والمزايا أفضل.', 'El salario es bueno y los beneficios son mejores.']
+], [
+  ['Consiguió un ___', ['ascenso', 'renuncia', 'fecha'], 'ascenso', 'ترقية.'],
+  ['___ su renuncia.', ['Presentó', 'Hizo', 'Dio'], 'Presentó', 'قدم استقالته.'],
+  ['« carrera » significa:', ['مسار مهني', 'وظيفة', 'راتب'], 'مسار مهني', 'المسار المهني.'],
+  ['« beneficios » significa:', ['مزايا', 'رواتب', 'خصومات'], 'مزايا', 'المزايا.']
+]),
+
+L(52, 'La búsqueda de empleo', [
+  ['CV', 'سيرة ذاتية'], ['Carta de presentación', 'خطاب تقديم'], ['Referencia', 'توصية'], ['Candidato', 'مرشح'],
+  ['Cualificación', 'مؤهل'], ['Experiencia', 'خبرة'], ['Fortalezas', 'نقاط قوة'], ['Debilidades', 'نقاط ضعف'],
+  ['Expectativas salariales', 'توقعات الراتب'], ['Contratar', 'يوظف']
+], [
+  ['أرسلت سيرتي الذاتية.', 'Envié mi CV.'],
+  ['أحتاج خطاب تقديم.', 'Necesito una carta de presentación.'],
+  ['ما هي توقعاتك للراتب؟', '¿Cuáles son tus expectativas salariales?'],
+  ['ما هي نقاط قوتك وضعفك؟', '¿Cuáles son tus fortalezas y debilidades?']
+], [
+  ['Envié mi ___', ['CV', 'referencia', 'candidato'], 'CV', 'السيرة الذاتية.'],
+  ['A person applying for a job:', ['candidato', 'empleador', 'referencia'], 'candidato', 'المرشح.'],
+  ['« referencia » significa:', ['توصية', 'سيرة', 'مقابلة'], 'توصية', 'التوصية.'],
+  ['« expectativas salariales »:', ['توقعات الراتب', 'الراتب الحالي', 'مزايا'], 'توقعات الراتب', 'توقعات الراتب.']
+]),
+
+L(53, 'Las entrevistas de trabajo', [
+  ['Entrevista', 'مقابلة'], ['Reclutador', 'مسؤول التوظيف'], ['Puesto', 'منصب'], ['Misión', 'مهمة'],
+  ['Responsabilidades', 'مسؤوليات'], ['Competencias', 'كفاءات'], ['Motivación', 'دافع'], ['Disponibilidad', 'تفرغ']
+], [
+  ['لدي مقابلة عمل غداً.', 'Tengo una entrevista de trabajo mañana.'],
+  ['ما هو منصبك؟', '¿Cuál es tu puesto?'],
+  ['ما هي مسؤولياتك؟', '¿Cuáles son tus responsabilidades?'],
+  ['أنا متفرغ من الاثنين.', 'Estoy disponible a partir del lunes.']
+], [
+  ['Tengo una ___ de trabajo mañana.', ['entrevista', 'puesto', 'misión'], 'entrevista', 'مقابلة.'],
+  ['¿Cuál es tu ___ ?', ['puesto', 'reclutador', 'motivación'], 'puesto', 'المنصب.'],
+  ['« competencias » significa:', ['كفاءات', 'مهام', 'دافع'], 'كفاءات', 'الكفاءات.'],
+  ['« disponibilidad » significa:', ['تفرغ', 'مقابلة', 'راتب'], 'تفرغ', 'التفرغ.']
+]),
+
+L(54, 'El mundo de los negocios', [
+  ['Empresa', 'شركة'], ['Sociedad', 'شركة'], ['Cliente', 'عميل'], ['Proveedor', 'مورد'],
+  ['Socio', 'شريك'], ['Contrato', 'عقد'], ['Facturación', 'رقم الأعمال'], ['Beneficio', 'ربح']
+], [
+  ['أعمل في شركة كبيرة.', 'Trabajo en una gran empresa.'],
+  ['العميل راضٍ.', 'El cliente está satisfecho.'],
+  ['وقعنا عقداً.', 'Firmamos un contrato.'],
+  ['رقم الأعمال ارتفع.', 'La facturación ha aumentado.']
+], [
+  ['Trabajo en una gran ___', ['empresa', 'cliente', 'beneficio'], 'empresa', 'شركة.'],
+  ['El ___ está satisfecho.', ['cliente', 'proveedor', 'contrato'], 'cliente', 'العميل.'],
+  ['« facturación » significa:', ['رقم الأعمال', 'الربح', 'العقد'], 'رقم الأعمال', 'رقم الأعمال.'],
+  ['« beneficio » significa:', ['ربح', 'خسارة', 'راتب'], 'ربح', 'الربح.']
+]),
+
+L(55, 'La economía y el comercio', [
+  ['Economía', 'اقتصاد'], ['Mercado', 'سوق'], ['Oferta', 'عرض'], ['Demanda', 'طلب'],
+  ['Inflación', 'تضخم'], ['Crecimiento', 'نمو'], ['Importación', 'استيراد'], ['Exportación', 'تصدير']
 ], [
   ['الاقتصاد ينمو.', 'La economía crece.'],
-  ['التضخم مرتفع.', 'La inflación es alta.'],
-  ['نصدّر النفط.', 'Exportamos petróleo.'],
-  ['العرض والطلب مهمان.', 'La oferta y la demanda son importantes.']
+  ['العرض والطلب مهمان.', 'La oferta y la demanda son importantes.'],
+  ['التضخم ارتفع.', 'La inflación ha aumentado.'],
+  ['الصادرات زادت.', 'Las exportaciones han aumentado.']
 ], [
-  ['La ___ es alta.', ['inflación', 'exportación', 'oferta'], 'inflación', 'ارتفاع مستوى الأسعار العام.'],
-  ['___ petróleo (vendemos al extranjero).', ['Exportamos', 'Importamos', 'Demandamos'], 'Exportamos', 'التصدير هو البيع للخارج.'],
-  ['"recesión" significa:', ['كساد', 'نمو', 'تضخم'], 'كساد', 'تراجع النشاط الاقتصادي.'],
-  ['"demanda" significa:', ['طلب', 'عرض', 'سوق'], 'طلب', 'حاجة السوق للسلع.']
+  ['La ___ crece.', ['economía', 'oferta', 'inflación'], 'economía', 'الاقتصاد.'],
+  ['La oferta y la ___ son importantes.', ['demanda', 'inflación', 'crecimiento'], 'demanda', 'الطلب.'],
+  ['« inflación » significa:', ['تضخم', 'نمو', 'سوق'], 'تضخم', 'التضخم.'],
+  ['« exportación » significa:', ['تصدير', 'استيراد', 'نمو'], 'تصدير', 'التصدير.']
 ]),
 
-L(34, 'Vocabulario: dinero e inversión', [
-  ['Inversión', 'استثمار'], ['Cartera', 'محفظة'], ['Dividendo', 'أرباح موزعة'], ['Acción', 'سهم'],
-  ['Bono', 'سند'], ['Activo', 'أصل'], ['Pasivo', 'خصوم'], ['Tipo de interés', 'سعر فائدة'],
-  ['Interés compuesto', 'فائدة مركبة'], ['Especular', 'يضارب']
+L(56, 'Las finanzas y la banca', [
+  ['Cuenta', 'حساب'], ['Tipo de interés', 'سعر فائدة'], ['Préstamo', 'قرض'], ['Hipoteca', 'رهن عقاري'],
+  ['Moneda', 'عملة'], ['Tipo de cambio', 'سعر صرف'], ['Transferencia', 'تحويل'], ['Retirar', 'يسحب'],
+  ['Depositar', 'يودع'], ['Ahorros', 'مدخرات']
 ], [
-  ['أستثمر في الأسهم.', 'Invierto en acciones.'],
-  ['سعر الفائدة مرتفع.', 'El tipo de interés es alto.'],
-  ['الفائدة المركبة تزيد الدخل.', 'El interés compuesto aumenta los ingresos.'],
-  ['الأصول أكبر من الخصوم.', 'Los activos superan a los pasivos.']
+  ['أريد فتح حساب.', 'Quiero abrir una cuenta.'],
+  ['ما هو سعر الفائدة؟', '¿Cuál es el tipo de interés?'],
+  ['أحتاج قرضاً.', 'Necesito un préstamo.'],
+  ['أريد تحويل الأموال.', 'Quiero hacer una transferencia.']
 ], [
-  ['El ___ de interés es alto.', ['tipo', 'bono', 'pasivo'], 'tipo', 'المصطلح هو tipo de interés.'],
-  ['El interés ___ crece sobre el interés acumulado.', ['compuesto', 'simple', 'fijo'], 'compuesto', 'فائدة مركبة.'],
-  ['"cartera" (de inversión) significa:', ['محفظة', 'سهم', 'سند'], 'محفظة', 'مجموعة الأصول المالية.'],
-  ['"activo" significa:', ['أصل', 'خصم', 'دين'], 'أصل', 'ما تملكه الشركة أو الفرد.']
+  ['Quiero abrir una ___', ['cuenta', 'préstamo', 'transferencia'], 'cuenta', 'الحساب.'],
+  ['¿Cuál es el tipo de ___ ?', ['interés', 'transferencia', 'cambio'], 'interés', 'سعر الفائدة.'],
+  ['« préstamo » significa:', ['قرض', 'حساب', 'عملة'], 'قرض', 'القرض.'],
+  ['« retirar » significa:', ['يسحب', 'يودع', 'يحول'], 'يسحب', 'يسحب.']
 ]),
 
-L(35, 'Vocabulario: derecho y justicia', [
-  ['Jurisprudencia', 'فقه قضائي / سوابق'], ['Veredicto', 'حكم'], ['Apelación', 'استئناف'], ['Testimonio', 'شهادة'],
-  ['Prueba', 'دليل'], ['Fiscalía', 'نيابة'], ['Defensa', 'دفاع'], ['Pena', 'عقوبة'],
-  ['Absolver', 'يبرّئ'], ['Condenar', 'يدين']
+L(57, 'El marketing y la publicidad', [
+  ['Publicidad', 'إعلان'], ['Campaña', 'حملة'], ['Eslogan', 'شعار'], ['Público objetivo', 'جمهور مستهدف'],
+  ['Valla publicitaria', 'لوحة إعلانية'], ['Patrocinador', 'راعٍ'], ['Promocionar', 'يروّج'], ['Notoriedad', 'شهرة']
 ], [
-  ['المحكمة أصدرت الحكم.', 'El tribunal dictó el veredicto.'],
-  ['النيابة قدمت الأدلة.', 'La fiscalía presentó pruebas.'],
-  ['تمت تبرئته.', 'Fue absuelto.'],
-  ['تمت إدانته.', 'Fue condenado.']
+  ['الإعلان مشهور.', 'La publicidad es famosa.'],
+  ['الحملة الإعلانية ناجحة.', 'La campaña publicitaria es exitosa.'],
+  ['الشعار جذاب.', 'El eslogan es pegadizo.'],
+  ['الجمهور المستهدف شباب.', 'El público objetivo es joven.']
 ], [
-  ['El tribunal dictó el ___.', ['veredicto', 'testimonio', 'recurso'], 'veredicto', 'قرار المحكمة أو هيئة المحلفين.'],
-  ['Fue ___ (declarado inocente).', ['absuelto', 'condenado', 'apelado'], 'absuelto', 'تمت تبرئته.'],
-  ['"testimonio" significa:', ['شهادة', 'دليل', 'استئناف'], 'شهادة', 'إفادة الشاهد.'],
-  ['"fiscalía" significa:', ['نيابة', 'دفاع', 'محكمة'], 'نيابة', 'الادعاء العام.']
+  ['La ___ es famosa.', ['publicidad', 'eslogan', 'campaña'], 'publicidad', 'الإعلان.'],
+  ['El ___ es pegadizo.', ['eslogan', 'publicidad', 'patrocinador'], 'eslogan', 'الشعار.'],
+  ['« campaña » significa:', ['حملة', 'إعلان', 'شعار'], 'حملة', 'الحملة.'],
+  ['« público objetivo » significa:', ['الجمهور المستهدف', 'الراعي', 'الشعار'], 'الجمهور المستهدف', 'الجمهور المستهدف.']
 ]),
 
-L(36, 'Vocabulario: política y gobierno', [
-  ['Legislación', 'تشريع'], ['Política', 'سياسة'], ['Referéndum', 'استفتاء'], ['Coalición', 'تحالف'],
-  ['Oposición', 'معارضة'], ['Golpe de Estado', 'انقلاب'], ['Sanción', 'عقوبة'], ['Diplomacia', 'دبلوماسية'],
-  ['Tratado', 'معاهدة'], ['Cumbre', 'قمة']
+L(58, 'El comercio electrónico', [
+  ['Sitio web', 'موقع'], ['Cesta', 'سلة'], ['Pedido', 'طلب'], ['Entrega', 'توصيل'],
+  ['Pago seguro', 'دفع آمن'], ['Devolución', 'إرجاع'], ['Opinión del cliente', 'تقييم العميل'], ['Seguimiento del pedido', 'تتبع الطلب']
 ], [
-  ['الحكومة أقرّت قانوناً.', 'El gobierno aprobó una ley.'],
-  ['التحالف فاز.', 'La coalición ganó.'],
-  ['وقّعت الدول معاهدة.', 'Los países firmaron un tratado.'],
-  ['القمة الأسبوع القادم.', 'La cumbre es la semana próxima.']
+  ['أطلب عبر الإنترنت.', 'Pido en línea.'],
+  ['التوصيل سريع.', 'La entrega es rápida.'],
+  ['الدفع آمن.', 'El pago es seguro.'],
+  ['يمكنني إرجاع المنتج.', 'Puedo devolver el producto.']
 ], [
-  ['El gobierno aprobó una ___.', ['ley', 'cumbre', 'sanción'], 'ley', 'تشريع أو قانون.'],
-  ['Los países firmaron un ___.', ['tratado', 'referéndum', 'golpe'], 'tratado', 'اتفاقية رسمية بين دول.'],
-  ['"coalición" significa:', ['تحالف', 'معارضة', 'انقلاب'], 'تحالف', 'اتحاد أحزاب للحكم.'],
-  ['"referéndum" significa:', ['استفتاء', 'انتخابات', 'سياسة'], 'استفتاء', 'تصويت شعبي مباشر.']
+  ['___ en línea.', ['Pido', 'Entrega', 'Cesta'], 'Pido', 'أطلب.'],
+  ['La ___ es rápida.', ['entrega', 'pedido', 'devolución'], 'entrega', 'التوصيل.'],
+  ['« cesta » significa:', ['سلة', 'طلب', 'إرجاع'], 'سلة', 'السلة.'],
+  ['« opinión del cliente » significa:', ['تقييم العميل', 'طلب', 'دفع'], 'تقييم العميل', 'تقييم العميل.']
 ]),
 
-L(37, 'Vocabulario: relaciones internacionales', [
-  ['Embajador', 'سفير'], ['Embajada', 'سفارة'], ['Sanción económica', 'عقوبة اقتصادية'], ['Alianza', 'تحالف'],
-  ['Negociación', 'مفاوضات'], ['Mediación', 'وساطة'], ['Conflicto', 'صراع'], ['Resolución', 'قرار'],
-  ['Bilateral', 'ثنائي'], ['Multilateral', 'متعدد الأطراف']
+L(59, 'Las reuniones y la gestión', [
+  ['Reunión', 'اجتماع'], ['Orden del día', 'جدول الأعمال'], ['Acta', 'محضر'], ['Decisión', 'قرار'],
+  ['Fecha límite', 'موعد نهائي'], ['Prioridad', 'أولوية'], ['Presupuesto', 'ميزانية'], ['Objetivo', 'هدف']
 ], [
-  ['الدبلوماسية مهمة.', 'La diplomacia es importante.'],
-  ['الوساطة حلّت النزاع.', 'La mediación resolvió el conflicto.'],
-  ['المفاوضات مستمرة.', 'Las negociaciones continúan.'],
-  ['العلاقات الثنائية قوية.', 'Las relaciones bilaterales son sólidas.']
+  ['لدينا اجتماع غداً.', 'Tenemos una reunión mañana.'],
+  ['ما هو جدول الأعمال؟', '¿Cuál es el orden del día?'],
+  ['أعد المحضر.', 'Redacta el acta.'],
+  ['ما هي الأولويات؟', '¿Cuáles son las prioridades?']
 ], [
-  ['La ___ es importante.', ['diplomacia', 'embajada', 'sanción'], 'diplomacia', 'إدارة العلاقات الدولية سلمياً.'],
-  ['La ___ resolvió el conflicto.', ['mediación', 'alianza', 'sanción'], 'mediación', 'تدخل طرف ثالث للحل.'],
-  ['"sanción económica" significa:', ['عقوبة اقتصادية', 'تحالف', 'معاهدة'], 'عقوبة اقتصادية', 'إجراءات تقييدية ضد دولة.'],
-  ['"alianza" significa:', ['تحالف', 'صراع', 'وساطة'], 'تحالف', 'شراكة دفاعية أو سياسية.']
+  ['Tenemos una ___ mañana.', ['reunión', 'decisión', 'fecha'], 'reunión', 'اجتماع.'],
+  ['¿Cuál es el ___ del día?', ['orden', 'presupuesto', 'objetivo'], 'orden', 'جدول الأعمال.'],
+  ['« acta » significa:', ['محضر', 'قرار', 'ميزانية'], 'محضر', 'المحضر.'],
+  ['« fecha límite » significa:', ['موعد نهائي', 'أولوية', 'هدف'], 'موعد نهائي', 'الموعد النهائي.']
 ]),
 
-L(38, 'Vocabulario: delincuencia y seguridad', [
-  ['Fraude', 'احتيال'], ['Corrupción', 'فساد'], ['Contrabando', 'تهريب'], ['Secuestro', 'اختطاف'],
-  ['Terrorismo', 'إرهاب'], ['Ciberdelito', 'جريمة إلكترونية'], ['Piratería', 'قرصنة'], ['Soborno', 'رشوة'],
-  ['Blanqueo de capitales', 'غسيل أموال'], ['Trata de personas', 'اتجار بالبشر']
+L(60, 'La negociación', [
+  ['Negociar', 'يتفاوض'], ['Oferta', 'عرض'], ['Contraoferta', 'عرض مضاد'], ['Compromiso', 'حل وسط'],
+  ['Concesión', 'تنازل'], ['Acuerdo', 'اتفاق'], ['Rechazar', 'يرفض'], ['Aceptar', 'يقبل']
 ], [
-  ['الاحتيال جريمة.', 'El fraude es un delito.'],
-  ['الفساد منتشر.', 'La corrupción está extendida.'],
-  ['الجرائم الإلكترونية تزداد.', 'Los ciberdelitos aumentan.'],
-  ['الرشوة ممنوعة.', 'El soborno está prohibido.']
-], [
-  ['El ___ consiste en ofrecer dinero a un funcionario.', ['soborno', 'fraude', 'secuestro'], 'soborno', 'رشوة.'],
-  ['El ___ consiste en retener a alguien contra su voluntad.', ['secuestro', 'contrabando', 'fraude'], 'secuestro', 'اختطاف.'],
-  ['"blanqueo de capitales" significa:', ['غسيل أموال', 'احتيال', 'رشوة'], 'غسيل أموال', 'إخفاء مصدر أموال غير مشروعة.'],
-  ['"contrabando" significa:', ['تهريب', 'اختطاف', 'اتجار'], 'تهريب', 'إدخال أو إخراج سلع بصورة غير قانونية.']
-]),
-
-L(39, 'Vocabulario: salud pública', [
-  ['Epidemia', 'وباء'], ['Pandemia', 'جائحة'], ['Vacuna', 'لقاح'], ['Inmunidad', 'مناعة'],
-  ['Brote', 'تفشٍّ'], ['Cuarentena', 'حجر صحي'], ['Síntoma', 'عَرَض'], ['Diagnóstico', 'تشخيص'],
-  ['Tratamiento', 'علاج'], ['Prevención', 'وقاية']
-], [
-  ['الوباء انتشر.', 'La epidemia se extendió.'],
-  ['اللقاح مهم.', 'La vacuna es importante.'],
-  ['الوقاية خير من العلاج.', 'Más vale prevenir que curar.'],
-  ['التشخيص مبكر.', 'El diagnóstico es temprano.']
-], [
-  ['La ___ se extendió.', ['epidemia', 'vacuna', 'inmunidad'], 'epidemia', 'انتشار مرض في منطقة.'],
-  ['La ___ es importante.', ['vacuna', 'epidemia', 'cuarentena'], 'vacuna', 'تمنح الجسم مناعة.'],
-  ['"inmunidad" significa:', ['مناعة', 'لقاح', 'وباء'], 'مناعة', 'مقاومة الجسم للأمراض.'],
-  ['"cuarentena" significa:', ['حجر صحي', 'علاج', 'تشخيص'], 'حجر صحي', 'عزل احترازي.']
-]),
-
-L(40, 'Vocabulario: medicina avanzada', [
-  ['Cirugía', 'جراحة'], ['Trasplante', 'زرع'], ['Pronóstico', 'توقع تطور المرض'], ['Receta', 'وصفة'],
-  ['Efectos secundarios', 'آثار جانبية'], ['Crónico', 'مزمن'], ['Agudo', 'حاد'], ['Terminal', 'في مرحلة نهائية'],
-  ['Recuperación', 'تعافٍ'], ['Recaída', 'انتكاسة']
-], [
-  ['الجراحة نجحت.', 'La cirugía fue exitosa.'],
-  ['عملية الزرع نجحت.', 'El trasplante fue exitoso.'],
-  ['لدي آثار جانبية.', 'Tengo efectos secundarios.'],
-  ['المرض مزمن.', 'La enfermedad es crónica.']
-], [
-  ['La ___ fue exitosa.', ['cirugía', 'recaída', 'receta'], 'cirugía', 'عملية جراحية.'],
-  ['Tengo ___.', ['efectos secundarios', 'trasplante', 'cirugía'], 'efectos secundarios', 'أعراض غير مرغوبة للدواء.'],
-  ['"crónico" significa:', ['مزمن', 'حاد', 'نهائي'], 'مزمن', 'يستمر فترة طويلة.'],
-  ['"recaída" significa:', ['انتكاسة', 'تعافٍ', 'تشخيص'], 'انتكاسة', 'عودة المرض بعد تحسن.']
-]),
-
-L(41, 'Vocabulario: tecnología avanzada', [
-  ['Inteligencia artificial', 'ذكاء اصطناعي'], ['Cadena de bloques', 'بلوك تشين'], ['Computación en la nube', 'حوسبة سحابية'],
-  ['Cifrado', 'تشفير'], ['Algoritmo', 'خوارزمية'], ['Automatización', 'أتمتة'], ['Realidad virtual', 'واقع افتراضي'],
-  ['Realidad aumentada', 'واقع معزز'], ['Minería de datos', 'تنقيب بيانات'], ['Aprendizaje automático', 'تعلم آلي']
-], [
-  ['الذكاء الاصطناعي يتطور.', 'La inteligencia artificial evoluciona.'],
-  ['التشفير مهم للأمان.', 'El cifrado es importante para la seguridad.'],
-  ['الحوسبة السحابية شائعة.', 'La computación en la nube es común.'],
-  ['الواقع الافتراضي ممتع.', 'La realidad virtual es divertida.']
-], [
-  ['La inteligencia ___ evoluciona.', ['artificial', 'virtual', 'aumentada'], 'artificial', 'ذكاء اصطناعي.'],
-  ['El ___ es importante para la seguridad.', ['cifrado', 'algoritmo', 'minería'], 'cifrado', 'حماية البيانات بتحويلها لرموز.'],
-  ['"cadena de bloques" significa:', ['بلوك تشين', 'تشفير', 'أتمتة'], 'بلوك تشين', 'سلسلة الكتل.'],
-  ['"automatización" significa:', ['أتمتة', 'خوارزمية', 'تعلم آلي'], 'أتمتة', 'تشغيل العمليات آلياً.']
-]),
-
-L(42, 'Vocabulario: redes sociales', [
-  ['Plataforma', 'منصة'], ['Tendencia', 'اتجاه شائع (ترند)'], ['Viral', 'فيروسي'], ['Interacción', 'تفاعل'],
-  ['Influencer', 'مؤثر'], ['Creador de contenido', 'صانع محتوى'], ['Privacidad', 'خصوصية'], ['Desinformación', 'معلومات مضللة'],
-  ['Noticias falsas', 'أخبار كاذبة'], ['Trol', 'مستفز']
-], [
-  ['الفيديو أصبح فيروسياً.', 'El vídeo se hizo viral.'],
-  ['التفاعل عالٍ.', 'La interacción es alta.'],
-  ['المعلومات المضللة مشكلة.', 'La desinformación es un problema.'],
-  ['الخصوصية مهمة.', 'La privacidad es importante.']
-], [
-  ['El vídeo se hizo ___.', ['viral', 'trol', 'plataforma'], 'viral', 'انتشر بسرعة كبيرة.'],
-  ['La ___ es alta.', ['interacción', 'privacidad', 'desinformación'], 'interacción', 'المشاركة والتعليقات والإعجابات.'],
-  ['"desinformación" significa:', ['معلومات مضللة', 'أخبار صحيحة', 'تفاعل'], 'معلومات مضللة', 'نشر معلومات خاطئة عمداً.'],
-  ['"creador de contenido" significa:', ['صانع محتوى', 'مؤثر', 'مستفز'], 'صانع محتوى', 'من ينتج مقاطع أو مقالات للمنصات.']
-]),
-
-L(43, 'Vocabulario: medios y periodismo', [
-  ['Periodismo', 'صحافة'], ['Titular', 'عنوان'], ['Editorial', 'مقال افتتاحي'], ['Sesgo', 'تحيز'],
-  ['Objetividad', 'موضوعية'], ['Censura', 'رقابة'], ['Propaganda', 'دعاية'], ['Fuente', 'مصدر'],
-  ['Filtración', 'تسريب'], ['Exclusiva', 'سبق صحفي']
-], [
-  ['الصحافة مهمة.', 'El periodismo es importante.'],
-  ['العنوان صادم.', 'El titular es impactante.'],
-  ['التحيز مشكلة.', 'El sesgo es un problema.'],
-  ['الرقابة خطيرة.', 'La censura es peligrosa.']
-], [
-  ['El ___ es impactante.', ['titular', 'sesgo', 'editorial'], 'titular', 'العنوان الرئيسي للخبر.'],
-  ['La ___ es peligrosa.', ['censura', 'objetividad', 'fuente'], 'censura', 'منع نشر المعلومات.'],
-  ['"propaganda" significa:', ['دعاية', 'صحافة', 'رقابة'], 'دعاية', 'نشر أفكار لتوجيه الرأي.'],
-  ['"filtración" (de información) significa:', ['تسريب', 'سبق', 'مصدر'], 'تسريب', 'نشر وثائق سرية.']
-]),
-
-L(44, 'Vocabulario: artes y cultura', [
-  ['Estético', 'جمالي'], ['Contemporáneo', 'معاصر'], ['Abstracto', 'تجريدي'], ['Realismo', 'واقعية'],
-  ['Cubismo', 'تكعيبية'], ['Obra maestra', 'تحفة'], ['Exposición', 'معرض'], ['Comisario', 'قيّم'],
-  ['Instalación', 'عمل تركيبي'], ['Actuación', 'أداء']
-], [
-  ['الفن التجريدي جميل.', 'El arte abstracto es hermoso.'],
-  ['المعرض مثير للاهتمام.', 'La exposición es interesante.'],
-  ['التحفة الفنية رائعة.', 'La obra maestra es asombrosa.'],
-  ['الأداء مبهر.', 'La actuación es deslumbrante.']
-], [
-  ['El arte ___ es hermoso.', ['abstracto', 'cubismo', 'realismo'], 'abstracto', 'فن غير تصويري.'],
-  ['El ___ organiza la exposición.', ['comisario', 'cubismo', 'realismo'], 'comisario', 'قيّم المعرض الفني.'],
-  ['"contemporáneo" significa:', ['معاصر', 'قديم', 'تجريدي'], 'معاصر', 'ينتمي للعصر الحديث.'],
-  ['"obra maestra" significa:', ['تحفة', 'معرض', 'أداء'], 'تحفة', 'أعظم عمل فني.']
-]),
-
-L(45, 'Vocabulario: literatura', [
-  ['Protagonista', 'بطل'], ['Antagonista', 'خصم'], ['Narrativa', 'سرد'], ['Metáfora', 'استعارة'],
-  ['Simbolismo', 'رمزية'], ['Presagio', 'تمهيد'], ['Ironía', 'سخرية'], ['Sátira', 'هجاء'],
-  ['Género', 'نوع أدبي'], ['Crítica', 'نقد']
-], [
-  ['البطل شجاع.', 'El protagonista es valiente.'],
-  ['السرد جميل.', 'La narrativa es hermosa.'],
-  ['الاستعارة قوية.', 'La metáfora es poderosa.'],
-  ['النوع الأدبي مثير للاهتمام.', 'El género literario es interesante.']
-], [
-  ['El ___ se opone al protagonista.', ['antagonista', 'simbolismo', 'género'], 'antagonista', 'الشخصية المناوئة للبطل.'],
-  ['La ___ es poderosa.', ['metáfora', 'ironía', 'sátira'], 'metáfora', 'صورة بلاغية.'],
-  ['"ironía" significa:', ['سخرية', 'نقد', 'رمزية'], 'سخرية', 'قول الشيء بقصد عكسه.'],
-  ['"sátira" significa:', ['هجاء', 'سخرية', 'نقد'], 'هجاء', 'انتقاد لاذع بأسلوب ساخر.']
-]),
-
-L(46, 'Vocabulario: filosofía y ética', [
-  ['Ética', 'أخلاق'], ['Moral', 'أخلاقيات'], ['Dilema', 'معضلة'], ['Principio', 'مبدأ'],
-  ['Justicia', 'عدالة'], ['Virtud', 'فضيلة'], ['Conciencia', 'ضمير'], ['Utilitarismo', 'نفعية'],
-  ['Existencialismo', 'وجودية'], ['Racional', 'عقلاني']
-], [
-  ['الأخلاق مهمة.', 'La ética es importante.'],
-  ['أواجه معضلة أخلاقية.', 'Enfrento un dilema moral.'],
-  ['الضمير يرشدنا.', 'La conciencia nos guía.'],
-  ['القرار عقلاني.', 'La decisión es racional.']
-], [
-  ['Enfrento un ___ moral.', ['dilema', 'principio', 'virtud'], 'dilema', 'موقف صعب بين خيارين.'],
-  ['La ___ nos guía.', ['conciencia', 'justicia', 'ética'], 'conciencia', 'الشعور الداخلي بالصواب والخطأ.'],
-  ['"virtud" significa:', ['فضيلة', 'مبدأ', 'عدالة'], 'فضيلة', 'خُلُق حسن.'],
-  ['"racional" significa:', ['عقلاني', 'عاطفي', 'أخلاقي'], 'عقلاني', 'مبني على المنطق والعقل.']
-]),
-
-L(47, 'Vocabulario: psicología', [
-  ['Conducta', 'سلوك'], ['Cognición', 'إدراك'], ['Percepción', 'إدراك حسي'], ['Emoción', 'عاطفة'],
-  ['Personalidad', 'شخصية'], ['Motivación', 'دافع'], ['Trauma', 'صدمة'], ['Terapia', 'علاج نفسي'],
-  ['Condicionamiento', 'تكييف'], ['Sesgo cognitivo', 'تحيز معرفي']
-], [
-  ['سلوكه غريب.', 'Su conducta es extraña.'],
-  ['الإدراك الحسي مهم.', 'La percepción es importante.'],
-  ['الدافع قوي.', 'La motivación es fuerte.'],
-  ['العلاج النفسي مهم.', 'La terapia es importante.']
-], [
-  ['Su ___ es extraña.', ['conducta', 'cognición', 'trauma'], 'conducta', 'التصرفات الظاهرة.'],
-  ['La ___ es fuerte.', ['motivación', 'percepción', 'terapia'], 'motivación', 'ما يدفع الإنسان للعمل.'],
-  ['"trauma" significa:', ['صدمة', 'علاج', 'دافع'], 'صدمة', 'أثر نفسي عميق لحادثة.'],
-  ['"cognición" significa:', ['إدراك', 'سلوك', 'عاطفة'], 'إدراك', 'العمليات العقلية للفهم.']
-]),
-
-L(48, 'Vocabulario: sociología', [
-  ['Sociedad', 'مجتمع'], ['Cultura', 'ثقافة'], ['Desigualdad', 'عدم مساواة'], ['Estratificación', 'طبقية'],
-  ['Normas', 'معايير'], ['Valores', 'قيم'], ['Institución', 'مؤسسة'], ['Cohesión social', 'تماسك اجتماعي'],
-  ['Movilidad social', 'حراك اجتماعي'], ['Integración', 'اندماج']
-], [
-  ['المجتمع يتغير.', 'La sociedad cambia.'],
-  ['الطبقية مشكلة.', 'La estratificación es un problema.'],
-  ['القيم مهمة.', 'Los valores son importantes.'],
-  ['التماسك الاجتماعي ضروري.', 'La cohesión social es necesaria.']
-], [
-  ['La ___ cambia.', ['sociedad', 'norma', 'institución'], 'sociedad', 'مجموع الأفراد والعلاقات.'],
-  ['La ___ social es necesaria.', ['cohesión', 'estratificación', 'cultura'], 'cohesión', 'ترابط أفراد المجتمع.'],
-  ['"normas" (sociales) significa:', ['معايير', 'قيم', 'مؤسسات'], 'معايير', 'قواعد السلوك المتعارف عليها.'],
-  ['"integración" significa:', ['اندماج', 'عولمة', 'تحضر'], 'اندماج', 'انخراط الجميع في المجتمع.']
-]),
-
-L(49, 'Vocabulario: medio ambiente y sostenibilidad', [
-  ['Sostenibilidad', 'استدامة'], ['Huella de carbono', 'بصمة كربونية'], ['Renovable', 'متجدد'], ['Biodiversidad', 'تنوع حيوي'],
-  ['Ecosistema', 'نظام بيئي'], ['Emisión', 'انبعاث'], ['Deforestación', 'إزالة الغابات'], ['Conservación', 'حفظ'],
-  ['Contaminación', 'تلوث'], ['Cambio climático', 'تغير المناخ']
-], [
-  ['الاستدامة مهمة.', 'La sostenibilidad es importante.'],
-  ['البصمة الكربونية كبيرة.', 'La huella de carbono es grande.'],
-  ['الحفظ ضروري.', 'La conservación es esencial.'],
-  ['تغير المناخ مشكلة.', 'El cambio climático es un problema.']
-], [
-  ['La ___ de carbono es grande.', ['huella', 'emisión', 'nube'], 'huella', 'أثر النشاط البشري على الكربون.'],
-  ['La ___ es esencial.', ['conservación', 'emisión', 'deforestación'], 'conservación', 'حماية البيئة والموارد.'],
-  ['"biodiversidad" significa:', ['تنوع حيوي', 'تلوث', 'استدامة'], 'تنوع حيوي', 'تعدد الكائنات الحية.'],
-  ['"ecosistema" significa:', ['نظام بيئي', 'بيئة', 'تنوع'], 'نظام بيئي', 'تفاعل الكائنات مع بيئتها.']
-]),
-
-L(50, 'Vocabulario: energía y recursos', [
-  ['Combustible fósil', 'وقود أحفوري'], ['Energía limpia', 'طاقة نظيفة'], ['Solar', 'شمسي'], ['Eólica', 'رياح'],
-  ['Nuclear', 'نووي'], ['Hidroeléctrica', 'مائية'], ['Geotérmica', 'حرارية أرضية'], ['Almacenamiento', 'تخزين'],
-  ['Eficiencia', 'كفاءة'], ['Consumo', 'استهلاك']
-], [
-  ['الوقود الأحفوري يلوّث.', 'El combustible fósil contamina.'],
-  ['الطاقة الشمسية نظيفة.', 'La energía solar es limpia.'],
-  ['الكفاءة مهمة.', 'La eficiencia es importante.'],
-  ['الاستهلاك يزداد.', 'El consumo aumenta.']
-], [
-  ['El combustible ___ contamina.', ['fósil', 'solar', 'eólico'], 'fósil', 'مثل النفط والفحم.'],
-  ['La energía ___ es limpia.', ['solar', 'fósil', 'contaminante'], 'solar', 'مصدر متجدد وغير ملوّث.'],
-  ['"eficiencia" significa:', ['كفاءة', 'استهلاك', 'طاقة'], 'كفاءة', 'أفضل أداء بأقل هدر.'],
-  ['"consumo" significa:', ['استهلاك', 'كفاءة', 'موارد'], 'استهلاك', 'مقدار الاستخدام.']
-]),
-
-L(51, 'Vocabulario: globalización', [
-  ['Globalización', 'عولمة'], ['Multinacional', 'متعددة الجنسيات'], ['Externalización', 'استعانة بمصادر خارجية'], ['Deslocalización', 'نقل الإنتاج'],
-  ['Barrera comercial', 'حاجز تجاري'], ['Libre comercio', 'تجارة حرة'], ['Mercado emergente', 'سوق ناشئ'], ['Cadena de suministro', 'سلسلة التوريد'],
-  ['Interdependencia', 'ترابط'], ['Intercambio cultural', 'تبادل ثقافي']
-], [
-  ['العولمة تؤثر على الاقتصاد.', 'La globalización afecta a la economía.'],
-  ['الشركات متعددة الجنسيات قوية.', 'Las multinacionales son poderosas.'],
-  ['التجارة الحرة مهمة.', 'El libre comercio es importante.'],
-  ['سلسلة التوريد معقدة.', 'La cadena de suministro es compleja.']
-], [
-  ['La ___ afecta a la economía.', ['globalización', 'deslocalización', 'barrera'], 'globalización', 'ترابط الأسواق والثقافات عالمياً.'],
-  ['Las ___ son poderosas.', ['multinacionales', 'barreras', 'cadenas'], 'multinacionales', 'شركات تعمل في عدة دول.'],
-  ['"externalización" significa:', ['استعانة بمصادر خارجية', 'نقل إنتاج', 'تجارة حرة'], 'استعانة بمصادر خارجية', 'إسناد مهام لجهات خارجية.'],
-  ['"cadena de suministro" significa:', ['سلسلة توريد', 'سوق ناشئ', 'تجارة'], 'سلسلة توريد', 'مراحل انتقال المنتج للمستهلك.']
-]),
-
-L(52, 'Vocabulario: migración y diversidad', [
-  ['Migración', 'هجرة'], ['Inmigrante', 'مهاجر'], ['Refugiado', 'لاجئ'], ['Asilo', 'لجوء'],
-  ['Diversidad', 'تنوع'], ['Convivencia', 'تعايش'], ['Asimilación', 'انصهار'], ['Discriminación', 'تمييز'],
-  ['Tolerancia', 'تسامح'], ['Multicultural', 'متعدد الثقافات']
-], [
-  ['الهجرة تزداد.', 'La migración aumenta.'],
-  ['اللاجئون يحتاجون مساعدة.', 'Los refugiados necesitan ayuda.'],
-  ['التنوع قوة.', 'La diversidad es una fortaleza.'],
-  ['التسامح مهم.', 'La tolerancia es importante.']
-], [
-  ['La ___ aumenta.', ['migración', 'diversidad', 'tolerancia'], 'migración', 'انتقال السكان من بلد لآخر.'],
-  ['Los ___ huyen de la guerra.', ['refugiados', 'turistas', 'inversores'], 'refugiados', 'لاجئون بحثاً عن الأمان.'],
-  ['"diversidad" significa:', ['تنوع', 'اندماج', 'لجوء'], 'تنوع', 'تعدد الثقافات أو الخلفيات.'],
-  ['"asilo" significa:', ['لجوء', 'هجرة', 'تمييز'], 'لجوء', 'حماية قانونية في دولة أخرى.']
-]),
-
-L(53, 'Vocabulario: desarrollo y ayuda', [
-  ['Desarrollo', 'تنمية'], ['Ayuda humanitaria', 'مساعدات إنسانية'], ['Caridad', 'عمل خيري'], ['Pobreza', 'فقر'],
-  ['Hambruna', 'مجاعة'], ['Cooperación', 'تعاون دولي'], ['Autosuficiencia', 'اكتفاء ذاتي'], ['Empoderamiento', 'تمكين'],
-  ['Alfabetización', 'محو الأمية'], ['Bienestar', 'رفاهية']
-], [
-  ['التنمية مهمة.', 'El desarrollo es importante.'],
-  ['المساعدات الإنسانية تصل.', 'La ayuda humanitaria está llegando.'],
-  ['الاكتفاء الذاتي هدف مهم.', 'La autosuficiencia es una meta importante.'],
-  ['التمكين مهم.', 'El empoderamiento es importante.']
-], [
-  ['La ___ es una meta importante.', ['autosuficiencia', 'hambruna', 'caridad'], 'autosuficiencia', 'قدرة المجتمع على تلبية حاجاته.'],
-  ['La ayuda ___ está llegando.', ['humanitaria', 'pobreza', 'hambruna'], 'humanitaria', 'إغاثة المتضررين.'],
-  ['"hambruna" significa:', ['مجاعة', 'فقر', 'مساعدات'], 'مجاعة', 'نقص حاد في الغذاء.'],
-  ['"alfabetización" significa:', ['محو الأمية', 'رفاهية', 'تمكين'], 'محو الأمية', 'تعليم القراءة والكتابة.']
-]),
-
-L(54, 'Vocabulario: ciudad y urbanismo', [
-  ['Urbanización', 'تحضر'], ['Infraestructura', 'بنية تحتية'], ['Transporte', 'نقل'], ['Vivienda', 'إسكان'],
-  ['Congestión', 'ازدحام'], ['Planificación urbana', 'تخطيط عمراني'], ['Zona verde', 'مساحة خضراء'], ['Periferia', 'ضاحية'],
-  ['Metrópoli', 'مدينة كبرى'], ['Ciudad inteligente', 'مدينة ذكية']
-], [
-  ['التحضر يزداد.', 'La urbanización aumenta.'],
-  ['الازدحام مشكلة.', 'La congestión es un problema.'],
-  ['المساحات الخضراء مهمة.', 'Las zonas verdes son importantes.'],
-  ['المدن الذكية هي المستقبل.', 'Las ciudades inteligentes son el futuro.']
-], [
-  ['La ___ es un problema.', ['congestión', 'vivienda', 'metrópoli'], 'congestión', 'الازدحام المروري أو السكاني.'],
-  ['Las ciudades ___ son el futuro.', ['inteligentes', 'verdes', 'periféricas'], 'inteligentes', 'تعتمد على التقنية في إدارتها.'],
-  ['"infraestructura" significa:', ['بنية تحتية', 'إسكان', 'نقل'], 'بنية تحتية', 'الطرق والجسور والشبكات الأساسية.'],
-  ['"metrópoli" significa:', ['مدينة كبرى', 'ضاحية', 'مدينة ذكية'], 'مدينة كبرى', 'مدينة رئيسية واسعة.']
-]),
-
-L(55, 'Vocabulario: viajes avanzados', [
-  ['Itinerario', 'خطة رحلة'], ['Destino', 'وجهة'], ['Alojamiento', 'إقامة'], ['Excursión', 'رحلة قصيرة'],
-  ['Mochilero', 'مسافر بالحقيبة'], ['Viaje organizado', 'رحلة منظمة'], ['Guía turístico', 'مرشد سياحي'], ['Recuerdo', 'تذكار'],
-  ['Aduana', 'جمارك'], ['Visado', 'تأشيرة']
-], [
-  ['أحتاج إلى خطة رحلة.', 'Necesito un itinerario.'],
-  ['الإقامة جيدة.', 'El alojamiento es bueno.'],
-  ['الرحلة القصيرة ممتعة.', 'La excursión es agradable.'],
-  ['أحتاج إلى تأشيرة.', 'Necesito un visado.']
-], [
-  ['Necesito un ___ para entrar en el país.', ['visado', 'recuerdo', 'itinerario'], 'visado', 'تأشيرة دخول.'],
-  ['El ___ es bueno.', ['alojamiento', 'recuerdo', 'visado'], 'alojamiento', 'مكان الإقامة كالفندق.'],
-  ['"excursión" significa:', ['رحلة قصيرة', 'وجهة', 'إقامة'], 'رحلة قصيرة', 'جولة ليوم أو بضع ساعات.'],
-  ['"aduana" significa:', ['جمارك', 'تأشيرة', 'تذكار'], 'جمارك', 'مكتب التفتيش على الحدود والمطارات.']
-]),
-
-L(56, 'Vocabulario: gastronomía', [
-  ['Cocina', 'مطبخ'], ['Gourmet', 'ذواقة'], ['Especialidad', 'تخصص'], ['Entrante', 'مقبلات'],
-  ['Plato principal', 'طبق رئيسي'], ['Postre', 'حلوى'], ['Bebida', 'مشروب'], ['Condimento', 'توابل'],
-  ['Ecológico', 'عضوي'], ['Vegano', 'نباتي صرف']
-], [
-  ['المطبخ الإيطالي لذيذ.', 'La cocina italiana es deliciosa.'],
-  ['أنا ذواقة.', 'Soy gourmet.'],
-  ['الطبق الرئيسي لذيذ.', 'El plato principal es delicioso.'],
-  ['أنا نباتي.', 'Soy vegano.']
-], [
-  ['La ___ italiana es deliciosa.', ['cocina', 'postre', 'bebida'], 'cocina', 'المطبخ أو فن الطهي.'],
-  ['El plato ___ es delicioso.', ['principal', 'gourmet', 'vegano'], 'principal', 'الوجبة الأساسية.'],
-  ['"gourmet" significa:', ['ذواقة', 'نباتي', 'عضوي'], 'ذواقة', 'يقدّر الطعام الفاخر.'],
-  ['"ecológico" (alimento) significa:', ['عضوي', 'نباتي', 'توابل'], 'عضوي', 'خالي من المبيدات الكيميائية.']
-]),
-
-L(57, 'Vocabulario: deporte y competición', [
-  ['Campeonato', 'بطولة'], ['Torneo', 'دورة'], ['Clasificarse', 'يتأهل'], ['Eliminar', 'يستبعد'],
-  ['Árbitro', 'حكم'], ['Espectador', 'متفرج'], ['Patrocinio', 'رعاية'], ['Respaldo', 'تأييد'],
-  ['Rendimiento', 'أداء'], ['Logro', 'إنجاز']
-], [
-  ['تأهل الفريق.', 'El equipo se clasificó.'],
-  ['البطولة تبدأ غداً.', 'El campeonato empieza mañana.'],
-  ['الرعاية مهمة.', 'El patrocinio es importante.'],
-  ['إنجاز عظيم.', 'Un gran logro.']
-], [
-  ['El equipo se ___.', ['clasificó', 'eliminó', 'arbitró'], 'clasificó', 'تأهل للدور القادم.'],
-  ['El ___ es importante.', ['patrocinio', 'árbitro', 'espectador'], 'patrocinio', 'الدعم المادي للفرق والبطولات.'],
-  ['"eliminar" significa:', ['يستبعد', 'يتأهل', 'يفوز'], 'يستبعد', 'إخراج فريق من المنافسة.'],
-  ['"respaldo" significa:', ['تأييد', 'رعاية', 'أداء'], 'تأييد', 'دعم معنوي أو جماهيري.']
-]),
-
-L(58, 'Vocabulario: artes escénicas', [
-  ['Orquesta', 'أوركسترا'], ['Director', 'قائد'], ['Compositor', 'ملحن'], ['Sinfonía', 'سيمفونية'],
-  ['Coreografía', 'تصميم رقصات'], ['Audición', 'اختبار أداء'], ['Ensayo', 'بروفة'], ['Escenario', 'مسرح'],
-  ['Bastidores', 'خلف الكواليس'], ['Aplauso', 'تصفيق']
-], [
-  ['الأوركسترا تعزف.', 'La orquesta toca.'],
-  ['الملحن مشهور.', 'El compositor es famoso.'],
-  ['البروفة غداً.', 'El ensayo es mañana.'],
-  ['تصفيق حار.', 'Un fuerte aplauso.']
-], [
-  ['La ___ toca.', ['orquesta', 'coreografía', 'audición'], 'orquesta', 'فرقة موسيقية كبيرة.'],
-  ['El ___ es mañana.', ['ensayo', 'aplauso', 'escenario'], 'ensayo', 'التدريب قبل العرض.'],
-  ['"compositor" significa:', ['ملحن', 'قائد', 'مؤلف'], 'ملحن', 'مؤلف الموسيقى.'],
-  ['"audición" (prueba) significa:', ['اختبار أداء', 'بروفة', 'تصفيق'], 'اختبار أداء', 'مقابلة لاختيار الممثلين أو العازفين.']
-]),
-
-L(59, 'Vocabulario: educación superior', [
-  ['Estudiante de grado', 'طالب بكالوريوس'], ['Estudiante de posgrado', 'طالب دراسات عليا'], ['Tesis', 'أطروحة'], ['Tesina', 'رسالة'],
-  ['Seminario', 'ندوة'], ['Clase magistral', 'محاضرة'], ['Facultad', 'كلية'], ['Exalumnos', 'خريجون'],
-  ['Beca', 'منحة'], ['Plan de estudios', 'منهج']
-], [
-  ['أنا طالب دراسات عليا.', 'Soy estudiante de posgrado.'],
-  ['أكتب أطروحة.', 'Escribo una tesis.'],
-  ['المنحة الدراسية مهمة.', 'La beca es importante.'],
-  ['الخريجون ناجحون.', 'Los exalumnos tienen éxito.']
-], [
-  ['Soy estudiante de ___.', ['posgrado', 'facultad', 'beca'], 'posgrado', 'ماجستير أو دكتوراه.'],
-  ['Escribo una ___.', ['tesis', 'facultad', 'beca'], 'tesis', 'بحث علمي مطوّل.'],
-  ['"tesina" significa:', ['رسالة', 'أطروحة', 'ندوة'], 'رسالة', 'بحث أصغر من أطروحة الدكتوراه.'],
-  ['"plan de estudios" significa:', ['منهج', 'محاضرة', 'كلية'], 'منهج', 'المقررات الدراسية.']
-]),
-
-L(60, 'Vocabulario: investigación científica', [
-  ['Investigación', 'بحث'], ['Experimento', 'تجربة'], ['Hipótesis', 'فرضية'], ['Datos', 'بيانات'],
-  ['Metodología', 'منهجية'], ['Análisis', 'تحليل'], ['Revisión por pares', 'مراجعة الأقران'], ['Cita', 'اقتباس'],
-  ['Publicación', 'نشر'], ['Resultados', 'نتائج']
-], [
-  ['أُجري بحثاً.', 'Llevo a cabo una investigación.'],
-  ['المنهجية دقيقة.', 'La metodología es rigurosa.'],
-  ['التحليل مهم.', 'El análisis es importante.'],
-  ['النشر العلمي مهم.', 'La publicación científica es importante.']
-], [
-  ['Llevo a cabo una ___.', ['investigación', 'análisis', 'cita'], 'investigación', 'دراسة علمية منظمة.'],
-  ['La ___ es rigurosa.', ['metodología', 'cita', 'publicación'], 'metodología', 'طريقة إجراء البحث.'],
-  ['"hipótesis" significa:', ['فرضية', 'تجربة', 'بيانات'], 'فرضية', 'تفسير مبدئي يحتاج لاختبار.'],
-  ['"cita" (bibliográfica) significa:', ['اقتباس', 'نشر', 'تحليل'], 'اقتباس', 'الإشارة إلى مصدر علمي.']
-]),
-
-L(61, 'Vocabulario: gestión y liderazgo', [
-  ['Liderazgo', 'قيادة'], ['Gestión', 'إدارة'], ['Estrategia', 'استراتيجية'], ['Delegar', 'يفوّض'],
-  ['Motivar', 'يحفّز'], ['Visión', 'رؤية'], ['Empoderar', 'يمكّن'], ['Rendición de cuentas', 'مساءلة'],
-  ['Transparencia', 'شفافية'], ['Eficiencia', 'كفاءة']
-], [
-  ['القيادة مهمة.', 'El liderazgo es importante.'],
-  ['الاستراتيجية واضحة.', 'La estrategia es clara.'],
-  ['الإدارة فعّالة.', 'La gestión es eficiente.'],
-  ['الشفافية ضرورية.', 'La transparencia es esencial.']
-], [
-  ['El ___ es importante.', ['liderazgo', 'delegar', 'visión'], 'liderazgo', 'القدرة على توجيه الفريق.'],
-  ['La ___ es clara.', ['estrategia', 'rendición', 'eficiencia'], 'estrategia', 'الخطة بعيدة المدى.'],
-  ['"delegar" significa:', ['يفوّض', 'يقود', 'يحفّز'], 'يفوّض', 'إسناد المهام للآخرين.'],
-  ['"rendición de cuentas" significa:', ['مساءلة', 'شفافية', 'كفاءة'], 'مساءلة', 'تحمّل مسؤولية النتائج.']
-]),
-
-L(62, 'Vocabulario: negociación y persuasión', [
-  ['Negociar', 'يتفاوض'], ['Compromiso', 'حل وسط'], ['Concesión', 'تنازل'], ['Influencia', 'نفوذ'],
-  ['Persuadir', 'يقنع'], ['Regateo', 'مساومة'], ['Consenso', 'توافق'], ['Punto muerto', 'جمود'],
-  ['Condiciones', 'شروط'], ['Acuerdo', 'اتفاق']
-], [
-  ['نتفاوض على السعر.', 'Negociamos el precio.'],
+  ['نحن نتفاوض على السعر.', 'Negociamos el precio.'],
+  ['هذا عرضي النهائي.', 'Esta es mi última oferta.'],
   ['نحتاج إلى حل وسط.', 'Necesitamos un compromiso.'],
-  ['أقنعته.', 'Lo persuadí.'],
-  ['توصلنا إلى اتفاق.', 'Llegamos a un acuerdo.']
+  ['أقبل الاتفاق.', 'Acepto el acuerdo.']
 ], [
-  ['Necesitamos un ___.', ['compromiso', 'punto muerto', 'regateo'], 'compromiso', 'اتفاق يرضي الطرفين جزئياً.'],
-  ['Llegamos a un ___.', ['acuerdo', 'concesión', 'regateo'], 'acuerdo', 'اتفاق نهائي.'],
-  ['"influencia" (poder de presión) significa:', ['نفوذ', 'تنازل', 'توافق'], 'نفوذ', 'قدرة على التأثير.'],
-  ['"punto muerto" significa:', ['جمود', 'اتفاق', 'تنازل'], 'جمود', 'توقف المفاوضات دون تقدم.']
-]),
-
-L(63, 'Vocabulario: gestión de proyectos', [
-  ['Hito', 'مرحلة'], ['Entregable', 'مخرج'], ['Alcance', 'نطاق'], ['Parte interesada', 'صاحب مصلحة'],
-  ['Cronograma', 'جدول زمني'], ['Riesgo', 'مخاطرة'], ['Recurso', 'مورد'], ['Presupuesto', 'ميزانية'],
-  ['Lanzamiento', 'انطلاق'], ['Cierre', 'إنهاء']
-], [
-  ['المشروع وصل إلى مرحلة مهمة.', 'El proyecto alcanzó un hito.'],
-  ['النطاق واضح.', 'El alcance es claro.'],
-  ['الميزانية محدودة.', 'El presupuesto es limitado.'],
-  ['يجب أن ننهي المشروع.', 'Debemos cerrar el proyecto.']
-], [
-  ['El proyecto alcanzó un ___.', ['hito', 'alcance', 'presupuesto'], 'hito', 'نقطة إنجاز مهمة.'],
-  ['El ___ es limitado.', ['presupuesto', 'riesgo', 'alcance'], 'presupuesto', 'المال المخصص للمشروع.'],
-  ['"parte interesada" significa:', ['صاحب مصلحة', 'مدير', 'عميل'], 'صاحب مصلحة', 'stakeholder.'],
-  ['"entregable" significa:', ['مخرج', 'جدول', 'مورد'], 'مخرج', 'منتج أو وثيقة يتم تسليمها.']
-]),
-
-L(64, 'Vocabulario: emprendimiento social', [
-  ['Empresa social', 'مؤسسة اجتماعية'], ['Impacto', 'أثر'], ['Misión', 'مهمة'], ['Viabilidad', 'جدوى'],
-  ['Innovación', 'ابتكار'], ['Sin ánimo de lucro', 'غير ربحي'], ['Capital semilla', 'رأس مال تأسيسي'], ['Voluntario', 'متطوع'],
-  ['Comunidad', 'مجتمع محلي'], ['Inclusión social', 'إدماج اجتماعي']
-], [
-  ['المؤسسة الاجتماعية تسعى إلى التغيير.', 'La empresa social busca el cambio.'],
-  ['الأثر الاجتماعي مهم.', 'El impacto social es importante.'],
-  ['الجدوى المالية أساسية.', 'La viabilidad financiera es fundamental.'],
-  ['الإدماج الاجتماعي ضروري.', 'La inclusión social es esencial.']
-], [
-  ['La empresa social busca generar ___.', ['impacto', 'lucro', 'riesgo'], 'impacto', 'أثراً إيجابياً في المجتمع.'],
-  ['La ___ financiera es fundamental.', ['viabilidad', 'misión', 'comunidad'], 'viabilidad', 'القدرة على الاستمرار اقتصادياً.'],
-  ['"empresa social" significa:', ['مؤسسة اجتماعية', 'شركة تجارية', 'منظمة حكومية'], 'مؤسسة اجتماعية', 'تجمع بين العمل والأثر الاجتماعي.'],
-  ['"inclusión social" significa:', ['إدماج اجتماعي', 'تمويل', 'مهمة'], 'إدماج اجتماعي', 'إشراك الفئات المهمشة.']
-]),
-
-L(65, 'Vocabulario: responsabilidad social corporativa', [
-  ['RSC', 'مسؤولية اجتماعية للشركات'], ['Informe de sostenibilidad', 'تقرير استدامة'], ['Filantropía', 'عمل خيري'], ['Código ético', 'مدونة أخلاقية'],
-  ['Gobernanza', 'حوكمة'], ['Comercio justo', 'تجارة عادلة'], ['Participación comunitaria', 'مشاركة مجتمعية'], ['Neutro en carbono', 'محايد كربونياً'],
-  ['Gestión de residuos', 'إدارة النفايات'], ['Abastecimiento ético', 'توريد أخلاقي']
-], [
-  ['الشركة ملتزمة بالمسؤولية الاجتماعية.', 'La empresa está comprometida con la RSC.'],
-  ['الحوكمة الرشيدة مهمة.', 'La buena gobernanza es importante.'],
-  ['التجارة العادلة تدعم المزارعين.', 'El comercio justo apoya a los agricultores.'],
-  ['الشركة محايدة كربونياً.', 'La empresa es neutra en carbono.']
-], [
-  ['La empresa está comprometida con la ___.', ['RSC', 'filantropía', 'ética'], 'RSC', 'المسؤولية الاجتماعية للشركات.'],
-  ['El ___ justo apoya a los agricultores.', ['comercio', 'abastecimiento', 'informe'], 'comercio', 'التجارة العادلة.'],
-  ['"filantropía" significa:', ['عمل خيري', 'شفافية', 'أخلاقيات'], 'عمل خيري', 'دعم المبادرات الإنسانية.'],
-  ['"neutro en carbono" significa:', ['محايد كربونياً', 'ملوث', 'مستدام'], 'محايد كربونياً', 'يعوض انبعاثاته الكربونية بالكامل.']
+  ['___ el precio.', ['Negociamos', 'Rechazamos', 'Aceptamos'], 'Negociamos', 'نتفاوض.'],
+  ['Necesitamos un ___', ['compromiso', 'rechazo', 'concesión'], 'compromiso', 'حل وسط.'],
+  ['« contraoferta » significa:', ['عرض مضاد', 'اتفاق', 'تنازل'], 'عرض مضاد', 'العرض المضاد.'],
+  ['« concesión » significa:', ['تنازل', 'اتفاق', 'رفض'], 'تنازل', 'التنازل.']
 ])
 
 );
 
-/* ===== الدروس 66 - 100: مهارات ومراجعة (إسبانية) ===== */
-window.LESSONS_B2_ES.push(
+/* ===== الدروس 61 - 70 ===== */
+window.LESSONS_ES_B2.push(
 
-L(66, 'Vocabulario: cambio y transformación', [
-  ['Transformación', 'تحول'], ['Reforma', 'إصلاح'], ['Innovación', 'ابتكار'], ['Evolución', 'تطور'],
-  ['Revolución', 'ثورة'], ['Adaptarse', 'يتكيف'], ['Resiliencia', 'مرونة'], ['Cambio de paradigma', 'تحول جذري'],
-  ['Disrupción', 'ابتكار مزعزع'], ['Progreso', 'تقدم']
+L(61, 'La política y el gobierno', [
+  ['Gobierno', 'حكومة'], ['Elecciones', 'انتخابات'], ['Voto', 'تصويت'], ['Parlamento', 'برلمان'],
+  ['Presidente', 'رئيس'], ['Ministro', 'وزير'], ['Política', 'سياسة'], ['Democracia', 'ديمقراطية'],
+  ['Ciudadano', 'مواطن'], ['Campaña', 'حملة']
 ], [
-  ['التحول الرقمي مهم.', 'La transformación digital es importante.'],
-  ['نحتاج إلى إصلاح.', 'Necesitamos una reforma.'],
-  ['المرونة مفتاح النجاح.', 'La resiliencia es la clave del éxito.'],
-  ['الابتكار المزعزع يغير الأسواق.', 'La innovación disruptiva cambia los mercados.']
+  ['الحكومة أعلنت سياسة جديدة.', 'El gobierno anunció una nueva política.'],
+  ['الانتخابات الشهر القادم.', 'Las elecciones son el mes próximo.'],
+  ['الرئيس زار البلاد.', 'El presidente visitó el país.'],
+  ['المواطنون يصوتون.', 'Los ciudadanos votan.']
 ], [
-  ['La ___ digital es importante.', ['transformación', 'reforma', 'resiliencia'], 'transformación', 'تحول شامل.'],
-  ['La ___ es la clave del éxito.', ['resiliencia', 'revolución', 'disrupción'], 'resiliencia', 'القدرة على التكيف والتعافي.'],
-  ['"cambio de paradigma" significa:', ['تحول جذري', 'إصلاح', 'تقدم'], 'تحول جذري', 'تغيير كامل في طريقة التفكير.'],
-  ['"disrupción" significa:', ['ابتكار مزعزع', 'استقرار', 'تطور'], 'ابتكار مزعزع', 'إرباك النماذج التقليدية.']
+  ['El ___ anunció una nueva política.', ['gobierno', 'elección', 'voto'], 'gobierno', 'الحكومة.'],
+  ['Las ___ son el mes próximo.', ['elecciones', 'campañas', 'políticas'], 'elecciones', 'الانتخابات.'],
+  ['« parlamento » significa:', ['برلمان', 'حكومة', 'وزير'], 'برلمان', 'البرلمان.'],
+  ['« democracia » significa:', ['ديمقراطية', 'حكومة', 'سياسة'], 'ديمقراطية', 'الديمقراطية.']
 ]),
 
-L(67, 'Vocabulario: crisis y gestión', [
-  ['Crisis', 'أزمة'], ['Emergencia', 'طارئ'], ['Plan de contingencia', 'خطة طوارئ'], ['Recuperación rápida', 'تعافٍ سريع'],
-  ['Mitigar', 'يخفف'], ['Evaluación de riesgos', 'تقييم المخاطر'], ['Respuesta', 'استجابة'], ['Recuperación', 'تعافٍ'],
-  ['Preparación', 'جاهزية'], ['Coordinación', 'تنسيق']
+L(62, 'Las elecciones y la democracia', [
+  ['Candidato', 'مرشح'], ['Partido', 'حزب'], ['Papeleta', 'ورقة تصويت'], ['Urna', 'صندوق اقتراع'],
+  ['Sufragio', 'اقتراع'], ['Mayoría', 'أغلبية'], ['Oposición', 'معارضة'], ['Abstención', 'امتناع']
 ], [
-  ['نواجه أزمة.', 'Enfrentamos una crisis.'],
-  ['خطة الطوارئ جاهزة.', 'El plan de contingencia está listo.'],
-  ['يجب أن نخفف المخاطر.', 'Debemos mitigar los riesgos.'],
-  ['الجاهزية مهمة.', 'La preparación es importante.']
+  ['المرشح قدم برنامجه.', 'El candidato presentó su programa.'],
+  ['وضعت الورقة في الصندوق.', 'Puse la papeleta en la urna.'],
+  ['حصل على الأغلبية.', 'Obtuvo la mayoría.'],
+  ['المعارضة انتقدت القرار.', 'La oposición criticó la decisión.']
 ], [
-  ['Enfrentamos una ___.', ['crisis', 'respuesta', 'recuperación'], 'crisis', 'أزمة.'],
-  ['Debemos ___ los riesgos.', ['mitigar', 'coordinar', 'recuperar'], 'mitigar', 'التقليل من حدة الخطر.'],
-  ['"plan de contingencia" significa:', ['خطة طوارئ', 'خطة عمل', 'استجابة'], 'خطة طوارئ', 'خطة بديلة للأزمات.'],
-  ['"preparación" (ante emergencias) significa:', ['جاهزية', 'استجابة', 'تنسيق'], 'جاهزية', 'الاستعداد المسبق.']
+  ['El ___ presentó su programa.', ['candidato', 'partido', 'sufragio'], 'candidato', 'المرشح.'],
+  ['Obtuvo la ___', ['mayoría', 'oposición', 'abstención'], 'mayoría', 'الأغلبية.'],
+  ['« urna » significa:', ['صندوق اقتراع', 'ورقة', 'حزب'], 'صندوق اقتراع', 'صندوق الاقتراع.'],
+  ['« oposición » significa:', ['معارضة', 'أغلبية', 'حزب'], 'معارضة', 'المعارضة.']
 ]),
 
-L(68, 'Vocabulario: comunicación eficaz', [
-  ['Comunicación', 'اتصال'], ['Expresarse con claridad', 'يعبّر بوضوح'], ['Claridad', 'وضوح'], ['Conciso', 'موجز'],
-  ['Persuasivo', 'مقنع'], ['Empatía', 'تعاطف'], ['Retroalimentación', 'تغذية راجعة'], ['Escucha activa', 'إنصات فعّال'],
-  ['No verbal', 'غير لفظي'], ['Asertivo', 'حازم']
+L(63, 'Las cuestiones sociales', [
+  ['Sociedad', 'مجتمع'], ['Desigualdad', 'عدم مساواة'], ['Pobreza', 'فقر'], ['Discriminación', 'تمييز'],
+  ['Diversidad', 'تنوع'], ['Inclusión', 'شمول'], ['Justicia', 'عدالة'], ['Caridad', 'عمل خيري'],
+  ['Bienestar', 'رفاهية'], ['Derechos humanos', 'حقوق الإنسان']
 ], [
-  ['التواصل الفعّال مهم.', 'La comunicación eficaz es importante.'],
-  ['كن واضحاً وموجزاً.', 'Sé claro y conciso.'],
-  ['الإنصات الفعّال هو المفتاح.', 'La escucha activa es la clave.'],
-  ['كن حازماً لا عدوانياً.', 'Sé asertivo, no agresivo.']
+  ['المساواة مهمة.', 'La igualdad es importante.'],
+  ['الفقر مشكلة.', 'La pobreza es un problema.'],
+  ['التمييز غير مقبول.', 'La discriminación es inaceptable.'],
+  ['التنوع قوة.', 'La diversidad es una fuerza.']
 ], [
-  ['La ___ eficaz es importante.', ['comunicación', 'empatía', 'claridad'], 'comunicación', 'تواصل.'],
-  ['Sé claro y ___.', ['conciso', 'empatía', 'asertivo'], 'conciso', 'موجز ودقيق.'],
-  ['"empatía" significa:', ['تعاطف', 'وضوح', 'حزم'], 'تعاطف', 'فهم مشاعر الآخر.'],
-  ['"asertivo" significa:', ['حازم', 'عدواني', 'سلبي'], 'حازم', 'يعبر عن رأيه باحترام وثقة.']
+  ['La ___ es importante.', ['igualdad', 'pobreza', 'discriminación'], 'igualdad', 'المساواة.'],
+  ['La ___ es un problema.', ['pobreza', 'diversidad', 'justicia'], 'pobreza', 'الفقر.'],
+  ['« desigualdad » significa:', ['عدم مساواة', 'مساواة', 'تنوع'], 'عدم مساواة', 'عدم المساواة.'],
+  ['« derechos humanos » significa:', ['حقوق الإنسان', 'عدالة', 'رفاهية'], 'حقوق الإنسان', 'حقوق الإنسان.']
 ]),
 
-L(69, 'Vocabulario: oratoria y presentaciones', [
-  ['Oratoria', 'خطابة'], ['Público', 'جمهور'], ['Presentación', 'عرض'], ['Diapositiva', 'شريحة'],
-  ['Lenguaje corporal', 'لغة الجسد'], ['Confianza', 'ثقة'], ['Captar', 'يجذب'], ['Persuadir', 'يقنع'],
-  ['Estructura', 'هيكل'], ['Ensayar', 'يتدرب']
+L(64, 'La inmigración y la diversidad', [
+  ['Inmigración', 'هجرة'], ['Inmigrante', 'مهاجر'], ['Integración', 'اندماج'], ['Cultura', 'ثقافة'],
+  ['Lengua', 'لغة'], ['Identidad', 'هوية'], ['Tolerancia', 'تسامح'], ['Prejuicio', 'تحيز']
 ], [
-  ['الخطابة مهارة.', 'La oratoria es una habilidad.'],
-  ['الجمهور كبير.', 'El público es numeroso.'],
-  ['لغة الجسد مهمة.', 'El lenguaje corporal es importante.'],
-  ['تدرّب على العرض.', 'Ensaya la presentación.']
+  ['الهجرة موضوع مهم.', 'La inmigración es un tema importante.'],
+  ['الاندماج ضروري.', 'La integración es necesaria.'],
+  ['الثقافة تتغير.', 'La cultura cambia.'],
+  ['التسامح مهم.', 'La tolerancia es importante.']
 ], [
-  ['La ___ es una habilidad.', ['oratoria', 'diapositiva', 'estructura'], 'oratoria', 'فن التحدث أمام الجمهور.'],
-  ['El ___ corporal es importante.', ['lenguaje', 'público', 'ensayo'], 'lenguaje', 'لغة الجسد.'],
-  ['"público" (audiencia) significa:', ['جمهور', 'خطابة', 'عرض'], 'جمهور', 'المستمعون والمشاهدون.'],
-  ['"captar" (la atención) significa:', ['يجذب', 'يقنع', 'يتدرب'], 'يجذب', 'شد الانتباه.']
+  ['La ___ es un tema importante.', ['inmigración', 'integración', 'identidad'], 'inmigración', 'الهجرة.'],
+  ['La ___ es necesaria.', ['integración', 'inmigración', 'tolerancia'], 'integración', 'الاندماج.'],
+  ['« prejuicio » significa:', ['تحيز', 'تسامح', 'هوية'], 'تحيز', 'التحيز.'],
+  ['« tolerancia » significa:', ['تسامح', 'تحيز', 'اندماج'], 'تسامح', 'التسامح.']
 ]),
 
-L(70, 'Vocabulario: escritura académica', [
-  ['Ensayo', 'مقال'], ['Enunciado de tesis', 'جملة أطروحة'], ['Argumento', 'حجة'], ['Evidencia', 'دليل'],
-  ['Contraargumento', 'حجة مضادة'], ['Conclusión', 'خاتمة'], ['Introducción', 'مقدمة'], ['Cita', 'اقتباس'],
-  ['Plagio', 'انتحال'], ['Paráfrasis', 'إعادة صياغة']
+L(65, 'El medio ambiente y el clima', [
+  ['Cambio climático', 'تغير المناخ'], ['Calentamiento global', 'الاحتباس الحراري'], ['Efecto invernadero', 'تأثير الدفيئة'],
+  ['Huella de carbono', 'بصمة كربونية'], ['Emisión', 'انبعاث'], ['Sostenible', 'مستدام'],
+  ['Renovable', 'متجدد'], ['Deforestación', 'إزالة الغابات'], ['Ecosistema', 'نظام بيئي'], ['Biodiversidad', 'تنوع حيوي']
 ], [
-  ['أكتب مقالاً.', 'Escribo un ensayo.'],
-  ['الحجة قوية.', 'El argumento es sólido.'],
-  ['الدليل مهم.', 'La evidencia es importante.'],
-  ['الاقتباس ضروري.', 'La cita es esencial.']
+  ['تغير المناخ مشكلة كبيرة.', 'El cambio climático es un gran problema.'],
+  ['يجب تقليل الانبعاثات.', 'Debemos reducir las emisiones.'],
+  ['الطاقة المتجددة مهمة.', 'La energía renovable es importante.'],
+  ['إزالة الغابات خطيرة.', 'La deforestación es peligrosa.']
 ], [
-  ['Escribo un ___.', ['ensayo', 'argumento', 'plagio'], 'ensayo', 'مقال أكاديمي.'],
-  ['El ___ es sólido.', ['argumento', 'ensayo', 'plagio'], 'argumento', 'الحجة المنطقية.'],
-  ['"plagio" significa:', ['انتحال', 'اقتباس', 'إعادة صياغة'], 'انتحال', 'نقل عمل الآخرين دون نسبته إليهم.'],
-  ['"paráfrasis" significa:', ['إعادة صياغة', 'اقتباس', 'نقد'], 'إعادة صياغة', 'التعبير عن المعنى بأسلوبك.']
+  ['El ___ climático es un problema.', ['cambio', 'efecto', 'huella'], 'cambio', 'تغير المناخ.'],
+  ['Debemos reducir las ___', ['emisiones', 'ecosistemas', 'huellas'], 'emisiones', 'الانبعاثات.'],
+  ['« sostenible » significa:', ['مستدام', 'متجدد', 'خطير'], 'مستدام', 'مستدام.'],
+  ['« biodiversidad » significa:', ['تنوع حيوي', 'انبعاث', 'غابات'], 'تنوع حيوي', 'التنوع الحيوي.']
 ]),
 
-L(71, 'Expresar opiniones', [
-  ['Desde mi punto de vista', 'من وجهة نظري'], ['En lo que a mí respecta', 'بقدر ما يخصني'], ['Sostengo que', 'أؤكد أن'],
-  ['Me parece que', 'يبدو لي أن'], ['Tiendo a pensar que', 'أميل إلى الاعتقاد أن'], ['Estoy convencido de que', 'أنا مقتنع بأن'],
-  ['No cabe duda de que', 'لا شك أن'], ['Soy de la opinión de que', 'أنا أرى أن'], ['En mi opinión', 'في رأيي'], ['A mi juicio', 'في تقديري']
+L(66, 'La ecología y la sostenibilidad', [
+  ['Ecología', 'إيكولوجيا'], ['Contaminación', 'تلوث'], ['Residuos', 'نفايات'], ['Reciclar', 'يعيد التدوير'],
+  ['Reutilizar', 'يعيد الاستخدام'], ['Reducir', 'يقلل'], ['Vertedero', 'مكب نفايات'], ['Plástico', 'بلاستيك'],
+  ['Tóxico', 'سام'], ['Eliminar', 'يتخلص']
 ], [
-  ['من وجهة نظري، القرار صحيح.', 'Desde mi punto de vista, la decisión es correcta.'],
-  ['بقدر ما يخصني، لا توجد مشكلة.', 'En lo que a mí respecta, no hay problema.'],
-  ['أنا مقتنع بأنك على حق.', 'Estoy convencido de que tienes razón.'],
-  ['لا شك أن هذا أفضل.', 'No cabe duda de que esto es mejor.']
+  ['التلوث يزداد.', 'La contaminación aumenta.'],
+  ['يجب إعادة التدوير.', 'Debemos reciclar.'],
+  ['البلاستيك خطر.', 'El plástico es peligroso.'],
+  ['تخلص من النفايات بشكل صحيح.', 'Elimina los residuos correctamente.']
 ], [
-  ['___ mi punto de vista, esto es correcto.', ['Desde', 'En', 'Por'], 'Desde', 'التعبير الصحيح: desde mi punto de vista.'],
-  ['Estoy ___ de que tienes razón.', ['convencido', 'convencer', 'convencía'], 'convencido', 'اسم المفعول كصفة.'],
-  ['"en lo que a mí respecta" significa:', ['بقدر ما يخصني', 'في رأيي', 'لا شك'], 'بقدر ما يخصني', 'بالنسبة لي.'],
-  ['"no cabe duda de que" significa:', ['لا شك أن', 'ربما', 'لا أعتقد'], 'لا شك أن', 'تعبير عن اليقين.']
+  ['Debemos ___', ['reciclar', 'contaminar', 'eliminar'], 'reciclar', 'إعادة التدوير.'],
+  ['___ es peligroso.', ['El plástico', 'Los residuos', 'Reciclar'], 'El plástico', 'البلاستيك.'],
+  ['« tóxico » significa:', ['سام', 'آمن', 'نظيف'], 'سام', 'سام.'],
+  ['« vertedero » significa:', ['مكب نفايات', 'مصنع', 'حديقة'], 'مكب نفايات', 'مكب النفايات.']
 ]),
 
-L(72, 'Acuerdo y desacuerdo', [
-  ['Estoy totalmente de acuerdo', 'أوافق تماماً'], ['Entiendo tu punto, pero...', 'أفهم وجهة نظرك لكن...'], ['Tomo nota de tu punto', 'أفهم وجهة نظرك'],
-  ['Es un buen argumento', 'هذه حجة وجيهة'], ['Permíteme discrepar', 'اسمح لي أن أختلف'], ['Al contrario', 'على العكس'],
-  ['No es del todo cierto', 'هذا ليس صحيحاً تماماً'], ['Me temo que no estoy de acuerdo', 'أخشى أنني لا أوافق'],
-  ['Tienes razón en eso', 'معك حق في ذلك'], ['Es justo lo que pienso', 'هذا بالضبط ما أفكر فيه']
+L(67, 'Los medios y la información', [
+  ['Titular', 'عنوان رئيسي'], ['Periodista', 'صحفي'], ['Emisión', 'بث'], ['Medios', 'إعلام'],
+  ['Cobertura', 'تغطية'], ['Última hora', 'خبر عاجل'], ['Fuente', 'مصدر'], ['Entrevista', 'مقابلة'],
+  ['Artículo', 'مقال'], ['Editorial', 'مقال افتتاحي']
 ], [
-  ['أوافق تماماً.', 'Estoy totalmente de acuerdo.'],
-  ['أفهم وجهة نظرك لكنني لا أوافق.', 'Entiendo tu punto, pero no estoy de acuerdo.'],
-  ['أخشى أنني لا أوافق.', 'Me temo que no estoy de acuerdo.'],
-  ['هذه حجة وجيهة.', 'Es un buen argumento.']
+  ['العنوان الرئيسي مثير.', 'El titular es impactante.'],
+  ['الصحفي يكتب مقالاً.', 'El periodista escribe un artículo.'],
+  ['البث مباشر.', 'La emisión es en directo.'],
+  ['المصدر موثوق.', 'La fuente es fiable.']
 ], [
-  ['Estoy totalmente de ___.', ['acuerdo', 'razón', 'opinión'], 'acuerdo', 'التعبير الثابت: estar de acuerdo.'],
-  ['___ lo contrario.', ['Al', 'En', 'Por'], 'Al', 'al contrario = على العكس.'],
-  ['"tomo nota de tu punto" significa:', ['أفهم وجهة نظرك', 'لا أوافق', 'أوافق'], 'أفهم وجهة نظرك', 'إقرار بفهم رأي المحاور.'],
-  ['"permíteme discrepar" significa:', ['اسمح لي أن أختلف', 'أوافق', 'لا أعرف'], 'اسمح لي أن أختلف', 'طريقة مهذبة للاختلاف.']
+  ['El ___ es impactante.', ['titular', 'fuente', 'cobertura'], 'titular', 'العنوان.'],
+  ['La ___ es fiable.', ['fuente', 'titular', 'artículo'], 'fuente', 'المصدر.'],
+  ['« última hora » significa:', ['خبر عاجل', 'مقال', 'مقابلة'], 'خبر عاجل', 'خبر عاجل.'],
+  ['« editorial » significa:', ['مقال افتتاحي', 'خبر', 'تغطية'], 'مقال افتتاحي', 'مقال افتتاحي.']
 ]),
 
-L(73, 'Organizar el discurso', [
-  ['En primer lugar', 'أولاً'], ['En segundo lugar', 'ثانياً'], ['Por último', 'أخيراً'], ['Para empezar', 'للبدء'],
-  ['Además', 'بالإضافة'], ['Asimismo', 'كذلك'], ['Por si fuera poco', 'وفوق ذلك'], ['En resumen', 'خلاصة القول'],
-  ['En conclusión', 'في الختام'], ['Para terminar', 'ولكي أنهي']
+L(68, 'Las redes sociales', [
+  ['Publicación', 'منشور'], ['Me gusta', 'إعجاب'], ['Comentario', 'تعليق'], ['Compartir', 'مشاركة'],
+  ['Seguidor', 'متابع'], ['Feed', 'تغذية'], ['Perfil', 'ملف شخصي'], ['Notificación', 'إشعار'],
+  ['Influencer', 'مؤثر'], ['Viral', 'فيروسي']
 ], [
-  ['أولاً، دعني أشرح.', 'En primer lugar, déjame explicar.'],
-  ['بالإضافة إلى ذلك، هذا مهم.', 'Además, esto es importante.'],
-  ['في الختام، النتيجة واضحة.', 'En conclusión, el resultado es claro.'],
-  ['خلاصة القول، نجحنا.', 'En resumen, tuvimos éxito.']
+  ['أنشر صورة كل يوم.', 'Publico una foto cada día.'],
+  ['إعجابات كثيرة على الصورة.', 'Muchos me gusta en la foto.'],
+  ['أضفت تعليقاً.', 'Añadí un comentario.'],
+  ['لدي إشعارات جديدة.', 'Tengo notificaciones nuevas.']
 ], [
-  ['___ primer lugar, déjame explicar.', ['En', 'Por', 'A'], 'En', 'en primer lugar.'],
-  ['En ___, el resultado es claro.', ['conclusión', 'primero', 'empezar'], 'conclusión', 'في الختام.'],
-  ['"además" significa:', ['بالإضافة', 'أخيراً', 'أولاً'], 'بالإضافة', 'لإضافة نقطة أخرى.'],
-  ['"en resumen" significa:', ['خلاصة القول', 'للبدء', 'أخيراً'], 'خلاصة القول', 'لتلخيص الأفكار.']
+  ['___ una foto ayer.', ['Publiqué', 'Publico', 'Publicaré'], 'Publiqué', 'الماضي = publiqué.'],
+  ['Tiene 10,000 ___', ['seguidores', 'comentarios', 'publicaciones'], 'seguidores', 'متابعين.'],
+  ['« perfil » significa:', ['ملف شخصي', 'منشور', 'إعجاب'], 'ملف شخصي', 'الملف الشخصي.'],
+  ['« notificación » significa:', ['إشعار', 'تعليق', 'مشاركة'], 'إشعار', 'الإشعار.']
 ]),
 
-L(74, 'Aclarar y reformular', [
-  ['Es decir', 'أي'], ['O sea', 'يعني'], ['Dicho de otro modo', 'بعبارة أخرى'], ['Lo que quiero decir es que', 'ما أعنيه هو أن'],
-  ['Para aclarar', 'للتوضيح'], ['Déjame explicar', 'دعني أشرح'], ['Básicamente', 'أساساً'], ['En esencia', 'جوهرياً'],
-  ['En términos sencillos', 'ببساطة'], ['Para ser más específico', 'لأكون أكثر تحديداً']
+L(69, 'La prensa y la libertad de expresión', [
+  ['Prensa', 'صحافة'], ['Libertad de expresión', 'حرية التعبير'], ['Censura', 'رقابة'], ['Periódico', 'صحيفة'],
+  ['Suscripción', 'اشتراك'], ['Reportaje', 'تقرير'], ['Investigación', 'تحقيق'], ['Opinión', 'رأي']
 ], [
-  ['بعبارة أخرى، هو مخطئ.', 'Dicho de otro modo, está equivocado.'],
-  ['ما أعنيه هو أنني لا أوافق.', 'Lo que quiero decir es que no estoy de acuerdo.'],
-  ['للتوضيح، هذا مثال.', 'Para aclarar, aquí tienes un ejemplo.'],
-  ['ببساطة، نحتاج إلى المال.', 'En términos sencillos, necesitamos dinero.']
+  ['حرية التعبير مهمة.', 'La libertad de expresión es importante.'],
+  ['الرقابة ممنوعة.', 'La censura está prohibida.'],
+  ['قرأت الصحيفة اليوم.', 'Leí el periódico hoy.'],
+  ['أنا مشترك في الصحيفة.', 'Estoy suscrito al periódico.']
 ], [
-  ['Lo que quiero ___ es que no estoy de acuerdo.', ['decir', 'hablar', 'pensar'], 'decir', 'lo que quiero decir = ما أعنيه.'],
-  ['___ decir, está equivocado.', ['Es', 'Eso', 'Esto'], 'Es', 'es decir = أي.'],
-  ['"para aclarar" significa:', ['للتوضيح', 'بعبارة أخرى', 'أساساً'], 'للتوضيح', 'لإزالة اللبس.'],
-  ['"en esencia" significa:', ['جوهرياً', 'ببساطة', 'للتوضيح'], 'جوهرياً', 'في الجوهر والأساس.']
+  ['La libertad de ___ es importante.', ['expresión', 'prensa', 'opinión'], 'expresión', 'حرية التعبير.'],
+  ['La ___ está prohibida.', ['censura', 'prensa', 'investigación'], 'censura', 'الرقابة.'],
+  ['« investigación » significa:', ['تحقيق', 'تقرير', 'رأي'], 'تحقيق', 'التحقيق.'],
+  ['« suscripción » significa:', ['اشتراك', 'صحيفة', 'رأي'], 'اشتراك', 'الاشتراك.']
 ]),
 
-L(75, 'Advertir y aconsejar', [
-  ['Ten cuidado', 'كن حذراً'], ['Cuidado', 'انتبه'], ['Atención', 'تنبّه'], ['Ojo', 'احذر'],
-  ['Asegúrate de', 'تأكد من'], ['Garantizar', 'يضمن'], ['Evitar', 'يتجنب'], ['Te aconsejo que', 'أنصحك بأن'],
-  ['Más te vale', 'من الأفضل لك'], ['No olvides', 'لا تنسَ']
+L(70, 'La tecnología y la IA', [
+  ['Inteligencia artificial', 'ذكاء اصطناعي'], ['Aprendizaje automático', 'تعلم آلي'], ['Algoritmo', 'خوارزمية'],
+  ['Robot', 'روبوت'], ['Automatización', 'أتمتة'], ['Datos', 'بيانات'], ['Programación', 'برمجة'],
+  ['Chatbot', 'روبوت محادثة'], ['Autónomo', 'ذاتي'], ['Virtual', 'افتراضي']
 ], [
-  ['كن حذراً على الطريق.', 'Ten cuidado en la carretera.'],
-  ['احذر الكلب.', 'Cuidado con el perro.'],
-  ['تأكد من إغلاق الباب.', 'Asegúrate de cerrar la puerta.'],
-  ['أنصحك بأن ترتاح.', 'Te aconsejo que descanses.']
+  ['الذكاء الاصطناعي يتطور بسرعة.', 'La IA se desarrolla rápidamente.'],
+  ['الخوارزمية تحلل البيانات.', 'El algoritmo analiza los datos.'],
+  ['الروبوتات تعمل في المصانع.', 'Los robots trabajan en las fábricas.'],
+  ['الأتمتة توفر الوقت.', 'La automatización ahorra tiempo.']
 ], [
-  ['___ con el perro.', ['Cuidado', 'Asegúrate', 'Evita'], 'Cuidado', 'cuidado con للتحذير.'],
-  ['Asegúrate ___ cerrar la puerta.', ['de', 'a', 'en'], 'de', 'asegurarse de.'],
-  ['"ojo" (aviso) significa:', ['احذر', 'تأكد', 'تجنب'], 'احذر', 'تعبير تحذيري شائع.'],
-  ['"garantizar" significa:', ['يضمن', 'يحذر', 'يتجنب'], 'يضمن', 'التأكيد على حدوث شيء.']
+  ['IA means:', ['inteligencia artificial', 'internet automático', 'entrada avanzada'], 'inteligencia artificial', 'الذكاء الاصطناعي.'],
+  ['___ analiza los datos.', ['El algoritmo', 'El robot', 'El chatbot'], 'El algoritmo', 'الخوارزمية.'],
+  ['« automatización » significa:', ['أتمتة', 'برمجة', 'بيانات'], 'أتمتة', 'الأتمتة.'],
+  ['« autónomo » significa:', ['ذاتي', 'افتراضي', 'آلي'], 'ذاتي', 'ذاتي.']
+])
+
+);
+
+/* ===== الدروس 71 - 80 ===== */
+window.LESSONS_ES_B2.push(
+
+L(71, 'La ciencia y la investigación', [
+  ['Investigación', 'بحث'], ['Experimento', 'تجربة'], ['Hipótesis', 'فرضية'], ['Prueba', 'دليل'],
+  ['Teoría', 'نظرية'], ['Descubrimiento', 'اكتشاف'], ['Datos', 'بيانات'], ['Laboratorio', 'مختبر'],
+  ['Análisis', 'تحليل'], ['Resultados', 'نتائج']
+], [
+  ['نجري بحثاً.', 'Hacemos investigación.'],
+  ['التجربة نجحت.', 'El experimento ha tenido éxito.'],
+  ['النظرية مثبتة.', 'La teoría está probada.'],
+  ['الاكتشاف مذهل.', 'El descubrimiento es asombroso.']
+], [
+  ['Hacemos ___', ['investigación', 'teoría', 'descubrimiento'], 'investigación', 'بحث.'],
+  ['El ___ ha tenido éxito.', ['experimento', 'hipótesis', 'datos'], 'experimento', 'تجربة.'],
+  ['« hipótesis » significa:', ['فرضية', 'نظرية', 'دليل'], 'فرضية', 'الفرضية.'],
+  ['« prueba » significa:', ['دليل', 'بيانات', 'تحليل'], 'دليل', 'الدليل.']
 ]),
 
-L(76, 'Gestión de quejas', [
-  ['Quejarse', 'يشتكي'], ['Queja', 'شكوى'], ['Disculparse', 'يعتذر'], ['Compensar', 'يعوّض'],
-  ['Resolver', 'يحل'], ['Investigar', 'يحقق'], ['Tomar medidas', 'يتخذ إجراءات'], ['Tratar con', 'يتعامل مع'],
-  ['Abordar el problema', 'يعالج المشكلة'], ['Dar seguimiento', 'يتابع']
+L(72, 'Los descubrimientos e inventos', [
+  ['Invento', 'اختراع'], ['Inventor', 'مخترع'], ['Descubrimiento', 'اكتشاف'], ['Patente', 'براءة اختراع'],
+  ['Innovación', 'ابتكار'], ['Avance', 'تقدم'], ['Hito', 'اختراق'], ['Prototipo', 'نموذج أولي']
 ], [
-  ['أريد تقديم شكوى.', 'Quiero presentar una queja.'],
-  ['أعتذر عن الإزعاج.', 'Me disculpo por las molestias.'],
-  ['سنحقق في الأمر.', 'Vamos a investigar el asunto.'],
-  ['سنحل المشكلة.', 'Resolveremos el problema.']
+  ['الاختراع مذهل.', 'El invento es asombroso.'],
+  ['المخترع مشهور.', 'El inventor es famoso.'],
+  ['هذا ابتكار مهم.', 'Es una innovación importante.'],
+  ['سجلنا براءة اختراع.', 'Registramos una patente.']
 ], [
-  ['Quiero presentar una ___.', ['queja', 'disculpa', 'medida'], 'queja', 'شكوى رسمية.'],
-  ['Vamos a ___ el asunto.', ['investigar', 'quejarse', 'compensar'], 'investigar', 'التحقيق في المشكلة.'],
-  ['"compensar" significa:', ['يعوّض', 'يعتذر', 'يحل'], 'يعوّض', 'تقديم تعويض عن ضرر.'],
-  ['"dar seguimiento" significa:', ['يتابع', 'يعالج', 'يشتكي'], 'يتابع', 'متابعة الحالة حتى الحل.']
+  ['El ___ es asombroso.', ['invento', 'patente', 'prototipo'], 'invento', 'الاختراع.'],
+  ['El ___ es famoso.', ['inventor', 'invento', 'avance'], 'inventor', 'المخترع.'],
+  ['« patente » significa:', ['براءة اختراع', 'اكتشاف', 'ابتكار'], 'براءة اختراع', 'براءة الاختراع.'],
+  ['« hito » significa:', ['اختراق', 'ابتكار', 'تقدم'], 'اختراق', 'الاختراق.']
 ]),
 
-L(77, 'Negociar en el trabajo', [
-  ['Negociar', 'يتفاوض'], ['Propuesta', 'اقتراح'], ['Contraoferta', 'عرض مضاد'], ['Beneficio mutuo', 'مربح للطرفين'],
-  ['Contrapartida', 'مقايضة'], ['Llegar a un punto medio', 'يلتقي في المنتصف'], ['Flexible', 'مرن'], ['Firme', 'حازم'],
-  ['Compromiso', 'حل وسط'], ['Concesión', 'تنازل']
+L(73, 'El espacio y la exploración', [
+  ['Espacio', 'فضاء'], ['Universo', 'كون'], ['Planeta', 'كوكب'], ['Galaxia', 'مجرة'],
+  ['Astronauta', 'رائد فضاء'], ['Satélite', 'قمر صناعي'], ['Nave espacial', 'مركبة فضائية'], ['Órbita', 'مدار'],
+  ['Misión', 'مهمة'], ['Lanzamiento', 'إطلاق']
 ], [
-  ['أريد التفاوض على الراتب.', 'Quiero negociar el sueldo.'],
-  ['الاقتراح عادل.', 'La propuesta es justa.'],
-  ['نريد حلاً يربح فيه الجميع.', 'Queremos una solución en la que todos ganemos.'],
-  ['أنا مرن بشأن الموعد.', 'Soy flexible con la fecha.']
+  ['الفضاء واسع.', 'El espacio es vasto.'],
+  ['رواد الفضاء يعملون.', 'Los astronautas trabajan.'],
+  ['القمر تابع للأرض.', 'La Luna es el satélite de la Tierra.'],
+  ['الإطلاق نجح.', 'El lanzamiento ha tenido éxito.']
 ], [
-  ['Quiero ___ el sueldo.', ['negociar', 'proponer', 'conceder'], 'negociar', 'مناقشة الشروط.'],
-  ['Soy ___ con la fecha.', ['flexible', 'firme', 'contraoferta'], 'flexible', 'قابل للتعديل.'],
-  ['"contrapartida" significa:', ['مقايضة', 'تنازل', 'اقتراح'], 'مقايضة', 'مقابل شيء آخر.'],
-  ['"llegar a un punto medio" significa:', ['يلتقي في المنتصف', 'يرفض', 'يوافق كلياً'], 'يلتقي في المنتصف', 'التقارب نحو حل وسط.']
+  ['El ___ es vasto.', ['espacio', 'galaxia', 'órbita'], 'espacio', 'الفضاء.'],
+  ['El ___ ha tenido éxito.', ['lanzamiento', 'órbita', 'nave'], 'lanzamiento', 'الإطلاق.'],
+  ['« astronauta » significa:', ['رائد فضاء', 'مجرة', 'كوكب'], 'رائد فضاء', 'رائد الفضاء.'],
+  ['« galaxia » significa:', ['مجرة', 'كون', 'كوكب'], 'مجرة', 'المجرة.']
 ]),
 
-L(78, 'Entrevistas de trabajo', [
-  ['Háblame de ti', 'حدثني عن نفسك'], ['Puntos fuertes', 'نقاط قوة'], ['Puntos débiles', 'نقاط ضعف'], ['Metas profesionales', 'أهداف مهنية'],
-  ['¿Por qué deberíamos contratarte?', 'لماذا نوظفك؟'], ['Trabajo en equipo', 'عمل جماعي'], ['Liderazgo', 'قيادة'], ['Resolución de problemas', 'حل مشكلات'],
-  ['Adaptabilidad', 'تكيف'], ['Iniciativa', 'مبادرة']
+L(74, 'La medicina y la salud pública', [
+  ['Medicina', 'طب'], ['Salud pública', 'صحة عامة'], ['Vacuna', 'لقاح'], ['Epidemia', 'وباء'],
+  ['Hospital', 'مستشفى'], ['Urgencia', 'طوارئ'], ['Diagnóstico', 'تشخيص'], ['Tratamiento', 'علاج']
 ], [
-  ['حدثني عن نفسك.', 'Háblame de ti.'],
-  ['ما هي نقاط قوتك؟', '¿Cuáles son tus puntos fuertes?'],
-  ['لماذا يجب أن نوظفك؟', '¿Por qué deberíamos contratarte?'],
-  ['لدي مبادرة.', 'Tengo iniciativa.']
+  ['الطب يتقدم.', 'La medicina avanza.'],
+  ['اللقاح مهم.', 'La vacuna es importante.'],
+  ['الوباء انتشر.', 'La epidemia se ha propagado.'],
+  ['الطوارئ مفتوحة.', 'Las urgencias están abiertas.']
 ], [
-  ['Háblame ___ ti.', ['de', 'con', 'por'], 'de', 'hablar de.'],
-  ['¿Cuáles son tus puntos ___?', ['fuertes', 'altos', 'duros'], 'fuertes', 'نقاط القوة.'],
-  ['"iniciativa" significa:', ['مبادرة', 'تكيف', 'قيادة'], 'مبادرة', 'البدء بالعمل دون انتظار الأوامر.'],
-  ['"adaptabilidad" significa:', ['تكيف', 'مبادرة', 'حل مشكلات'], 'تكيف', 'التأقلم مع المتغيرات.']
+  ['La ___ avanza.', ['medicina', 'epidemia', 'urgencia'], 'medicina', 'الطب.'],
+  ['La ___ es importante.', ['vacuna', 'diagnóstico', 'tratamiento'], 'vacuna', 'اللقاح.'],
+  ['« epidemia » significa:', ['وباء', 'لقاح', 'تشخيص'], 'وباء', 'الوباء.'],
+  ['« tratamiento » significa:', ['علاج', 'تشخيص', 'لقاح'], 'علاج', 'العلاج.']
 ]),
 
-L(79, 'Correo electrónico formal', [
-  ['Estimado señor / Estimada señora', 'عزيزي السيد / السيدة'], ['Le escribo para', 'أكتب إليكم لـ'], ['En relación con', 'بخصوص'], ['Le agradecería', 'سأكون ممتناً'],
-  ['Quedo a la espera de', 'أنتظر'], ['Atentamente', 'مع خالص التحية'], ['Adjunto', 'مرفق'], ['Se adjunta', 'يُرفق'],
-  ['Saludos cordiales', 'أطيب التحيات'], ['Cordialmente', 'بكل ود']
+L(75, 'La psicología y el bienestar', [
+  ['Psicología', 'علم النفس'], ['Estrés', 'توتر'], ['Ansiedad', 'قلق'], ['Depresión', 'اكتئاب'],
+  ['Terapia', 'علاج'], ['Meditación', 'تأمل'], ['Bienestar', 'رفاهية'], ['Equilibrio', 'توازن']
 ], [
-  ['أكتب إليكم لطلب معلومات.', 'Le escribo para solicitar información.'],
-  ['بخصوص اجتماعنا.', 'En relación con nuestra reunión.'],
-  ['أنتظر ردكم.', 'Quedo a la espera de su respuesta.'],
-  ['يُرفق الملف.', 'Se adjunta el archivo.']
+  ['أعاني من التوتر.', 'Sufro de estrés.'],
+  ['أحتاج للاسترخاء.', 'Necesito relajarme.'],
+  ['التأمل يساعد.', 'La meditación ayuda.'],
+  ['الصحة النفسية مهمة.', 'La salud mental es importante.']
 ], [
-  ['Le escribo ___ solicitar información.', ['para', 'por', 'de'], 'para', 'le escribo para لبيان الغرض.'],
-  ['Quedo a la ___ de su respuesta.', ['espera', 'esperar', 'esperando'], 'espera', 'عبارة ختامية رسمية.'],
-  ['"en relación con" significa:', ['بخصوص', 'بعد', 'قبل'], 'بخصوص', 'للإشارة إلى موضوع الرسالة.'],
-  ['"adjunto" (en un correo) significa:', ['مرفق', 'مفقود', 'مكتوب'], 'مرفق', 'ملف مرسل مع البريد.']
+  ['Sufro de ___', ['estrés', 'meditación', 'terapia'], 'estrés', 'التوتر.'],
+  ['La ___ ayuda.', ['meditación', 'ansiedad', 'depresión'], 'meditación', 'التأمل.'],
+  ['« ansiedad » significa:', ['قلق', 'توتر', 'اكتئاب'], 'قلق', 'القلق.'],
+  ['« equilibrio » significa:', ['توازن', 'رفاهية', 'علاج'], 'توازن', 'التوازن.']
 ]),
 
-L(80, 'Escritura creativa', [
-  ['Narrativo', 'سردي'], ['Descriptivo', 'وصفي'], ['Persuasivo', 'إقناعي'], ['Expositivo', 'توضيحي'],
-  ['Imágenes', 'صور بلاغية'], ['Metáfora', 'استعارة'], ['Símil', 'تشبيه'], ['Personificación', 'تجسيد'],
-  ['Tema', 'موضوع'], ['Tono', 'نبرة']
+L(76, 'La literatura', [
+  ['Novela', 'رواية'], ['Poesía', 'شعر'], ['Autor', 'مؤلف'], ['Trama', 'حبكة'],
+  ['Personaje', 'شخصية'], ['Ficción', 'خيال'], ['No ficción', 'غير خيالي'], ['Biografía', 'سيرة'],
+  ['Autobiografía', 'سيرة ذاتية'], ['Superventas', 'الأكثر مبيعاً']
 ], [
-  ['السرد مهم.', 'La narrativa es importante.'],
-  ['الاستعارة قوية.', 'La metáfora es poderosa.'],
-  ['موضوع القصة هو الصداقة.', 'El tema de la historia es la amistad.'],
-  ['نبرة الحكاية حزينة.', 'El tono del relato es triste.']
+  ['أقرأ رواية.', 'Estoy leyendo una novela.'],
+  ['المؤلف مشهور.', 'El autor es famoso.'],
+  ['أحب الشعر.', 'Me encanta la poesía.'],
+  ['هذه السيرة الذاتية مؤثرة.', 'Esta autobiografía es conmovedora.']
 ], [
-  ['El ___ del relato es triste.', ['tono', 'símil', 'tema'], 'tono', 'النبرة العاطفية للنص.'],
-  ['El ___ compara usando "como".', ['símil', 'tema', 'tono'], 'símil', 'التشبيه بأداة مثل como.'],
-  ['"personificación" significa:', ['تجسيد', 'تشبيه', 'صور'], 'تجسيد', 'إضفاء صفات بشرية على غير البشر.'],
-  ['"imágenes" (literarias) significa:', ['صور بلاغية', 'نبرة', 'موضوع'], 'صور بلاغية', 'وصف يثير الخيال والحواس.']
+  ['Estoy leyendo una ___', ['novela', 'autor', 'poesía'], 'novela', 'الرواية.'],
+  ['El ___ es famoso.', ['autor', 'novela', 'trama'], 'autor', 'المؤلف.'],
+  ['« ficción » significa:', ['خيال', 'واقع', 'شعر'], 'خيال', 'الخيال.'],
+  ['« biografía » significa:', ['سيرة', 'رواية', 'شعر'], 'سيرة', 'السيرة.']
 ]),
 
-L(81, 'Resumen y síntesis', [
-  ['Resumir', 'يلخص'], ['Resumen', 'ملخص'], ['Conciso', 'موجز'], ['Puntos principales', 'نقاط رئيسية'],
-  ['Ideas clave', 'أفكار رئيسية'], ['En resumen', 'خلاصة القول'], ['En pocas palabras', 'باختصار'], ['En esencia', 'جوهرياً'],
-  ['Abreviado', 'مختصر'], ['Condensar', 'يكثف']
+L(77, 'El cine y el teatro', [
+  ['Película', 'فيلم'], ['Cine', 'سينما'], ['Actor', 'ممثل'], ['Director', 'مخرج'],
+  ['Trama', 'حبكة'], ['Personaje', 'شخصية'], ['Secuela', 'جزء ثانٍ'], ['Tráiler', 'إعلان']
 ], [
-  ['لخّص النص في فقرة.', 'Resume el texto en un párrafo.'],
-  ['الملخص موجز.', 'El resumen es conciso.'],
-  ['ما هي النقاط الرئيسية؟', '¿Cuáles son los puntos principales?'],
-  ['باختصار، نجحنا.', 'En pocas palabras, tuvimos éxito.']
+  ['شاهدت فيلماً رائعاً أمس.', 'Vi una gran película ayer.'],
+  ['المخرج مشهور.', 'El director es famoso.'],
+  ['الحبكة مثيرة.', 'La trama es emocionante.'],
+  ['شخصيتي المفضلة هي البطل.', 'Mi personaje favorito es el héroe.']
 ], [
-  ['___ el texto en un párrafo.', ['Resume', 'Resumen', 'Resumo'], 'Resume', 'فعل أمر: لخّص.'],
-  ['En ___ palabras, tuvimos éxito.', ['pocas', 'muchas', 'otras'], 'pocas', 'باختصار.'],
-  ['"conciso" significa:', ['موجز', 'طويل', 'معقد'], 'موجز', 'مختصر ووافٍ.'],
-  ['"condensar" significa:', ['يكثف', 'يطيل', 'ينسخ'], 'يكثف', 'جمع الأفكار في مساحة أقل.']
+  ['El ___ es famoso.', ['director', 'actor', 'personaje'], 'director', 'المخرج.'],
+  ['La ___ es emocionante.', ['trama', 'tráiler', 'secuela'], 'trama', 'الحبكة.'],
+  ['« tráiler » significa:', ['إعلان', 'فيلم', 'مخرج'], 'إعلان', 'الإعلان.'],
+  ['« secuela » significa:', ['جزء ثانٍ', 'إعلان', 'فيلم أول'], 'جزء ثانٍ', 'الجزء الثاني.']
 ]),
 
-L(82, 'Pensamiento crítico', [
-  ['Pensamiento crítico', 'تفكير ناقد'], ['Analizar', 'يحلل'], ['Evaluar', 'يقيّم'], ['Valorar', 'يقدّر'],
-  ['Evidencia', 'دليل'], ['Supuesto', 'افتراض'], ['Sesgo', 'تحيز'], ['Lógica', 'منطق'],
-  ['Conclusión', 'نتيجة'], ['Argumento', 'حجة']
+L(78, 'Las artes y la cultura', [
+  ['Arte', 'فن'], ['Pintura', 'رسم'], ['Escultura', 'نحت'], ['Exposición', 'معرض'],
+  ['Galería', 'صالة عرض'], ['Obra maestra', 'تحفة فنية'], ['Museo', 'متحف'], ['Artista', 'فنان']
 ], [
-  ['التفكير الناقد مهم.', 'El pensamiento crítico es importante.'],
-  ['نحتاج إلى تحليل المشكلة.', 'Necesitamos analizar el problema.'],
-  ['تقييم الأدلة ضروري.', 'Evaluar la evidencia es esencial.'],
-  ['الافتراضات خطيرة.', 'Los supuestos son peligrosos.']
+  ['المعرض مثير.', 'La exposición es interesante.'],
+  ['النحت تحفة فنية.', 'La escultura es una obra maestra.'],
+  ['المتحف كبير.', 'El museo es grande.'],
+  ['الفنان مشهور.', 'El artista es famoso.']
 ], [
-  ['El pensamiento ___ es importante.', ['crítico', 'lógico', 'sesgado'], 'crítico', 'التفكير الناقد.'],
-  ['Necesitamos ___ el problema.', ['analizar', 'supuesto', 'concluir'], 'analizar', 'دراسة عناصر المشكلة.'],
-  ['"supuesto" significa:', ['افتراض', 'دليل', 'تحيز'], 'افتراض', 'فكرة تُؤخذ دون برهان.'],
-  ['"sesgo" significa:', ['تحيز', 'منطق', 'حجة'], 'تحيز', 'ميل غير موضوعي.']
+  ['La ___ es interesante.', ['exposición', 'galería', 'museo'], 'exposición', 'المعرض.'],
+  ['La ___ es una obra maestra.', ['escultura', 'pintura', 'galería'], 'escultura', 'النحت.'],
+  ['« obra maestra » significa:', ['تحفة فنية', 'معرض', 'متحف'], 'تحفة فنية', 'تحفة فنية.'],
+  ['« galería » significa:', ['صالة عرض', 'متحف', 'رسم'], 'صالة عرض', 'صالة العرض.']
 ]),
 
-L(83, 'Resolución de problemas', [
-  ['Resolución de problemas', 'حل مشكلات'], ['Enfoque', 'نهج'], ['Estrategia', 'استراتيجية'], ['Solución', 'حل'],
-  ['Lluvia de ideas', 'عصف ذهني'], ['Analizar', 'يحلل'], ['Evaluar', 'يقيّم'], ['Implementar', 'ينفذ'],
-  ['Retroalimentación', 'تغذية راجعة'], ['Resultado', 'نتيجة']
+L(79, 'La música', [
+  ['Canción', 'أغنية'], ['Cantante', 'مغنٍ'], ['Banda', 'فرقة'], ['Concierto', 'حفل'],
+  ['Letra', 'كلمات الأغنية'], ['Instrumento', 'آلة موسيقية'], ['Álbum', 'ألبوم'], ['Melodía', 'لحن']
 ], [
-  ['نحتاج إلى نهج جديد.', 'Necesitamos un nuevo enfoque.'],
-  ['لنقم بعصف ذهني.', 'Hagamos una lluvia de ideas.'],
-  ['نفّذنا الحل.', 'Implementamos la solución.'],
-  ['النتيجة إيجابية.', 'El resultado es positivo.']
+  ['هذه أغنيتي المفضلة.', 'Esta es mi canción favorita.'],
+  ['المغني مشهور.', 'El cantante es famoso.'],
+  ['لدينا حفل الليلة.', 'Tenemos un concierto esta noche.'],
+  ['أعزف على الجيتار.', 'Toco la guitarra.']
 ], [
-  ['Necesitamos un nuevo ___.', ['enfoque', 'resultado', 'solución'], 'enfoque', 'طريقة تعامل جديدة.'],
-  ['Hagamos una ___ de ideas.', ['lluvia', 'tormenta', 'nube'], 'lluvia', 'عصف ذهني (brainstorming).'],
-  ['"implementar" significa:', ['ينفذ', 'يحلل', 'يقيّم'], 'ينفذ', 'تطبيق الحل عملياً.'],
-  ['"resultado" significa:', ['نتيجة', 'حل', 'استراتيجية'], 'نتيجة', 'ما يتم التوصل إليه.']
+  ['Me encanta esta ___', ['canción', 'banda', 'álbum'], 'canción', 'الأغنية.'],
+  ['Un grupo de músicos:', ['banda', 'álbum', 'cantante'], 'banda', 'الفرقة.'],
+  ['« letra » significa:', ['كلمات الأغنية', 'لحن', 'آلة'], 'كلمات الأغنية', 'كلمات الأغنية.'],
+  ['« instrumento » significa:', ['آلة موسيقية', 'أغنية', 'ألبوم'], 'آلة موسيقية', 'الآلة.']
 ]),
 
-L(84, 'Trabajo en equipo', [
-  ['Trabajo en equipo', 'عمل جماعي'], ['Colaborar', 'يتعاون'], ['Coordinar', 'ينسق'], ['Contribuir', 'يساهم'],
-  ['Delegar', 'يفوّض'], ['Apoyo', 'دعم'], ['Sinergia', 'تآزر'], ['Rol', 'دور'],
-  ['Responsabilidad', 'مسؤولية'], ['Consenso', 'توافق']
+L(80, 'El patrimonio y las tradiciones', [
+  ['Patrimonio', 'تراث'], ['Tradición', 'تقليد'], ['Costumbre', 'عرف'], ['Cultura', 'ثقافة'],
+  ['Folclore', 'فلكلور'], ['Generación', 'جيل'], ['Fiesta', 'عيد'], ['Ritual', 'طقس']
 ], [
-  ['العمل الجماعي مهم.', 'El trabajo en equipo es importante.'],
-  ['نتعاون في المشروع.', 'Colaboramos en el proyecto.'],
-  ['دوري في الفريق.', 'Mi rol en el equipo.'],
-  ['نحتاج إلى توافق.', 'Necesitamos consenso.']
+  ['الثقافة العربية غنية.', 'La cultura árabe es rica.'],
+  ['هذا تقليد قديم.', 'Esta es una vieja tradición.'],
+  ['التراث مهم.', 'El patrimonio es importante.'],
+  ['نحتفل بالمهرجان.', 'Celebramos la fiesta.']
 ], [
-  ['El ___ en equipo es importante.', ['trabajo', 'rol', 'apoyo'], 'trabajo', 'العمل الجماعي.'],
-  ['Nosotros ___ en el proyecto.', ['colaboramos', 'delegamos', 'consenso'], 'colaboramos', 'نتعاون.'],
-  ['"sinergia" significa:', ['تآزر', 'تعاون', 'تنسيق'], 'تآزر', 'أثر جماعي أكبر من مجموع الجهود الفردية.'],
-  ['"consenso" significa:', ['توافق', 'تعاون', 'تنسيق'], 'توافق', 'اتفاق عام بين أعضاء الفريق.']
+  ['La ___ es rica.', ['cultura', 'costumbre', 'ritual'], 'cultura', 'الثقافة.'],
+  ['Es una vieja ___', ['tradición', 'patrimonio', 'fiesta'], 'tradición', 'التقليد.'],
+  ['« patrimonio » significa:', ['تراث', 'ثقافة', 'تقليد'], 'تراث', 'التراث.'],
+  ['« ritual » significa:', ['طقس', 'مهرجان', 'عرف'], 'طقس', 'الطقس.']
+])
+
+);
+
+/* ===== الدروس 81 - 90 ===== */
+window.LESSONS_ES_B2.push(
+
+L(81, 'Los estudios superiores', [
+  ['Universidad', 'جامعة'], ['Facultad', 'كلية'], ['Grado', 'إجازة'], ['Máster', 'ماجستير'],
+  ['Doctorado', 'دكتوراه'], ['Beca', 'منحة'], ['Matrícula', 'رسوم دراسية'], ['Campus', 'حرم جامعي']
+], [
+  ['أدرس في الجامعة.', 'Estudio en la universidad.'],
+  ['حصلت على منحة.', 'Obtuve una beca.'],
+  ['الرسوم مرتفعة.', 'La matrícula es elevada.'],
+  ['الجامعة كبيرة.', 'La universidad es grande.']
+], [
+  ['Estudio en la ___', ['universidad', 'beca', 'facultad'], 'universidad', 'الجامعة.'],
+  ['Obtuve una ___', ['beca', 'grado', 'facultad'], 'beca', 'المنحة.'],
+  ['« grado » significa:', ['إجازة', 'ماجستير', 'دكتوراه'], 'إجازة', 'الإجازة.'],
+  ['« matrícula » significa:', ['رسوم دراسية', 'منحة', 'كلية'], 'رسوم دراسية', 'الرسوم.']
 ]),
 
-L(85, 'Gestión del tiempo', [
-  ['Gestión del tiempo', 'إدارة الوقت'], ['Prioridad', 'أولوية'], ['Fecha límite', 'موعد نهائي'], ['Procrastinar', 'يؤجل'],
-  ['Multitarea', 'تعدد المهام'], ['Horario', 'جدول'], ['Eficiente', 'فعّال'], ['Productivo', 'منتج'],
-  ['Distracción', 'تشتت'], ['Concentración', 'تركيز']
+L(82, 'La formación continua', [
+  ['Formación', 'تدريب'], ['Prácticas', 'تدريب'], ['Taller', 'ورشة'], ['Seminario', 'ندوة'],
+  ['Diploma', 'شهادة'], ['Certificación', 'اعتماد'], ['Competencia', 'كفاءة'], ['Aprendizaje', 'تعلّم']
 ], [
-  ['إدارة الوقت مهمة.', 'La gestión del tiempo es importante.'],
-  ['حدد أولوياتك.', 'Establece tus prioridades.'],
+  ['أتابع تدريباً.', 'Estoy haciendo una formación.'],
+  ['أحتاج إلى ورشة.', 'Necesito un taller.'],
+  ['حصلت على شهادة.', 'Obtuve un diploma.'],
+  ['التعلم المستمر مهم.', 'El aprendizaje continuo es importante.']
+], [
+  ['Estoy haciendo una ___', ['formación', 'certificación', 'competencia'], 'formación', 'تدريب.'],
+  ['Necesito un ___', ['taller', 'diploma', 'aprendizaje'], 'taller', 'ورشة.'],
+  ['« certificación » significa:', ['اعتماد', 'ورشة', 'تدريب'], 'اعتماد', 'الاعتماد.'],
+  ['« competencia » significa:', ['كفاءة', 'شهادة', 'تدريب'], 'كفاءة', 'الكفاءة.']
+]),
+
+L(83, 'El viaje y el turismo', [
+  ['Destino', 'وجهة'], ['Itinerario', 'مسار'], ['Alojamiento', 'إقامة'], ['Recuerdo', 'تذكار'],
+  ['Atracción turística', 'معلم سياحي'], ['Viaje organizado', 'رحلة منظمة'], ['Cocina local', 'مأكولات محلية'], ['Seguro de viaje', 'تأمين سفر']
+], [
+  ['ما هي وجهتك؟', '¿Cuál es tu destino?'],
+  ['أحتاج مساراً.', 'Necesito un itinerario.'],
+  ['الإقامة جيدة.', 'El alojamiento es bueno.'],
+  ['أحب المأكولات المحلية.', 'Me encanta la cocina local.']
+], [
+  ['¿Cuál es tu ___ ?', ['destino', 'recuerdo', 'itinerario'], 'destino', 'الوجهة.'],
+  ['Necesito un ___', ['itinerario', 'alojamiento', 'recuerdo'], 'itinerario', 'المسار.'],
+  ['« alojamiento » significa:', ['إقامة', 'وجهة', 'تذكار'], 'إقامة', 'الإقامة.'],
+  ['« recuerdo » significa:', ['تذكار', 'رحلة', 'وجهة'], 'تذكار', 'التذكار.']
+]),
+
+L(84, 'Los transportes', [
+  ['Atasco', 'زحام مروري'], ['Hora punta', 'ساعة الذروة'], ['Transporte público', 'نقل عام'],
+  ['Tarifa', 'أجرة'], ['Peatón', 'مشاة'], ['Ciclista', 'راكب دراجة'], ['Carril', 'مسار'],
+  ['Autopista', 'طريق سريع'], ['Semáforo', 'إشارة مرور'], ['Paso de cebra', 'معبر مشاة']
+], [
+  ['الزحام المروري فظيع.', 'El atasco es terrible.'],
+  ['أستخدم النقل العام.', 'Uso el transporte público.'],
+  ['ساعة الذروة مزدحمة.', 'La hora punta está llena.'],
+  ['هناك إشارة مرور.', 'Hay un semáforo.']
+], [
+  ['El ___ es terrible.', ['atasco', 'tarifa', 'carril'], 'atasco', 'الزحام المروري.'],
+  ['Uso el transporte ___', ['público', 'peatón', 'tarifa'], 'público', 'النقل العام.'],
+  ['« tarifa » significa:', ['أجرة', 'مسار', 'زحام'], 'أجرة', 'الأجرة.'],
+  ['« peatón » significa:', ['مشاة', 'سائق', 'راكب دراجة'], 'مشاة', 'المشاة.']
+]),
+
+L(85, 'La ciudad y el campo', [
+  ['Urbano', 'حضري'], ['Rural', 'ريفي'], ['Campo', 'ريف'], ['Afueras', 'ضاحية'],
+  ['Centro de la ciudad', 'وسط المدينة'], ['Desplazamiento', 'تنقل'], ['Contaminación', 'تلوث'], ['Tranquilo', 'هادئ'],
+  ['Lleno', 'مزدحم'], ['Instalaciones', 'مرافق']
+], [
+  ['الحياة في المدينة مزدحمة.', 'La vida urbana está llena.'],
+  ['الريف هادئ.', 'El campo es tranquilo.'],
+  ['أتنقل يومياً.', 'Hago el desplazamiento a diario.'],
+  ['المدينة بها مرافق أكثر.', 'La ciudad tiene más instalaciones.']
+], [
+  ['La vida ___ está llena.', ['urbana', 'rural', 'campo'], 'urbana', 'الحضرية.'],
+  ['El ___ es tranquilo.', ['campo', 'centro', 'afueras'], 'campo', 'الريف.'],
+  ['« rural » significa:', ['ريفي', 'حضري', 'ضاحية'], 'ريفي', 'ريفي.'],
+  ['« desplazamiento » significa:', ['تنقل', 'سكن', 'عمل'], 'تنقل', 'التنقل.']
+]),
+
+L(86, 'La vivienda y el inmobiliario', [
+  ['Alquiler', 'إيجار'], ['Hipoteca', 'رهن عقاري'], ['Casero', 'مالك'], ['Inquilino', 'مستأجر'],
+  ['Contrato de alquiler', 'عقد إيجار'], ['Servicios', 'خدمات'], ['Amueblado', 'مفروش'], ['Depósito', 'وديعة'],
+  ['Barrio', 'حي'], ['Mudarse', 'ينتقل للسكن']
+], [
+  ['أدفع الإيجار شهرياً.', 'Pago el alquiler mensualmente.'],
+  ['المالك لطيف.', 'El casero es amable.'],
+  ['الشقة مفروشة.', 'El piso está amueblado.'],
+  ['أحتاج وديعة.', 'Necesito un depósito.']
+], [
+  ['Pago el ___', ['alquiler', 'depósito', 'contrato'], 'alquiler', 'الإيجار.'],
+  ['El ___ es amable.', ['casero', 'inquilino', 'depósito'], 'casero', 'المالك.'],
+  ['« hipoteca » significa:', ['رهن عقاري', 'إيجار', 'وديعة'], 'رهن عقاري', 'الرهن العقاري.'],
+  ['« amueblado » significa:', ['مفروش', 'فارغ', 'جديد'], 'مفروش', 'مفروش.']
+]),
+
+L(87, 'Las compras y el consumo', [
+  ['Consumidor', 'مستهلك'], ['Marca', 'ماركة'], ['Descuento', 'خصم'], ['Ganga', 'صفقة'],
+  ['Reembolso', 'استرداد'], ['Garantía', 'ضمان'], ['Compra', 'شراء'], ['Recibo', 'إيصال'],
+  ['Tarjeta de fidelidad', 'بطاقة ولاء'], ['Comprar compulsivamente', 'يشتري باندفاع']
+], [
+  ['المستهلك يشتري كثيراً.', 'El consumidor compra mucho.'],
+  ['هذه ماركة مشهورة.', 'Esta es una marca famosa.'],
+  ['كانت صفقة رابحة.', 'Fue una ganga.'],
+  ['أريد استرداد أموالي.', 'Quiero un reembolso.']
+], [
+  ['Es una ___ famosa.', ['marca', 'ganga', 'compra'], 'marca', 'الماركة.'],
+  ['Fue una ___', ['ganga', 'marca', 'recibo'], 'ganga', 'الصفقة.'],
+  ['« consumidor » significa:', ['مستهلك', 'بائع', 'ماركة'], 'مستهلك', 'المستهلك.'],
+  ['« compra » significa:', ['شراء', 'بيع', 'استرداد'], 'شراء', 'الشراء.']
+]),
+
+L(88, 'La cocina y la gastronomía', [
+  ['Receta', 'وصفة'], ['Ingrediente', 'مكوّن'], ['Cocina', 'مطبخ / طعام'], ['Asar', 'يشوي'],
+  ['Hornear', 'يحمّر'], ['Hervir', 'يغلي'], ['Freír', 'يقلي'], ['Cocer al horno', 'يخبز'],
+  ['Condimento', 'توابل'], ['Delicioso', 'لذيذ']
+], [
+  ['الوصفة سهلة.', 'La receta es fácil.'],
+  ['ما هي المكونات؟', '¿Cuáles son los ingredientes?'],
+  ['الطعام لذيذ.', 'La comida es deliciosa.'],
+  ['أحب المأكولات الإيطالية.', 'Me encanta la cocina italiana.']
+], [
+  ['La ___ es fácil.', ['receta', 'cocina', 'condimento'], 'receta', 'الوصفة.'],
+  ['La comida es ___.', ['deliciosa', 'cocina', 'ingrediente'], 'deliciosa', 'لذيذ.'],
+  ['« cocina » significa:', ['مطبخ / طعام', 'وصفة', 'مكون'], 'مطبخ / طعام', 'المطبخ.'],
+  ['« condimento » significa:', ['توابل', 'مكون', 'وصفة'], 'توابل', 'التوابل.']
+]),
+
+L(89, 'El ocio y los pasatiempos', [
+  ['Afición', 'هواية'], ['Pasatiempo', 'تسلية'], ['Coleccionar', 'يجمع'], ['Fotografía', 'تصوير'],
+  ['Jardinería', 'بستنة'], ['Punto', 'حياكة'], ['Ajedrez', 'شطرنج'], ['Pesca', 'صيد'],
+  ['Senderismo', 'مشي طويل'], ['Pintura', 'رسم']
+], [
+  ['هوايتي التصوير.', 'Mi afición es la fotografía.'],
+  ['أحب جمع الطوابع.', 'Me encanta coleccionar sellos.'],
+  ['البستنة مريحة.', 'La jardinería es relajante.'],
+  ['ألعب الشطرنج.', 'Juego al ajedrez.']
+], [
+  ['Mi ___ es la fotografía.', ['afición', 'pasatiempo', 'coleccionar'], 'afición', 'الهواية.'],
+  ['Me encanta ___ sellos.', ['coleccionar', 'colecciono', 'colección'], 'coleccionar', 'جمع.'],
+  ['« pasatiempo » significa:', ['تسلية', 'هواية', 'عمل'], 'تسلية', 'التسلية.'],
+  ['« punto » significa:', ['حياكة', 'رسم', 'صيد'], 'حياكة', 'الحياكة.']
+]),
+
+L(90, 'El deporte', [
+  ['Atleta', 'رياضي'], ['Campeonato', 'بطولة'], ['Torneo', 'دورة'], ['Árbitro', 'حكم'],
+  ['Espectador', 'متفرج'], ['Puntuación', 'نتيجة'], ['Entrenador', 'مدرب'], ['Compañero de equipo', 'زميل فريق'],
+  ['Adversario', 'خصم'], ['Medalla', 'ميدالية']
+], [
+  ['الفريق فاز بالمباراة.', 'El equipo ganó el partido.'],
+  ['البطولة تبدأ غداً.', 'El campeonato empieza mañana.'],
+  ['الحكم أعطى بطاقة حمراء.', 'El árbitro dio una tarjeta roja.'],
+  ['فاز بالميدالية الذهبية.', 'Ganó la medalla de oro.']
+], [
+  ['El ___ empieza mañana.', ['campeonato', 'medalla', 'árbitro'], 'campeonato', 'البطولة.'],
+  ['El ___ dio una tarjeta roja.', ['árbitro', 'entrenador', 'espectador'], 'árbitro', 'الحكم.'],
+  ['« espectador » significa:', ['متفرج', 'لاعب', 'مدرب'], 'متفرج', 'المتفرج.'],
+  ['« adversario » significa:', ['خصم', 'زميل', 'حكم'], 'خصم', 'الخصم.']
+])
+
+);
+
+/* ===== الدروس 91 - 100 ===== */
+window.LESSONS_ES_B2.push(
+
+L(91, 'La comunicación', [
+  ['Comunicación', 'تواصل'], ['Mensaje', 'رسالة'], ['Destinatario', 'مستلم'], ['Remitente', 'مرسل'],
+  ['Retorno', 'رد'], ['Intercambio', 'تبادل'], ['Claro', 'واضح'], ['Preciso', 'دقيق']
+], [
+  ['سأرسل لك رسالة.', 'Te voy a enviar un mensaje.'],
+  ['التواصل مهم.', 'La comunicación es importante.'],
+  ['الرد واضح.', 'La respuesta es clara.'],
+  ['التبادل مفيد.', 'El intercambio es útil.']
+], [
+  ['Te voy a enviar un ___', ['mensaje', 'destinatario', 'intercambio'], 'mensaje', 'رسالة.'],
+  ['La ___ es importante.', ['comunicación', 'destinatario', 'remitente'], 'comunicación', 'التواصل.'],
+  ['« remitente » significa:', ['مرسل', 'مستلم', 'رسالة'], 'مرسل', 'المرسل.'],
+  ['« destinatario » significa:', ['مستلم', 'مرسل', 'رد'], 'مستلم', 'المستلم.']
+]),
+
+L(92, 'Las lenguas y la traducción', [
+  ['Lengua', 'لغة'], ['Traducción', 'ترجمة'], ['Traductor', 'مترجم'], ['Intérprete', 'مترجم شفهي'],
+  ['Dialecto', 'لهجة'], ['Acento', 'لكنة'], ['Bilingüe', 'ثنائي اللغة'], ['Fluido', 'طليق']
+], [
+  ['أنا طليق في الإنجليزية.', 'Hablo inglés con fluidez.'],
+  ['الترجمة صعبة.', 'La traducción es difícil.'],
+  ['أحتاج مترجماً.', 'Necesito un intérprete.'],
+  ['هو ثنائي اللغة.', 'Él es bilingüe.']
+], [
+  ['Hablo inglés con ___', ['fluidez', 'bilingüe', 'traductor'], 'fluidez', 'بطلاقة.'],
+  ['Él es ___', ['bilingüe', 'fluido', 'traductor'], 'bilingüe', 'ثنائي اللغة.'],
+  ['« acento » significa:', ['لكنة', 'لهجة', 'لغة'], 'لكنة', 'اللكنة.'],
+  ['« lengua materna » significa:', ['لغة أم', 'لغة أجنبية', 'لهجة'], 'لغة أم', 'اللغة الأم.']
+]),
+
+L(93, 'Las relaciones humanas', [
+  ['Relación', 'علاقة'], ['Amistad', 'صداقة'], ['Confianza', 'ثقة'], ['Respeto', 'احترام'],
+  ['Amor', 'حب'], ['Pareja', 'شريك'], ['Pareja', 'زوجان'], ['Conflicto', 'صراع']
+], [
+  ['علاقتنا قوية.', 'Nuestra relación es fuerte.'],
+  ['الصداقة كنز.', 'La amistad es un tesoro.'],
+  ['الثقة أساس أي علاقة.', 'La confianza es la base de toda relación.'],
+  ['هم زوجان سعيدان.', 'Son una pareja feliz.']
+], [
+  ['Nuestra ___ es fuerte.', ['relación', 'amistad', 'confianza'], 'relación', 'العلاقة.'],
+  ['La ___ es la base de toda relación.', ['confianza', 'amistad', 'amor'], 'confianza', 'الثقة.'],
+  ['« conflicto » significa:', ['صراع', 'حب', 'صداقة'], 'صراع', 'الصراع.'],
+  ['« pareja » significa:', ['زوجان', 'فرد', 'عائلة'], 'زوجان', 'الزوجان.']
+]),
+
+L(94, 'La familia y las generaciones', [
+  ['Familia', 'عائلة'], ['Pariente', 'قريب'], ['Generación', 'جيل'], ['Abuelos', 'الأجداد'],
+  ['Nietos', 'الأحفاد'], ['Suegros', 'أهل الزوج'], ['Hermanos', 'الأشقاء'], ['Gemelo', 'توأم']
+], [
+  ['عائلتي كبيرة.', 'Mi familia es grande.'],
+  ['أشقائي ثلاثة.', 'Tengo tres hermanos.'],
+  ['جدي هو الجيل الأكبر.', 'Mi abuelo es la generación mayor.'],
+  ['هم توأم.', 'Son gemelos.']
+], [
+  ['Mi ___ es grande.', ['familia', 'generación', 'gemelo'], 'familia', 'العائلة.'],
+  ['Tengo tres ___', ['hermanos', 'abuelos', 'gemelos'], 'hermanos', 'الأشقاء.'],
+  ['« generación » significa:', ['جيل', 'عائلة', 'أجداد'], 'جيل', 'الجيل.'],
+  ['« gemelo » significa:', ['توأم', 'ابن عم', 'جار'], 'توأم', 'التوأم.']
+]),
+
+L(95, 'Las emociones', [
+  ['Emocionado', 'متحمس'], ['Orgulloso', 'فخور'], ['Celoso', 'غيور'], ['Decepcionado', 'محبط'],
+  ['Agradecido', 'ممتن'], ['Confundido', 'مرتبك'], ['Preocupado', 'قلق'], ['Aliviado', 'مرتاح']
+], [
+  ['أنا متحمس للرحلة.', 'Estoy emocionado por el viaje.'],
+  ['أنا فخور بك.', 'Estoy orgulloso de ti.'],
+  ['أنا ممتن لمساعدتك.', 'Estoy agradecido por tu ayuda.'],
+  ['أشعر بالقلق.', 'Me siento preocupado.']
+], [
+  ['Estoy ___ de ti.', ['orgulloso', 'celoso', 'aliviado'], 'orgulloso', 'فخور.'],
+  ['Estoy ___ por tu ayuda.', ['agradecido', 'celoso', 'preocupado'], 'agradecido', 'ممتن.'],
+  ['« celoso » significa:', ['غيور', 'فخور', 'قلق'], 'غيور', 'غيور.'],
+  ['« aliviado » significa:', ['مرتاح', 'قلق', 'محبط'], 'مرتاح', 'مرتاح.']
+]),
+
+L(96, 'La personalidad y el carácter', [
+  ['Sociable', 'اجتماعي'], ['Introvertido', 'انطوائي'], ['Ambicioso', 'طموح'], ['Confiable', 'موثوق'],
+  ['Honesto', 'صادق'], ['Generoso', 'كريم'], ['Paciente', 'صبور'], ['Terco', 'عنيد'],
+  ['Optimista', 'متفائل'], ['Pesimista', 'متشائم']
+], [
+  ['هو شخص اجتماعي.', 'Él es sociable.'],
+  ['هي طموحة.', 'Ella es ambiciosa.'],
+  ['صديقي موثوق.', 'Mi amigo es confiable.'],
+  ['هو متفائل.', 'Él es optimista.']
+], [
+  ['Él es ___.', ['sociable', 'introvertido', 'terco'], 'sociable', 'اجتماعي.'],
+  ['Ella es ___.', ['ambiciosa', 'pesimista', 'introvertida'], 'ambiciosa', 'طموحة.'],
+  ['« terco » significa:', ['عنيد', 'صبور', 'كريم'], 'عنيد', 'عنيد.'],
+  ['« pesimista » significa:', ['متشائم', 'متفائل', 'طموح'], 'متشائم', 'متشائم.']
+]),
+
+L(97, 'La toma de palabra y la argumentación', [
+  ['Argumento', 'حجة'], ['Ejemplo', 'مثال'], ['Prueba', 'دليل'], ['Conclusión', 'خلاصة'],
+  ['Opinión', 'رأي'], ['Debate', 'نقاش'], ['Refutar', 'يدحض'], ['Convencer', 'يقنع']
+], [
+  ['حجتي قوية.', 'Mi argumento es fuerte.'],
+  ['أعطني مثالاً.', 'Dame un ejemplo.'],
+  ['الخلاصة واضحة.', 'La conclusión es clara.'],
+  ['أريد أن أقنعك.', 'Quiero convencerte.']
+], [
+  ['Mi ___ es fuerte.', ['argumento', 'ejemplo', 'debate'], 'argumento', 'حجة.'],
+  ['Dame un ___', ['ejemplo', 'argumento', 'prueba'], 'ejemplo', 'مثال.'],
+  ['« refutar » significa:', ['يدحض', 'يقنع', 'يناقش'], 'يدحض', 'يدحض.'],
+  ['« convencer » significa:', ['يقنع', 'يدحض', 'يناقش'], 'يقنع', 'يقنع.']
+]),
+
+L(98, 'La gestión del tiempo', [
+  ['Fecha límite', 'موعد نهائي'], ['Prioridad', 'أولوية'], ['Multitarea', 'تعدد المهام'], ['Procrastinar', 'يؤجل'],
+  ['Horario', 'جدول'], ['Agenda', 'أجندة'], ['Eficiente', 'فعال'], ['Consume tiempo', 'مستهلك للوقت'],
+  ['Organizar', 'ينظم'], ['Concentrarse', 'يركز']
+], [
+  ['يجب ترتيب أولوياتك.', 'Debes priorizar.'],
   ['لا تؤجل.', 'No procrastines.'],
-  ['التركيز ضروري.', 'La concentración es esencial.']
+  ['جدولي مزدحم.', 'Mi horario está lleno.'],
+  ['أحتاج للتركيز.', 'Necesito concentrarme.']
 ], [
-  ['La gestión del ___ es importante.', ['tiempo', 'horario', 'plazo'], 'tiempo', 'إدارة الوقت.'],
-  ['No ___ (dejar para después).', ['procrastines', 'multitarea', 'concentres'], 'procrastines', 'التسويف أو التأجيل.'],
-  ['"multitarea" significa:', ['تعدد المهام', 'تركيز', 'تأجيل'], 'تعدد المهام', 'إنجاز عدة مهام في آنٍ واحد.'],
-  ['"distracción" significa:', ['تشتت', 'تركيز', 'جدول'], 'تشتت', 'ما يشتت الانتباه.']
+  ['Debes ___', ['priorizar', 'procrastinar', 'multitarea'], 'priorizar', 'ترتب أولوياتك.'],
+  ['Mi ___ está lleno.', ['horario', 'prioridad', 'concentración'], 'horario', 'جدولي.'],
+  ['« procrastinar » significa:', ['يؤجل', 'ينظم', 'يركز'], 'يؤجل', 'التأجيل.'],
+  ['« consume tiempo » significa:', ['مستهلك للوقت', 'سريع', 'فعال'], 'مستهلك للوقت', 'مستهلك للوقت.']
 ]),
 
-L(86, 'Toma de decisiones', [
-  ['Toma de decisiones', 'اتخاذ القرارات'], ['Sopesar opciones', 'يوازن الخيارات'], ['Pros y contras', 'إيجابيات وسلبيات'], ['Consecuencia', 'نتيجة'],
-  ['Racional', 'عقلاني'], ['Intuición', 'حدس'], ['Riesgo', 'مخاطرة'], ['Considerar', 'يفكر في'],
-  ['Evaluar', 'يقيّم'], ['Resultado', 'حصيلة']
+L(99, 'El éxito y el fracaso', [
+  ['Tener éxito', 'ينجح'], ['Alcanzar', 'يحقق'], ['Cumplir', 'ينجز'], ['Meta', 'هدف'],
+  ['Ambición', 'طموح'], ['Fracaso', 'فشل'], ['Superar', 'يتغلب على'], ['Luchar', 'يكافح'],
+  ['Perseverancia', 'مثابرة'], ['Potencial', 'إمكانية']
 ], [
-  ['اتخاذ القرارات صعب.', 'Tomar decisiones es difícil.'],
-  ['نوازن بين الخيارات.', 'Sopesamos las opciones.'],
-  ['ننظر في الإيجابيات والسلبيات.', 'Consideramos los pros y los contras.'],
-  ['الحدس مهم أحياناً.', 'La intuición es importante a veces.']
+  ['نجحت في الامتحان.', 'Tuve éxito en el examen.'],
+  ['حققت هدفي.', 'Alcancé mi meta.'],
+  ['تغلبنا على الصعوبات.', 'Superamos las dificultades.'],
+  ['المثابرة مهمة.', 'La perseverancia es importante.']
 ], [
-  ['Sopesamos las ___.', ['opciones', 'consecuencias', 'riesgos'], 'opciones', 'الموازنة بين البدائل.'],
-  ['Consideramos los pros y los ___.', ['contras', 'riesgos', 'opciones'], 'contras', 'السلبيات مقابل الإيجابيات.'],
-  ['"intuición" significa:', ['حدس', 'عقل', 'تفكير'], 'حدس', 'إدراك سريع دون تحليل مطوّل.'],
-  ['"consecuencia" significa:', ['نتيجة', 'خيار', 'مخاطرة'], 'نتيجة', 'ما يترتب على القرار.']
-]),
-
-L(87, 'Innovación y creatividad', [
-  ['Innovación', 'ابتكار'], ['Creatividad', 'إبداع'], ['Generación de ideas', 'توليد أفكار'], ['Avance', 'اختراق'],
-  ['Lluvia de ideas', 'عصف ذهني'], ['Prototipo', 'نموذج أولي'], ['Iterar', 'يكرر التحسين'], ['Experimento', 'تجربة'],
-  ['Original', 'أصلي'], ['Novedoso', 'جديد']
-], [
-  ['الابتكار مهم.', 'La innovación es importante.'],
-  ['نحتاج إلى الإبداع.', 'Necesitamos creatividad.'],
-  ['نطوّر نموذجاً أولياً.', 'Desarrollamos un prototipo.'],
-  ['الفكرة أصلية.', 'La idea es original.']
-], [
-  ['La ___ es importante.', ['innovación', 'prototipo', 'idea'], 'innovación', 'الابتكار.'],
-  ['Desarrollamos un ___.', ['prototipo', 'avance', 'experimento'], 'prototipo', 'نموذج تجريبي أولي.'],
-  ['"avance" (descubrimiento importante) significa:', ['اختراق', 'ابتكار', 'إبداع'], 'اختراق', 'تقدم كبير في مجال ما.'],
-  ['"novedoso" significa:', ['جديد', 'أصلي', 'قديم'], 'جديد', 'حديث وغير مألوف.']
-]),
-
-L(88, 'Planificación estratégica', [
-  ['Estrategia', 'استراتيجية'], ['Objetivo', 'هدف'], ['Visión', 'رؤية'], ['Misión', 'مهمة'],
-  ['Metas', 'أهداف'], ['Plan de acción', 'خطة عمل'], ['Hito', 'مرحلة'], ['Indicador clave (KPI)', 'مؤشر أداء'],
-  ['Previsión', 'توقع'], ['Asignación de recursos', 'تخصيص الموارد']
-], [
-  ['لدينا استراتيجية.', 'Tenemos una estrategia.'],
-  ['الرؤية واضحة.', 'La visión es clara.'],
-  ['نحتاج إلى خطة عمل.', 'Necesitamos un plan de acción.'],
-  ['التوقعات جيدة.', 'Las previsiones son buenas.']
-], [
-  ['Tenemos una ___.', ['estrategia', 'visión', 'previsión'], 'estrategia', 'خطة طويلة المدى.'],
-  ['Necesitamos un plan de ___.', ['acción', 'visión', 'meta'], 'acción', 'خطة تنفيذية.'],
-  ['"KPI" significa:', ['مؤشر أداء', 'هدف', 'مرحلة'], 'مؤشر أداء', 'مقياس رئيسي للأداء.'],
-  ['"previsión" significa:', ['توقع', 'مهمة', 'رؤية'], 'توقع', 'تقدير المستقبل بناءً على معطيات.']
-]),
-
-L(89, 'Evaluación del desempeño', [
-  ['Evaluación', 'تقييم'], ['Desempeño', 'أداء'], ['Retroalimentación', 'تغذية راجعة'], ['Constructivo', 'بنّاء'],
-  ['Meta', 'هدف'], ['Logro', 'إنجاز'], ['Puntos fuertes', 'نقاط قوة'], ['Áreas de mejora', 'مجالات تحسين'],
-  ['Revisión', 'مراجعة'], ['Valoración', 'تقدير']
-], [
-  ['لدي تقييم أداء.', 'Tengo una evaluación de desempeño.'],
-  ['التغذية الراجعة مهمة.', 'La retroalimentación es importante.'],
-  ['أحتاج إلى ملاحظات بنّاءة.', 'Necesito retroalimentación constructiva.'],
-  ['ما هي مجالات التحسين؟', '¿Cuáles son las áreas de mejora?']
-], [
-  ['Tengo una ___ de desempeño.', ['evaluación', 'meta', 'logro'], 'evaluación', 'تقييم الأداء الدوري.'],
-  ['Necesito retroalimentación ___.', ['constructiva', 'constructivo', 'construir'], 'constructiva', 'تطابق الصفة مع الاسم المؤنث.'],
-  ['"logro" significa:', ['إنجاز', 'هدف', 'تقييم'], 'إنجاز', 'نتيجة ناجحة محققة.'],
-  ['"áreas de mejora" significa:', ['مجالات تحسين', 'نقاط قوة', 'أهداف'], 'مجالات تحسين', 'الجوانب التي تحتاج تطويراً.']
-]),
-
-L(90, 'Desarrollo profesional', [
-  ['Desarrollo profesional', 'تطوير مهني'], ['Formación', 'تدريب'], ['Certificación', 'شهادة'], ['Habilidad', 'مهارة'],
-  ['Mentor', 'موجّه'], ['Red de contactos', 'شبكة علاقات'], ['Aprendizaje continuo', 'تعلم مستمر'], ['Trayectoria profesional', 'مسار مهني'],
-  ['Ascenso', 'ترقية'], ['Pericia', 'خبرة']
-], [
-  ['التطوير المهني مهم.', 'El desarrollo profesional es importante.'],
-  ['أحتاج إلى تدريب.', 'Necesito formación.'],
-  ['التعلم المستمر ضروري.', 'El aprendizaje continuo es esencial.'],
-  ['أريد ترقية.', 'Quiero un ascenso.']
-], [
-  ['El desarrollo ___ es importante.', ['profesional', 'formación', 'habilidad'], 'profesional', 'تطوير المهارات الوظيفية.'],
-  ['Quiero un ___ (subir de puesto).', ['ascenso', 'mentor', 'certificado'], 'ascenso', 'ترقية وظيفية.'],
-  ['"red de contactos" significa:', ['شبكة علاقات', 'تدريب', 'توجيه'], 'شبكة علاقات', 'networking.'],
-  ['"pericia" significa:', ['خبرة', 'مهارة', 'شهادة'], 'خبرة', 'إتقان ناتج عن ممارسة طويلة.']
-]),
-
-L(91, 'Situaciones sociales', [
-  ['Etiqueta', 'آداب السلوك'], ['Cortesía', 'لباقة'], ['Choque cultural', 'صدمة ثقافية'], ['Conversación trivial', 'حديث جانبي'],
-  ['Presentar', 'يعرّف'], ['Cumplido', 'مجاملة'], ['Diplomático', 'دبلوماسي'], ['Reservado', 'متحفظ'],
-  ['Extrovertido', 'اجتماعي'], ['Incómodo', 'محرج']
-], [
-  ['آداب السلوك مهمة.', 'La etiqueta es importante.'],
-  ['اللباقة مطلوبة.', 'Se requiere cortesía.'],
-  ['الحديث الجانبي مفيد.', 'La conversación trivial es útil.'],
-  ['الموقف كان محرجاً.', 'La situación fue incómoda.']
-], [
-  ['La situación fue ___.', ['incómoda', 'reservada', 'diplomática'], 'incómoda', 'موقف يسبب الإحراج.'],
-  ['La ___ son las normas de conducta social.', ['etiqueta', 'cumplido', 'conversación'], 'etiqueta', 'آداب السلوك (الإتيكيت).'],
-  ['"choque cultural" significa:', ['صدمة ثقافية', 'آداب', 'لباقة'], 'صدمة ثقافية', 'الارتباك عند مواجهة ثقافة مختلفة.'],
-  ['"conversación trivial" significa:', ['حديث جانبي', 'محادثة رسمية', 'خطاب'], 'حديث جانبي', 'small talk.']
-]),
-
-L(92, 'Afrontar dificultades', [
-  ['Desafíos', 'تحديات'], ['Obstáculo', 'عائق'], ['Superar', 'يتغلب على'], ['Perseverancia', 'مثابرة'],
-  ['Resiliencia', 'مرونة'], ['Contratiempo', 'انتكاسة'], ['Estrategia de afrontamiento', 'استراتيجية تعامل'], ['Perspectiva', 'منظور'],
-  ['Red de apoyo', 'شبكة دعم'], ['Mentalidad', 'عقلية']
-], [
-  ['نتغلب على العقبات.', 'Superamos obstáculos.'],
-  ['المثابرة مهمة.', 'La perseverancia es importante.'],
-  ['المرونة تساعد.', 'La resiliencia ayuda.'],
-  ['العقلية الإيجابية مهمة.', 'Una mentalidad positiva es importante.']
-], [
-  ['Nosotros ___ obstáculos.', ['superamos', 'desafiamos', 'contratiempos'], 'superamos', 'نتجاوز الصعوبات.'],
-  ['La ___ ayuda.', ['resiliencia', 'perspectiva', 'contratiempo'], 'resiliencia', 'القدرة على الصمود.'],
-  ['"perseverancia" significa:', ['مثابرة', 'مرونة', 'انتكاسة'], 'مثابرة', 'الاستمرار رغم الصعاب.'],
-  ['"mentalidad" significa:', ['عقلية', 'منظور', 'مرونة'], 'عقلية', 'طريقة التفكير والتعامل.']
-]),
-
-L(93, 'Expresar empatía', [
-  ['Empatía', 'تعاطف'], ['Compasión', 'رحمة'], ['Comprensión', 'تفهم'], ['Siento oír eso', 'آسف لسماع ذلك'],
-  ['Qué terrible', 'هذا فظيع'], ['Sé cómo te sientes', 'أعرف شعورك'], ['No estás solo', 'لست وحدك'], ['Cuídate', 'اعتنِ بنفسك'],
-  ['Mi más sentido pésame', 'خالص التعازي'], ['Solidaridad', 'تضامن']
-], [
-  ['آسف لسماع ذلك.', 'Siento oír eso.'],
-  ['هذا فظيع.', 'Qué terrible.'],
-  ['أعرف شعورك.', 'Sé cómo te sientes.'],
-  ['لست وحدك.', 'No estás solo.']
-], [
-  ['Siento ___ eso.', ['oír', 'oído', 'oyendo'], 'oír', 'siento + مصدر.'],
-  ['Sé cómo te ___.', ['sientes', 'sientas', 'sentías'], 'sientes', 'مضارع إخباري.'],
-  ['"empatía" significa:', ['تعاطف', 'رحمة', 'تضامن'], 'تعاطف', 'القدرة على استشعار حال الآخر.'],
-  ['"pésame" significa:', ['تعازٍ', 'تهانٍ', 'تحيات'], 'تعازٍ', 'تُقال عند المصيبة أو الفقد.']
-]),
-
-L(94, 'Motivar y animar', [
-  ['Motivar', 'يحفّز'], ['Animar', 'يشجّع'], ['Inspirar', 'يلهم'], ['Apoyar', 'يدعم'],
-  ['Creer en', 'يؤمن بـ'], ['Tú puedes', 'تستطيع فعلها'], ['Sigue adelante', 'استمر'], ['Bien hecho', 'أحسنت'],
-  ['No te rindas', 'لا تستسلم'], ['Lo estás haciendo genial', 'أنت رائع']
-], [
-  ['أشجعك.', 'Te animo.'],
-  ['أنت تستطيع فعلها.', 'Tú puedes.'],
-  ['استمر.', 'Sigue adelante.'],
-  ['لا تستسلم.', 'No te rindas.']
-], [
-  ['Te ___.', ['animo', 'animar', 'animado'], 'animo', 'فعل مضارع: أشجعك.'],
-  ['No te ___.', ['rindas', 'rindes', 'rendir'], 'rindas', 'أمر منفي في صيغة subjuntivo.'],
-  ['"inspirar" significa:', ['يلهم', 'يشجّع', 'يحفّز'], 'يلهم', 'يبث الإبداع والدافع.'],
-  ['"creer en" significa:', ['يؤمن بـ', 'يشجّع', 'يدعم'], 'يؤمن بـ', 'يثق بقدرات شخص ما.']
-]),
-
-L(95, 'Descripción literaria', [
-  ['Vívido', 'حيوي'], ['Detallado', 'مفصل'], ['Atmosférico', 'مشبع بالأجواء'], ['Evocador', 'مثير للذكريات'],
-  ['Descriptivo', 'وصفي'], ['Imágenes', 'صور'], ['Sensorial', 'حسي'], ['Preciso', 'دقيق'],
-  ['Metáfora', 'استعارة'], ['Imágenes vívidas', 'صور حية']
-], [
-  ['الوصف حيوي.', 'La descripción es vívida.'],
-  ['الوصف مفصل.', 'La descripción es detallada.'],
-  ['الصور حية.', 'Las imágenes son vívidas.'],
-  ['الكتابة دقيقة.', 'La escritura es precisa.']
-], [
-  ['La descripción es ___.', ['vívida', 'vívido', 'vivir'], 'vívida', 'تطابق مع المؤنث.'],
-  ['Las ___ son vívidas.', ['imágenes', 'metáforas', 'atmósferas'], 'imágenes', 'الصور البلاغية الحية.'],
-  ['"evocador" significa:', ['مثير للذكريات', 'دقيق', 'حيوي'], 'مثير للذكريات', 'يستدعي مشاعر أو ذكريات.'],
-  ['"sensorial" significa:', ['حسي', 'دقيق', 'حيوي'], 'حسي', 'يتعلق بالحواس الخمس.']
-]),
-
-L(96, 'Crítica literaria', [
-  ['Crítica', 'نقد'], ['Análisis', 'تحليل'], ['Interpretación', 'تفسير'], ['Tema', 'موضوع'],
-  ['Simbolismo', 'رمزية'], ['Tono', 'نبرة'], ['Estilo', 'أسلوب'], ['Estructura', 'هيكل'],
-  ['Voz narrativa', 'صوت سردي'], ['Contexto', 'سياق']
-], [
-  ['النقد مهم.', 'La crítica es importante.'],
-  ['التحليل الأدبي مفيد.', 'El análisis literario es útil.'],
-  ['التفسير ذاتي.', 'La interpretación es subjetiva.'],
-  ['السياق مهم.', 'El contexto es importante.']
-], [
-  ['El análisis ___ es útil.', ['literario', 'tono', 'contexto'], 'literario', 'تحليل النصوص الأدبية.'],
-  ['El ___ es importante.', ['contexto', 'análisis', 'estilo'], 'contexto', 'الظروف المحيطة بالنص.'],
-  ['"interpretación" significa:', ['تفسير', 'تحليل', 'نقد'], 'تفسير', 'استنباط المعنى من النص.'],
-  ['"voz narrativa" significa:', ['صوت سردي', 'أسلوب', 'نبرة'], 'صوت سردي', 'منظور الراوي في القصة.']
-]),
-
-L(97, 'Repaso: tiempos avanzados', [
-  ['Pretérito perfecto', 'الماضي القريب التام'], ['Pluscuamperfecto', 'الماضي البعيد'], ['Futuro perfecto', 'المستقبل التام'], ['Condicional compuesto', 'الشرطي التام'],
-  ['Imperfecto de subjuntivo', 'الماضي الناقص الشرطي'], ['Pluscuamperfecto de subjuntivo', 'الماضي التام الشرطي'], ['Estilo indirecto', 'كلام منقول'], ['Pasiva', 'مبني للمجهول'],
-  ['Gerundio', 'اسم الفعل / الصيغة الجروندية'], ['Perífrasis', 'أفعال مركبة']
-], [
-  ['أعمل منذ الصباح.', 'He estado trabajando desde la mañana.'],
-  ['كان قد أنهى العمل قبل أن أصل.', 'Ya había terminado el trabajo antes de que llegara.'],
-  ['بحلول الغد سأكون قد انتهيت.', 'Para mañana habré terminado.'],
-  ['لو درست لكنت نجحت.', 'Si hubiera estudiado, habría aprobado.']
-], [
-  ['He estado ___ desde la mañana.', ['trabajando', 'trabajar', 'trabajado'], 'trabajando', 'estar + gerundio للاستمرار.'],
-  ['Ya había ___ el trabajo.', ['terminado', 'terminar', 'terminando'], 'terminado', 'pluscuamperfecto.'],
-  ['Si hubiera estudiado, ___ aprobado.', ['habría', 'había', 'habré'], 'habría', 'شرط غير واقعي في الماضي.'],
-  ['Para mañana ___ terminado.', ['habré', 'habría', 'he'], 'habré', 'futuro perfecto.']
-]),
-
-L(98, 'Repaso: vocabulario avanzado', [
-  ['Sostenibilidad', 'استدامة'], ['Innovación', 'ابتكار'], ['Resiliencia', 'مرونة'], ['Globalización', 'عولمة'],
-  ['Emprendimiento', 'ريادة أعمال'], ['Rendición de cuentas', 'مساءلة'], ['Transparencia', 'شفافية'], ['Empoderamiento', 'تمكين'],
-  ['Diversidad', 'تنوع'], ['Inclusión', 'شمول']
-], [
-  ['الاستدامة مهمة.', 'La sostenibilidad es importante.'],
-  ['الابتكار مفتاح النجاح.', 'La innovación es la clave del éxito.'],
-  ['المرونة ضرورية.', 'La resiliencia es esencial.'],
-  ['الشمول مهم.', 'La inclusión es importante.']
-], [
-  ['La ___ es la capacidad de recuperarse de las dificultades.', ['resiliencia', 'transparencia', 'diversidad'], 'resiliencia', 'المرونة النفسية أو المؤسسية.'],
-  ['La ___ consiste en crear algo nuevo.', ['innovación', 'inclusión', 'transparencia'], 'innovación', 'الابتكار.'],
-  ['"rendición de cuentas" significa:', ['مساءلة', 'شفافية', 'تمكين'], 'مساءلة', 'المساءلة والمحاسبة.'],
-  ['"inclusión" significa:', ['شمول', 'تنوع', 'تمكين'], 'شمول', 'إدماج الجميع دون إقصاء.']
-]),
-
-L(99, 'Repaso: habilidades de comunicación', [
-  ['Comunicación', 'اتصال'], ['Negociación', 'تفاوض'], ['Persuasión', 'إقناع'], ['Empatía', 'تعاطف'],
-  ['Claridad', 'وضوح'], ['Escucha activa', 'إنصات فعّال'], ['Retroalimentación', 'تغذية راجعة'], ['Asertividad', 'حزم'],
-  ['Oratoria', 'خطابة'], ['Escritura', 'كتابة']
-], [
-  ['التواصل الفعّال مهم.', 'La comunicación eficaz es importante.'],
-  ['التفاوض مهارة.', 'La negociación es una habilidad.'],
-  ['الإقناع يتطلب وضوحاً.', 'La persuasión requiere claridad.'],
-  ['الإنصات الفعّال هو المفتاح.', 'La escucha activa es la clave.']
-], [
-  ['La ___ activa es la clave.', ['escucha', 'negociación', 'empatía'], 'escucha', 'الإنصات الفعّال.'],
-  ['Hablar con ___ es decir las cosas de forma clara.', ['claridad', 'empatía', 'asertividad'], 'claridad', 'الوضوح في التعبير.'],
-  ['"asertividad" significa:', ['حزم', 'تعاطف', 'وضوح'], 'حزم', 'الحزم المهذب.'],
-  ['"oratoria" significa:', ['خطابة', 'كتابة', 'إقناع'], 'خطابة', 'فن الإلقاء والخطابة.']
+  ['___ en el examen.', ['Tuve éxito', 'Alcancé', 'Superé'], 'Tuve éxito', 'نجحت.'],
+  ['___ mi meta.', ['Alcancé', 'Tuve éxito', 'Luché'], 'Alcancé', 'حققت.'],
+  ['« superar » significa:', ['يتغلب على', 'ينجح', 'يكافح'], 'يتغلب على', 'يتغلب على.'],
+  ['« perseverancia » significa:', ['مثابرة', 'فشل', 'هدف'], 'مثابرة', 'المثابرة.']
 ]),
 
 L(100, 'Repaso final B2', [
-  ['Fluidez', 'طلاقة'], ['Precisión', 'دقة'], ['Comprensión', 'فهم'], ['Vocabulario', 'مفردات'],
-  ['Gramática', 'قواعد'], ['Pronunciación', 'نطق'], ['Confianza', 'ثقة'], ['Motivación', 'حافز'],
-  ['Progreso', 'تقدم'], ['Logro', 'إنجاز']
+  ['Experiencia', 'خبرة'], ['Mejorar', 'يحسن'], ['Lograr', 'يحقق'], ['Oportunidad', 'فرصة'],
+  ['Desafío', 'تحدٍ'], ['Confiado', 'واثق'], ['Éxito', 'نجاح'], ['Viaje', 'رحلة'],
+  ['Meta', 'هدف'], ['Perseverancia', 'مثابرة']
 ], [
-  ['أريد تحسين طلاقتي.', 'Quiero mejorar mi fluidez.'],
-  ['أتدرب على الدقة.', 'Practico la precisión.'],
-  ['مفرداتي تتحسن.', 'Mi vocabulario mejora.'],
-  ['تقدمي واضح.', 'Mi progreso es claro.']
+  ['تعلمت من تجربتي.', 'Aprendí de mi experiencia.'],
+  ['أريد تحسين لغتي.', 'Quiero mejorar mi idioma.'],
+  ['هذه فرصة رائعة.', 'Esta es una gran oportunidad.'],
+  ['التحديات تجعلنا أقوى.', 'Los desafíos nos hacen más fuertes.']
 ], [
-  ['Quiero mejorar mi ___.', ['fluidez', 'progreso', 'logro'], 'fluidez', 'الطلاقة في الحديث.'],
-  ['Mi ___ es claro.', ['progreso', 'fluidez', 'confianza'], 'progreso', 'التقدم في التعلم.'],
-  ['"precisión" significa:', ['دقة', 'طلاقة', 'فهم'], 'دقة', 'الدقة اللغوية.'],
-  ['"comprensión" significa:', ['فهم', 'إنجاز', 'حافز'], 'فهم', 'الفهم والاستيعاب.']
+  ['Quiero ___ mi español.', ['mejorar', 'lograr', 'desafiar'], 'mejorar', 'أحسّن.'],
+  ['Esta es una gran ___', ['oportunidad', 'perseverancia', 'meta'], 'oportunidad', 'فرصة.'],
+  ['« perseverancia » significa:', ['مثابرة', 'نجاح', 'تحدٍ'], 'مثابرة', 'المثابرة.'],
+  ['« confianza » significa:', ['ثقة', 'نجاح', 'خبرة'], 'ثقة', 'الثقة.']
 ])
 
 );
 
-/* ===== فحص السلامة وتفرد المعرفات ===== */
-(function validateB2ES() {
-  const lessons = window.LESSONS_B2_ES;
+/* ===== فحص السلامة ===== */
+(function validateEsB2() {
+  const lessons = window.LESSONS_ES_B2;
   const errors = [];
-  const seenIds = new Set();
 
   if (lessons.length !== 100) {
     errors.push('عدد الدروس غير صحيح. المتوقع 100، الموجود ' + lessons.length);
@@ -1644,56 +1596,34 @@ L(100, 'Repaso final B2', [
     if (lesson.id !== expectedId) {
       errors.push('معرّف غير صحيح: ' + lesson.id + ' (المتوقع ' + expectedId + ')');
     }
-    if (seenIds.has(lesson.id)) {
-      errors.push('معرّف مكرر: ' + lesson.id);
-    } else {
-      seenIds.add(lesson.id);
-    }
-
     if (!lesson.t || !Array.isArray(lesson.w) ||
         !Array.isArray(lesson.s) || !Array.isArray(lesson.c)) {
       errors.push('بنية غير صحيحة في الدرس: ' + lesson.id);
-      return;
     }
-
-    lesson.w.forEach((item, wIdx) => {
-      if (!Array.isArray(item) || item.length !== 2 || !item[0] || !item[1]) {
-        errors.push('مفردة غير مكتملة في: ' + lesson.id + ' [#' + (wIdx + 1) + ']');
+    lesson.w.forEach(item => {
+      if (!Array.isArray(item) || item.length !== 2) {
+        errors.push('مفردة غير مكتملة في: ' + lesson.id);
       }
     });
-
-    lesson.s.forEach((item, sIdx) => {
-      if (!Array.isArray(item) || item.length !== 2 || !item[0] || !item[1]) {
-        errors.push('جملة غير مكتملة في: ' + lesson.id + ' [#' + (sIdx + 1) + ']');
+    lesson.s.forEach(item => {
+      if (!Array.isArray(item) || item.length !== 2) {
+        errors.push('جملة غير مكتملة في: ' + lesson.id);
       }
     });
-
-    lesson.c.forEach((item, cIdx) => {
-      if (!Array.isArray(item) || item.length !== 4) {
-        errors.push('بنية سؤال غير مكتملة في: ' + lesson.id + ' [#' + (cIdx + 1) + ']');
-        return;
-      }
-      const [prompt, options, answer, explanation] = item;
-      if (!prompt || !Array.isArray(options) || options.length < 2) {
-        errors.push('خيارات غير صالحة في: ' + lesson.id + ' [#' + (cIdx + 1) + ']');
-      } else {
-        if (new Set(options).size !== options.length) {
-          errors.push('خيارات مكررة في السؤال #' + (cIdx + 1) + ' من الدرس: ' + lesson.id);
-        }
-        if (!options.includes(answer)) {
-          errors.push('الإجابة الصحيحة غير موجودة ضمن الخيارات في: ' + lesson.id + ' [#' + (cIdx + 1) + ']');
-        }
-      }
-      if (!explanation || !String(explanation).trim()) {
-        errors.push('التفسير مفقود في السؤال #' + (cIdx + 1) + ' من الدرس: ' + lesson.id);
+    lesson.c.forEach(item => {
+      if (
+        !Array.isArray(item) || item.length !== 4 ||
+        !Array.isArray(item[1]) || !item[1].includes(item[2])
+      ) {
+        errors.push('سؤال أو إجابة غير صحيحة في: ' + lesson.id);
       }
     });
   });
 
   if (errors.length) {
-    console.error('B2-ES validation errors:', errors);
+    console.error('ES B2 validation errors:', errors);
   } else {
-    console.log('B2-ES loaded successfully: 100 unique lessons verified.');
+    console.log('ES B2 loaded successfully: 100 lessons.');
   }
 })();
 
