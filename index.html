@@ -191,6 +191,68 @@ h1{font-size:21px;margin:0 0 16px}
 .backup-reminder.on{display:block;animation:obSlideIn .3s ease-out}
 .tts-warning{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--badt);color:var(--bad);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:9998;border:2px solid var(--bad);max-width:90%;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.1)}
 </style>
+<!-- ألصق هذه الكتلة في index.html مباشرة بعد </style> وقبل </head> -->
+<style>
+/* ===== تجميل الشكل ===== */
+:root{--sh:0 6px 18px rgba(22,35,59,.08);--sh2:0 10px 28px rgba(22,35,59,.15)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh:0 6px 18px rgba(0,0,0,.35);--sh2:0 10px 28px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--sh:0 6px 18px rgba(0,0,0,.35);--sh2:0 10px 28px rgba(0,0,0,.5)}
+
+/* خلفية بتدرج هادئ */
+body{background:radial-gradient(900px 420px at 50% -160px,var(--prit),transparent 70%),var(--bg);background-attachment:fixed}
+
+/* الشعار بتدرج لوني */
+.logo div>span:first-child{background:linear-gradient(90deg,var(--pri),#6AA5FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* بطاقات أنعم */
+.card,.big,.pass,.rs div{box-shadow:var(--sh)}
+.card{border-radius:20px;border-color:color-mix(in srgb,var(--line) 65%,transparent)}
+.big{border-radius:22px}
+.pill{box-shadow:0 2px 0 var(--line)}
+
+/* البانر */
+.banner{background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 62%,#8B5CF6));box-shadow:var(--sh2);border-radius:20px}
+
+/* الأزرار: ضغطة محسوسة وانتقالات سلسة */
+.act,.opt,.chip,.tab,.mini,.go,.spk,.pill{transition:transform .12s,box-shadow .12s,border-color .15s,background .15s}
+.act:active,.opt:active,.chip:active{transform:translateY(3px)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--prid)}
+@media (hover:hover){
+  .act:hover:not(:disabled),.opt:hover,.tab:hover,.mini:hover,.chip:hover{border-color:var(--pri)}
+  .card:hover{box-shadow:var(--sh2)}
+}
+
+/* شريط التبويبات الرئيسي يلتصق بالأعلى */
+#app>div:not([class]){position:sticky;top:6px;z-index:15;padding:6px;border-radius:18px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#app>div:not([class]) .tab{padding:9px 6px;border-radius:14px}
+
+/* مسار الدروس: الدرس الحالي ينبض */
+.node .c{transition:transform .15s,box-shadow .15s}
+.node:not(.lock):active .c{transform:translateY(4px);box-shadow:0 2px 0 var(--prid)}
+.node:not(.done):not(.lock) .c{animation:nodePulse 2.2s ease-in-out infinite}
+@keyframes nodePulse{
+  0%,100%{box-shadow:0 6px 0 var(--prid),0 0 0 0 color-mix(in srgb,var(--pri) 45%,transparent)}
+  50%{box-shadow:0 6px 0 var(--prid),0 0 0 14px transparent}}
+
+/* أشرطة التقدم بتدرج */
+.mbar i{background:linear-gradient(90deg,var(--pri),#6AA5FF)}
+.bar i{background:linear-gradient(90deg,var(--ok),#7BE0A8)}
+.chart .bar-v.today{background:linear-gradient(var(--pri),var(--prid))}
+
+/* الأوسمة المكتسبة تتوهج */
+.bd:not(.off){border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 22%,transparent)}
+
+/* ردود فعل الإجابة */
+.opt.right{animation:pop .32s ease-out}
+.opt.wrong{animation:shake .38s ease-in-out}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* الشريط السفلي زجاجي */
+.foot{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 90%,transparent)}
+</style>
+
 </head>
 <body>
 <div id="app"></div>
