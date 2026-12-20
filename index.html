@@ -1653,6 +1653,242 @@ try{
 
 })();
 </script>
+<!-- ألصق هذه الكتلة كاملة قبل </body> في index.html بعد كتلة EXTENSIONS (واحذف النسخة القديمة lughat-all إن كنت ألصقتها) -->
+<script>
+/* ===== الجزء 1: امتحان المستوى + بطاقات + تذكير + وضع ليلي ===== */
+(function(){
+'use strict';
+const PASS=70;
+
+/* وضع ليلي تلقائي */
+function autoTheme(){
+  if(CFG.theme!=='auto')return;
+  const h=new Date().getHours();
+  document.documentElement.dataset.theme=(h>=19||h<6)?'dark':'light';
+}
+autoTheme();
+setInterval(autoTheme,10*60*1000);
+
+/* --- الشهادة لا تُمنح بإنهاء الدروس؛ تُمنح بالنجاح في الامتحان --- */
+const _next=next;
+function gatedNext(){
+  const L=lesson, lv=L&&L.lv;
+  const normal=L&&!L.id.startsWith('review')&&lv;
+  const wasDone=normal&&S.done.includes(L.id);
+  let fake=false;
+  if(normal&&!S.certs[lv]){S.certs[lv]={pending:1};fake=true}   // يمنع الكود الأصلي من منح الشهادة
+  _next();
+  if(fake&&S.certs[lv]&&S.certs[lv].pending){delete S.certs[lv];save()}
+  if(normal&&!wasDone&&view==='result'&&!S.certs[lv]&&!(S.examPass||{})[lv]
+     &&ALL.filter(l=>l.lv===lv).every(l=>S.done.includes(l.id))){
+    setTimeout(()=>achievementToast('📝','امتحان '+LV[lv]+' متاح الآن في تبويب أدوات'),900);
+  }
+}
+next=gatedNext;A.next=gatedNext;
+
+/* --- الامتحان: بدون قلوب وبدون تصحيح فوري، والنجاح من 70% --- */
+let EX=null;
+A.exam=function(){
+  const lv=S.activeLv, ls=ALL.filter(l=>l.lv===lv);
+  const left=ls.filter(l=>!S.done.includes(l.id)).length;
+  if(!ls.length){msg='لا توجد دروس في هذا المستوى بعد.';return render()}
+  if(left){msg=`أكمل ${left} من دروس ${LV[lv]} لتفتح الامتحان.`;return render()}
+  const qs=shuffle(ls.flatMap(l=>buildSteps(l)).filter(s=>['mcq','vocab','read'].includes(s.type))).slice(0,20);
+  if(!qs.length){msg='لا توجد أسئلة كافية.';return render()}
+  msg='';EX={lv,qs,i:0,sel:null,ans:[],done:false};view='exam';render();
+};
+A.exopt=function(v){if(EX&&!EX.done){EX.sel=EX.qs[EX.i].opts[+v];render()}};
+A.exquit=function(){if(confirm('الخروج يلغي الامتحان. متأكد؟')){EX=null;home()}};
+A.exnext=function(){
+  if(!EX||EX.sel===null)return;
+  const s=EX.qs[EX.i];
+  EX.ans.push({s,pick:EX.sel,ok:EX.sel===s.answer});
+  EX.sel=null;
+  if(EX.i+1<EX.qs.length){EX.i++;return render()}
+  finishExam();
+};
+function finishExam(){
+  const before=snapshotBadges(), lv=EX.lv, t=EX.qs.length;
+  EX.ok=EX.ans.filter(a=>a.ok).length;
+  EX.pct=Math.round(EX.ok/t*100);
+  EX.pass=EX.pct>=PASS;EX.done=true;
+  addXP(Math.round(EX.pct/5));
+  EX.ans.filter(a=>!a.ok).forEach(a=>{
+    if(!S.mistakes.some(m=>stepKey(m)===stepKey(a.s)))S.mistakes.push({...a.s});
+  });
+  S.examPass=S.examPass||{};
+  if(EX.pass){
+    const old=S.examPass[lv];
+    if(!old||EX.pct>old.score)S.examPass[lv]={date:new Date().toISOString(),score:EX.pct};
+    touchStreak();
+    if(!S.certs[lv]){
+      S.certs[lv]={date:new Date().toISOString(),score:S.xp,lessons:ALL.filter(l=>l.lv===lv).length};
+      EX.newCert=true;addXP(100);
+    }
+  }
+  save();checkNewBadges(before);render();
+  if(EX.newCert)setTimeout(confetti,300);
+}
+function qText(s){return s.type==='vocab'?s.word:s.q}
+function vExam(){
+  const t=EX.qs.length;
+  if(EX.done){
+    const wrong=EX.ans.filter(a=>!a.ok);
+    return `<div class="res"><div class="em">${EX.pass?'🏆':'📚'}</div>
+      <h1>${EX.pass?'نجحت في الامتحان!':'لم تنجح هذه المرة'}</h1>
+      <p style="color:var(--mute)">النتيجة ${EX.pct}% · المطلوب ${PASS}%</p>
+      <div class="rs"><div><b>${EX.ok}</b>صحيحة</div><div><b>${t-EX.ok}</b>خاطئة</div><div><b>${EX.pct}%</b>النسبة</div></div>
+      ${EX.newCert?`<div class="card" style="border-color:var(--sun)"><h3 style="color:var(--sun)">🎓 حصلت على شهادة ${esc(LV[EX.lv])}</h3><button class="go" data-a="viewcert" data-v="${esc(EX.lv)}">عرض الشهادة</button></div>`:''}
+      ${wrong.length?`<div class="card" style="text-align:right"><h3>أسئلة أخطأت فيها (أُضيفت لمراجعة الأخطاء)</h3>${wrong.map(a=>`<div class="msg bot ltr" style="max-width:100%">${esc(qText(a.s))}<br><b style="color:var(--ok)">${esc(a.s.answer)}</b></div>`).join('')}</div>`:''}
+      ${EX.pass?'':`<button class="go" data-a="exam" style="margin-bottom:10px">إعادة الامتحان</button>`}
+      <button class="go" data-a="home" style="${EX.pass?'':'background:var(--line);color:var(--ink);box-shadow:none'}">العودة</button></div>`;
+  }
+  const s=EX.qs[EX.i];
+  const body=s.type==='vocab'?`<div class="big"><span class="ltr">${esc(s.word)}</span>${spk(s.word)}</div>`
+    :s.type==='read'?`<div class="pass ltr">${esc(s.passage)} ${spk(s.passage)}</div><p class="ltr" style="font-weight:700">${esc(s.q)}</p>`
+    :`<div class="big sm ltr"><span>${esc(s.q)}</span></div>`;
+  return `<div class="lt"><button class="x" data-a="exquit" aria-label="خروج">✕</button>
+    <div class="bar"><i style="width:${EX.i/t*100}%"></i></div><span class="pill">${EX.i+1}/${t}</span></div>
+    <h1>امتحان ${esc(LV[EX.lv])}</h1>${body}
+    <div class="opts ltr" style="direction:inherit">${s.opts.map((o,i)=>`<button class="opt ${EX.sel===o?'sel':''}" data-a="exopt" data-v="${i}">${esc(o)}</button>`).join('')}</div>
+    <div class="foot"><div class="in"><button class="go" ${EX.sel===null?'disabled':''} data-a="exnext">${EX.i+1<t?'التالي':'إنهاء الامتحان'}</button></div></div>`;
+}
+
+/* --- بطاقات SRS بأسلوب Anki --- */
+let CD={q:[],i:0,show:false};
+const GAP=[0,1,2,4,8,16];
+A.cards=function(){
+  const t=today();
+  const due=Object.entries(S.srs).filter(([,r])=>r.due<=t).map(([en,r])=>[en,r.ar]);
+  const known=new Set(Object.keys(S.srs));
+  const fresh=shuffle(WORDS.filter(w=>!known.has(w[0]))).slice(0,Math.max(0,10-due.length));
+  CD={q:shuffle([...due,...fresh]).slice(0,15),i:0,show:false};
+  view='cards';render();
+};
+A.cflip=function(){CD.show=true;render()};
+A.crate=function(v){
+  const w=CD.q[CD.i];if(!w)return;
+  const r=S.srs[w[0]]||{ar:w[1],box:0};
+  r.box=v==0?0:Math.min(5,r.box+(v==2?2:1));
+  r.due=today()+GAP[r.box];r.ar=w[1];
+  S.srs[w[0]]=r;addXP(2);touchStreak();save();
+  CD.i++;CD.show=false;render();
+};
+function vCards(){
+  const w=CD.q[CD.i];
+  if(!w)return `<div class="res"><div class="em">🧠</div><h1>انتهت البطاقات</h1><p style="color:var(--mute)">أحسنت! ستعود الكلمات في موعدها المناسب.</p><button class="go" data-a="home">رجوع</button></div>`;
+  return `<div class="lt"><button class="x" data-a="home" aria-label="خروج">✕</button>
+    <div class="bar"><i style="width:${CD.i/CD.q.length*100}%"></i></div></div>
+    <div class="big ltr" style="min-height:150px"><span>${esc(w[0])}</span>${spk(w[0])}</div>
+    ${CD.show
+      ?`<div class="big sm">${esc(w[1])}</div>
+        <div class="toolbar"><button class="act warn" data-a="crate" data-v="0">مرة أخرى</button><button class="act pri" data-a="crate" data-v="1">جيد</button><button class="act" data-a="crate" data-v="2">سهل</button></div>`
+      :`<button class="go" data-a="cflip">أظهر المعنى</button>`}`;
+}
+const _render1=render;
+render=function(){
+  if(view==='cards'){document.getElementById('app').innerHTML=vCards();return}
+  if(view==='exam'&&EX){document.getElementById('app').innerHTML=vExam();return}
+  _render1();
+};
+
+/* --- تذكير يومي (مع إشعار تجريبي فوري للتأكد من العمل) --- */
+function sendNote(body){
+  return (navigator.serviceWorker?navigator.serviceWorker.getRegistration():Promise.resolve(null))
+    .then(r=>r?r.showNotification('لغات',{body}):new Notification('لغات',{body}));
+}
+A.notify=async function(){
+  if(!('Notification' in window)){msg='هذا المتصفح لا يدعم الإشعارات. على iPhone ثبّت التطبيق أولاً من «إضافة إلى الشاشة الرئيسية».';return render()}
+  if(localStorage.getItem('lughat_notify')==='1'&&Notification.permission==='granted'){
+    if(confirm('التذكير مفعّل. هل تريد إيقافه؟')){localStorage.removeItem('lughat_notify');msg='تم إيقاف التذكير.'}
+    return render();
+  }
+  if(Notification.permission==='denied'){msg='الإشعارات محظورة. فعّلها من إعدادات الموقع في المتصفح ثم أعد المحاولة.';return render()}
+  const p=await Notification.requestPermission();
+  if(p==='granted'){
+    localStorage.setItem('lughat_notify','1');
+    try{await sendNote('تم تفعيل التذكير ✅ هكذا سيظهر الإشعار.');msg='تم التفعيل. إن لم يصلك إشعار تجريبي الآن فتحقق من إعدادات إشعارات الجهاز.'}
+    catch(e){msg='مُنح الإذن لكن تعذّر عرض الإشعار على هذا الجهاز.'}
+  } else msg='لم يُمنح إذن الإشعارات.';
+  render();
+};
+A.help=function(){
+  try{localStorage.removeItem('lughat_onboarded_v1')}catch(e){}
+  location.reload();
+};
+function dailyCheck(){
+  try{
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    if(localStorage.getItem('lughat_notify')!=='1')return;
+    if(new Date().getHours()<18||S.lastDay===today())return;
+    if(localStorage.getItem('lughat_notified')==String(today()))return;
+    localStorage.setItem('lughat_notified',String(today()));
+    sendNote('وقت المذاكرة! حافظ على سلسلتك 🔥').catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)dailyCheck()});
+setTimeout(dailyCheck,3000);
+
+/* --- أزرار الأدوات في الصفحة الرئيسية (الامتحان يظهر 🔒 حتى تكمل المستوى) --- */
+const _vHome=vHome;
+vHome=function(){
+  const ls=ALL.filter(l=>l.lv===S.activeLv);
+  const locked=!ls.length||ls.some(l=>!S.done.includes(l.id));
+  const passed=(S.examPass||{})[S.activeLv]?' ✓':'';
+  return _vHome().replace('<div class="banner">',
+   `<div class="toolbar" style="grid-template-columns:repeat(2,1fr)"><button class="act pri" data-a="cards">🃏 بطاقات</button><button class="act" data-a="exam">📝 امتحان المستوى${locked?' 🔒':passed}</button><button class="act" data-a="notify">⏰ تذكير</button><button class="act" data-a="help">❓ مساعدة</button></div><div class="banner">`);
+};
+})();
+
+/* ===== الجزء 2: تبويبات الصفحة الرئيسية ===== */
+(function(){
+'use strict';
+const TABS=[['learn','📚 تعلّم'],['progress','📊 تقدّم'],['tools','🧰 أدوات']];
+let HT=(CFG.tab&&TABS.some(t=>t[0]===CFG.tab))?CFG.tab:'learn';
+A.htab=function(v){HT=v;CFG.tab=v;msg='';saveCFG();render();window.scrollTo(0,0)};
+
+function classify(el){
+  if(el.matches('.top,.note'))return 'all';
+  if(el.matches('.toolbar')&&el.querySelector('[data-a="lang"]'))return 'all';
+  if(el.matches('.wotd,.badges'))return 'progress';
+  if(el.matches('.card'))return (el.querySelector('.mbar')||el.querySelector('.chart'))?'progress':'tools';
+  if(el.matches('.toolbar')&&el.querySelector('[data-a="cards"],[data-a="exam"]'))return 'tools';
+  return 'learn';
+}
+function applyTabs(){
+  const app=document.getElementById('app');
+  if(view!=='home'||!app)return;
+  let anchor=null;
+  [...app.children].forEach(el=>{
+    const t=classify(el);
+    el.style.display=(t==='all'||t===HT)?'':'none';
+    if(el.matches('.toolbar')&&el.querySelector('[data-a="lang"]'))anchor=el;
+  });
+  const bar=document.createElement('div');
+  bar.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px';
+  bar.innerHTML=TABS.map(([k,l])=>`<button class="tab ${HT===k?'on':''}" style="text-align:center" data-a="htab" data-v="${k}">${l}</button>`).join('');
+  if(anchor)anchor.after(bar);else app.prepend(bar);
+}
+const _render2=render;
+render=function(){
+  _render2();applyTabs();
+  if(view==='home'&&msg){
+    const m=msg;
+    setTimeout(()=>{if(msg===m){msg='';const n=document.querySelector('.note');if(n)n.remove()}},6000);
+  }
+};
+/* كتلة EXTENSIONS القديمة تستبدل معالج الأصوات الأصلي، فنعيد رسم الصفحة هنا */
+if('speechSynthesis' in window){
+  speechSynthesis.addEventListener('voiceschanged',()=>{
+    pickVoice();
+    const a=document.activeElement;
+    if(view==='home'&&!rec&&!(a&&(a.tagName==='INPUT'||a.tagName==='SELECT')))render();
+  });
+}
+render();
+})();
+</script>
+
 <!-- ============================================================
      ✅ END EXTENSIONS
      ============================================================ -->
