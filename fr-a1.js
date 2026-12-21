@@ -3,1756 +3,655 @@
 
 window.LESSONS_FR_A1 = [];
 
-const L = (n, t, w, s, c) => ({
-  id: 'fr-a1-' + String(n).padStart(2, '0'),
-  t, w, s, c
+const L = (n, t, w, s, c, extra) => ({
+  id: 'fr-a1-' + String(n).padStart(3, '0'),
+  t, w, s, c,
+  ...(extra || {})
 });
 
 /* ===== الدروس 1 - 10 ===== */
 window.LESSONS_FR_A1.push(
 
-L(1, 'التحيات والتعارف', [
-  ['Bonjour', 'مرحباً'], ['Salut', 'أهلاً'], ['Bonsoir', 'مساء الخير'], ['Au revoir', 'مع السلامة'],
-  ["S'il vous plaît", 'من فضلك'], ['Merci', 'شكراً لك'], ['De rien', 'العفو'], ['Enchanté', 'سعيد بلقائك']
-], [
-  ['مرحباً، اسمي أحمد.', 'Bonjour, je m’appelle Ahmed.'],
-  ['صباح الخير، كيف حالك؟', 'Bonjour, comment allez-vous ?'],
-  ['أنا بخير، شكراً لك.', 'Je vais bien, merci.'],
-  ['سعيد بلقائك.', 'Enchanté.']
-], [
-  ['What does Bonjour mean?', ['مرحباً', 'وداعاً', 'شكراً'], 'مرحباً', 'Bonjour تعني مرحباً.'],
-  ['How do you say صباح الخير?', ['Bonsoir', 'Bonjour', 'Au revoir'], 'Bonjour', 'Bonjour تعني صباح الخير.'],
-  ['___ m’appelle Sara.', ['Je', 'Tu', 'Il'], 'Je', 'نستخدم Je قبل m’appelle للتعبير عن الاسم.'],
-  ['How do you respond to Merci?', ['De rien', 'Au revoir', 'Bonsoir'], 'De rien', 'De rien تعني العفو.']
-]),
+L(1,'التحيات والتعارف',
+[['Bonjour','مرحباً'],['Salut','أهلاً'],['Bonsoir','مساء الخير'],['Au revoir','مع السلامة'],["S'il vous plaît",'من فضلك'],['Merci','شكراً لك'],['De rien','العفو'],['Enchanté','سعيد بلقائك']],
+[['مرحباً، اسمي أحمد.','Bonjour, je m’appelle Ahmed.'],['صباح الخير، كيف حالك؟','Bonjour, comment allez-vous ?'],['أنا بخير، شكراً لك.','Je vais bien, merci.'],['سعيد بلقائك.','Enchanté.']],
+[['What does Bonjour mean?',['مرحباً','وداعاً','شكراً'],'مرحباً','Bonjour تعني مرحباً.'],['How do you say صباح الخير?',['Bonsoir','Bonjour','Au revoir'],'Bonjour','Bonjour تعني صباح الخير.'],['___ m’appelle Sara.',['Je','Tu','Il'],'Je','نستخدم Je قبل m’appelle.'],['How do you respond to Merci?',['De rien','Au revoir','Bonsoir'],'De rien','De rien تعني العفو.']],
+{grammarPoint:'الفعل être (يكون)',grammarNote:'الفعل être هو أهم فعل في الفرنسية. تصريفه: Je suis, Tu es, Il/Elle est, Nous sommes, Vous êtes, Ils/Elles sont. نستخدمه للتعبير عن الهوية (Je suis étudiant) والحالة (Je suis fatigué).',canDo:'أُحيّي، أقدّم نفسي، وأرد على التحية',dialogue:[['Ahmed','Bonjour !','صباح الخير!'],['Sara','Bonjour ! Comment allez-vous ?','صباح الخير! كيف حالك؟'],['Ahmed','Je vais bien, merci. Et vous ?','أنا بخير، شكراً. وأنتِ؟'],['Sara','Très bien, merci.','بخير جداً، شكراً.']]}),
 
-L(2, 'تقديم نفسك', [
-  ['Nom', 'اسم'], ['Âge', 'عمر'], ['Pays', 'بلد'], ['Ville', 'مدينة'],
-  ['Étudiant', 'طالب'], ['Professeur', 'معلم'], ['Habiter', 'يسكن'], ['De', 'من']
-], [
-  ['اسمي سارة.', 'Je m’appelle Sara.'],
-  ['أنا من السودان.', 'Je viens du Soudan.'],
-  ['أعيش في الخرطوم.', 'J’habite à Khartoum.'],
-  ['عمري عشرون سنة.', 'J’ai vingt ans.']
-], [
-  ['Mon ___ est Ali.', ['nom', 'âge', 'ville'], 'nom', 'Nom تعني الاسم.'],
-  ['Je viens ___ Soudan.', ['du', 'de', 'au'], 'du', 'نستخدم du مع البلدان المذكرة.'],
-  ['J’___ à Khartoum.', ['habite', 'habites', 'habitons'], 'habite', 'مع Je نستخدم habite.'],
-  ['J’ai vingt ans asks about:', ['العمر', 'الاسم', 'المدينة'], 'العمر', 'J’ai … ans تعبير عن العمر.']
-]),
+L(2,'تقديم نفسك',
+[['Nom','اسم'],['Âge','عمر'],['Pays','بلد'],['Ville','مدينة'],['Étudiant','طالب'],['Professeur','معلم'],['Habiter','يسكن'],['De','من']],
+[['اسمي سارة.','Je m’appelle Sara.'],['أنا من السودان.','Je viens du Soudan.'],['أعيش في الخرطوم.','J’habite à Khartoum.'],['عمري عشرون سنة.','J’ai vingt ans.']],
+[['Mon ___ est Ali.',['nom','âge','ville'],'nom','Nom تعني الاسم.'],['Je viens ___ Soudan.',['du','de','au'],'du','نستخدم du مع البلدان المذكرة.'],['J’___ à Khartoum.',['habite','habites','habitons'],'habite','مع Je نستخدم habite.'],['J’ai vingt ans asks about:',['العمر','الاسم','المدينة'],'العمر','J’ai … ans تعبير عن العمر.']],
+{grammarPoint:'الفعل s’appeler (يُسمّى)',grammarNote:'للتقديم: Je m’appelle + الاسم. للسكن: J’habite à + المدينة. للأصل: Je viens de + البلد. للعمر: J’ai + العدد + ans. الفعل s’appeler انعكاسي (يحتاج me/te/se قبل الفعل).',canDo:'أُقدّم نفسي (اسمي، عمري، بلدي، مدينتي)',dialogue:[['Sara','Bonjour ! Je m’appelle Sara.','صباح الخير! اسمي سارة.'],['Ahmed','Enchanté, Sara. Moi, c’est Ahmed.','سعيد بلقائك يا سارة. أنا أحمد.'],['Sara','D’où venez-vous ?','من أين أنت؟'],['Ahmed','Je viens du Soudan. Et vous ?','أنا من السودان. وأنتِ؟']]}),
 
-L(3, 'الضمائر وأفعال الكينونة', [
-  ['Je', 'أنا'], ['Tu', 'أنت'], ['Il', 'هو'], ['Elle', 'هي'],
-  ['Nous', 'نحن'], ['Vous', 'أنتم'], ['Ils', 'هم'], ['Être', 'يكون']
-], [
-  ['أنا طالب.', 'Je suis étudiant.'],
-  ['هي معلمة.', 'Elle est professeur.'],
-  ['نحن أصدقاء.', 'Nous sommes amis.'],
-  ['هم في المنزل.', 'Ils sont à la maison.']
-], [
-  ['Je ___ heureux.', ['suis', 'es', 'est'], 'suis', 'نستخدم suis مع Je.'],
-  ['Elle ___ médecin.', ['est', 'sont', 'suis'], 'est', 'نستخدم est مع elle.'],
-  ['Nous ___ amis.', ['sommes', 'êtes', 'sont'], 'sommes', 'نستخدم sommes مع nous.'],
-  ['Which pronoun means نحن?', ['Nous', 'Vous', 'Ils'], 'Nous', 'Nous تعني نحن.']
-]),
+L(3,'الضمائر وأفعال الكينونة',
+[['Je','أنا'],['Tu','أنت'],['Il','هو'],['Elle','هي'],['Nous','نحن'],['Vous','أنتم'],['Ils','هم'],['Être','يكون']],
+[['أنا طالب.','Je suis étudiant.'],['هي معلمة.','Elle est professeur.'],['نحن أصدقاء.','Nous sommes amis.'],['هم في المنزل.','Ils sont à la maison.']],
+[['Je ___ heureux.',['suis','es','est'],'suis','نستخدم suis مع Je.'],['Elle ___ médecin.',['est','sont','suis'],'est','نستخدم est مع elle.'],['Nous ___ amis.',['sommes','êtes','sont'],'sommes','نستخدم sommes مع nous.'],['Which pronoun means نحن?',['Nous','Vous','Ils'],'Nous','Nous تعني نحن.']],
+{grammarPoint:'الضمائر + être',grammarNote:'الضمائر الفرنسية: Je, Tu, Il, Elle, Nous, Vous, Ils, Elles. كل ضمير له تصريف مختلف لـ être. ملاحظة: Vous يُستخدم للمفرد الرسمي أيضاً (احتراماً).',canDo:'أُكوّن جملاً بسيطة مع être وأصف الحالات',dialogue:[['Ahmed','Tu es étudiant ?','هل أنت طالب؟'],['Sara','Oui, je suis étudiante. Et toi ?','نعم، أنا طالبة. وأنت؟'],['Ahmed','Moi aussi. Nous sommes étudiants.','أنا أيضاً. نحن طلاب.'],['Sara','Ils sont étudiants aussi.','هم طلاب أيضاً.']]}),
 
-L(4, 'العائلة والأقارب', [
-  ['Famille', 'عائلة'], ['Mère', 'أم'], ['Père', 'أب'], ['Frère', 'أخ'],
-  ['Sœur', 'أخت'], ['Fils', 'ابن'], ['Fille', 'ابنة'], ['Parents', 'الوالدان']
-], [
-  ['هذه عائلتي.', 'C’est ma famille.'],
-  ['أمي طبيبة.', 'Ma mère est médecin.'],
-  ['لدي أخ وأخت.', 'J’ai un frère et une sœur.'],
-  ['أبي يعمل في شركة.', 'Mon père travaille dans une entreprise.']
-], [
-  ['Mère means:', ['أم', 'أخت', 'ابنة'], 'أم', 'Mère تعني أم.'],
-  ['Mon père ___ gentil.', ['est', 'sont', 'es'], 'est', 'Père مفرد فنستخدم est.'],
-  ['J’ai deux ___.', ['frères', 'frère', 'un frère'], 'frères', 'بعد deux نستخدم الجمع.'],
-  ['Parents means:', ['الوالدان', 'الأصدقاء', 'الأطفال'], 'الوالدان', 'Parents تعني الوالدان.']
-]),
+L(4,'العائلة والأقارب',
+[['Famille','عائلة'],['Mère','أم'],['Père','أب'],['Frère','أخ'],['Sœur','أخت'],['Fils','ابن'],['Fille','ابنة'],['Parents','الوالدان']],
+[['هذه عائلتي.','C’est ma famille.'],['أمي طبيبة.','Ma mère est médecin.'],['لدي أخ وأخت.','J’ai un frère et une sœur.'],['أبي يعمل في شركة.','Mon père travaille dans une entreprise.']],
+[['Mère means:',['أم','أخت','ابنة'],'أم','Mère تعني أم.'],['Mon père ___ gentil.',['est','sont','es'],'est','Père مفرد فنستخدم est.'],['J’ai deux ___.',['frères','frère','un frère'],'frères','بعد deux نستخدم الجمع.'],['Parents means:',['الوالدان','الأصدقاء','الأطفال'],'الوالدان','Parents تعني الوالدان.']],
+{grammarPoint:'أدوات الملكية: mon / ma / mes',grammarNote:'أدوات الملكية تتبع جنس الاسم الذي يليها. Mon للمذكر (mon père), Ma للمؤنث (ma mère), Mes للجمع (mes parents). قبل حرف متحرك تُستخدم mon حتى للمؤنث (mon amie).',canDo:'أُعرّف بأفراد عائلتي وأصفهم',dialogue:[['Sara','Voici ma famille.','هذه عائلتي.'],['Ahmed','Qui est-ce ?','من هذه؟'],['Sara','C’est ma mère. Elle est médecin.','هذه أمي. هي طبيبة.'],['Ahmed','Et ce monsieur ?','وهذا السيد؟']]}),
 
-L(5, 'الأرقام والعمر', [
-  ['Un', 'واحد'], ['Deux', 'اثنان'], ['Trois', 'ثلاثة'], ['Quatre', 'أربعة'],
-  ['Cinq', 'خمسة'], ['Dix', 'عشرة'], ['Vingt', 'عشرون'], ['Cent', 'مئة']
-], [
-  ['لدي ثلاثة كتب.', 'J’ai trois livres.'],
-  ['أخي عمره عشر سنوات.', 'Mon frère a dix ans.'],
-  ['أريد خمسة أقلام.', 'Je veux cinq stylos.'],
-  ['عمري خمسة وعشرون عاماً.', 'J’ai vingt-cinq ans.']
-], [
-  ['What is the meaning of Cinq?', ['خمسة', 'أربعة', 'عشرة'], 'خمسة', 'Cinq تعني خمسة.'],
-  ['J’ai trois ___.', ['livres', 'livre', 'un livre'], 'livres', 'بعد trois نستخدم الجمع.'],
-  ['Vingt means:', ['عشرون', 'اثنا عشر', 'مئة'], 'عشرون', 'Vingt تعني عشرين.'],
-  ['How do you say عمري عشر سنوات?', ['J’ai dix ans', 'Je suis dix ans', 'J’ai dix année'], 'J’ai dix ans', 'نستخدم avoir للتعبير عن العمر.']
-]),
+L(5,'الأرقام والعمر',
+[['Un','واحد'],['Deux','اثنان'],['Trois','ثلاثة'],['Quatre','أربعة'],['Cinq','خمسة'],['Dix','عشرة'],['Vingt','عشرون'],['Cent','مئة']],
+[['لدي ثلاثة كتب.','J’ai trois livres.'],['أخي عمره عشر سنوات.','Mon frère a dix ans.'],['أريد خمسة أقلام.','Je veux cinq stylos.'],['عمري خمسة وعشرون عاماً.','J’ai vingt-cinq ans.']],
+[['What is the meaning of Cinq?',['خمسة','أربعة','عشرة'],'خمسة','Cinq تعني خمسة.'],['J’ai trois ___.',['livres','livre','un livre'],'livres','بعد trois نستخدم الجمع.'],['Vingt means:',['عشرون','اثنا عشر','مئة'],'عشرون','Vingt تعني عشرين.'],['How do you say عمري عشر سنوات?',['J’ai dix ans','Je suis dix ans','J’ai dix année'],'J’ai dix ans','نستخدم avoir للتعبير عن العمر.']],
+{grammarPoint:'التعبير عن العمر',grammarNote:'للتعبير عن العمر نستخدم avoir (وليس être): J’ai 20 ans (حرفياً: عندي 20 سنة). لا تقل « Je suis 20 ans » — خطأ شائع. الأرقام من 17-19 مركبة: dix-sept, dix-huit, dix-neuf.',canDo:'أَعدّ من 1 إلى 20 وأتحدث عن عمري وعمر عائلتي',dialogue:[['Sara','Quel âge as-tu ?','كم عمرك؟'],['Ahmed','J’ai vingt ans. Et toi ?','عمري عشرون سنة. وأنتِ؟'],['Sara','J’ai vingt-deux ans.','عمري اثنتان وعشرون سنة.'],['Ahmed','Mon frère a dix ans.','أخي عمره عشر سنوات.']]}),
 
-L(6, 'الألوان والوصف', [
-  ['Rouge', 'أحمر'], ['Bleu', 'أزرق'], ['Vert', 'أخضر'], ['Noir', 'أسود'],
-  ['Blanc', 'أبيض'], ['Jaune', 'أصفر'], ['Beau', 'جميل'], ['Couleur', 'لون']
-], [
-  ['السيارة حمراء.', 'La voiture est rouge.'],
-  ['السماء زرقاء.', 'Le ciel est bleu.'],
-  ['هذا منزل جميل.', 'C’est une belle maison.'],
-  ['ما لون حقيبتك؟', 'Quelle est la couleur de ton sac ?']
-], [
-  ['Le ciel est usually ___.', ['bleu', 'rouge', 'noir'], 'bleu', 'Bleu تعني أزرق.'],
-  ['Blanc means:', ['أبيض', 'أسود', 'أصفر'], 'أبيض', 'Blanc تعني أبيض.'],
-  ['C’est ___ belle maison.', ['une', 'un', 'le'], 'une', 'نستخدم une قبل الاسم المؤنث المفرد.'],
-  ['Quelle couleur asks about:', ['اللون', 'العمر', 'الاسم'], 'اللون', 'Quelle couleur للسؤال عن اللون.']
-]),
+L(6,'الألوان والوصف',
+[['Rouge','أحمر'],['Bleu','أزرق'],['Vert','أخضر'],['Noir','أسود'],['Blanc','أبيض'],['Jaune','أصفر'],['Beau','جميل'],['Couleur','لون']],
+[['السيارة حمراء.','La voiture est rouge.'],['السماء زرقاء.','Le ciel est bleu.'],['هذا منزل جميل.','C’est une belle maison.'],['ما لون حقيبتك؟','Quelle est la couleur de ton sac ?']],
+[['Le ciel est usually ___.',['bleu','rouge','noir'],'bleu','Bleu تعني أزرق.'],['Blanc means:',['أبيض','أسود','أصفر'],'أبيض','Blanc تعني أبيض.'],['C’est ___ belle maison.',['une','un','le'],'une','نستخدم une قبل المؤنث المفرد.'],['Quelle couleur asks about:',['اللون','العمر','الاسم'],'اللون','Quelle couleur للسؤال عن اللون.']],
+{grammarPoint:'الصفات: الجنس والعدد',grammarNote:'الصفة تتبع الاسم في الجنس والعدد. Rouge → rouge (لا يتغير). Beau → belle (مؤنث). Blanc → blanche. Vert → verte. بعض الصفات القصيرة تتقدم الاسم: un beau garçon.',canDo:'أَصِف الأشياء والأشخاص بألوانها وصفاتها',dialogue:[['Sara','De quelle couleur est ta voiture ?','ما لون سيارتك؟'],['Ahmed','Ma voiture est bleue.','سيارتي زرقاء.'],['Sara','Et ta maison ?','وبيتك؟'],['Ahmed','Ma maison est blanche.','بيتي أبيض.']]}),
 
-L(7, 'الطعام والوجبات', [
-  ['Nourriture', 'طعام'], ['Pain', 'خبز'], ['Riz', 'أرز'], ['Viande', 'لحم'],
-  ['Poulet', 'دجاج'], ['Poisson', 'سمك'], ['Petit-déjeuner', 'إفطار'], ['Déjeuner', 'غداء']
-], [
-  ['أنا أحب الأرز.', 'J’aime le riz.'],
-  ['أتناول الإفطار في الصباح.', 'Je prends le petit-déjeuner le matin.'],
-  ['نحن نأكل الدجاج.', 'Nous mangeons du poulet.'],
-  ['أريد بعض الخبز.', 'Je voudrais du pain.']
-], [
-  ['Riz means:', ['أرز', 'خبز', 'لحم'], 'أرز', 'Riz تعني أرز.'],
-  ['Je ___ du poulet chaque semaine.', ['mange', 'manges', 'manger'], 'mange', 'مع Je نستخدم mange.'],
-  ['Petit-déjeuner means:', ['إفطار', 'عشاء', 'غداء'], 'إفطار', 'Petit-déjeuner وجبة الصباح.'],
-  ['Je voudrais ___ pain.', ['du', 'des', 'le'], 'du', 'نستخدم du مع الأسماء غير المعدودة.']
-]),
+L(7,'الطعام والوجبات',
+[['Nourriture','طعام'],['Pain','خبز'],['Riz','أرز'],['Viande','لحم'],['Poulet','دجاج'],['Poisson','سمك'],['Petit-déjeuner','إفطار'],['Déjeuner','غداء']],
+[['أنا أحب الأرز.','J’aime le riz.'],['أتناول الإفطار في الصباح.','Je prends le petit-déjeuner le matin.'],['نحن نأكل الدجاج.','Nous mangeons du poulet.'],['أريد بعض الخبز.','Je voudrais du pain.']],
+[['Riz means:',['أرز','خبز','لحم'],'أرز','Riz تعني أرز.'],['Je ___ du poulet chaque semaine.',['mange','manges','manger'],'mange','مع Je نستخدم mange.'],['Petit-déjeuner means:',['إفطار','عشاء','غداء'],'إفطار','Petit-déjeuner وجبة الصباح.'],['Je voudrais ___ pain.',['du','des','le'],'du','نستخدم du مع غير المعدود.']],
+{grammarPoint:'أفعال manger و prendre',grammarNote:'Manger (يأكل): Je mange, Tu manges, Il mange, Nous mangeons. Prendre (يأخذ) يُستخدم للوجبات: Je prends le petit-déjeuner (أتناول الفطور). للرغبة المهذبة: Je voudrais (أود) أفضل من Je veux (أريد).',canDo:'أطلب الطعام وأتحدث عن الوجبات',dialogue:[['Serveur','Bonjour ! Vous désirez ?','صباح الخير! ماذا تريدون؟'],['Ahmed','Je voudrais du pain et du fromage.','أريد بعض الخبز والجبن.'],['Sara','Moi, je prends un café.','أنا، آخذ قهوة.'],['Serveur','Très bien, merci.','حسناً جداً، شكراً.']]}),
 
-L(8, 'المشروبات والطلبات', [
-  ['Eau', 'ماء'], ['Lait', 'حليب'], ['Thé', 'شاي'], ['Café', 'قهوة'],
-  ['Jus', 'عصير'], ['Boire', 'يشرب'], ['Verre', 'كوب زجاجي'], ['Bouteille', 'زجاجة']
-], [
-  ['أشرب الماء كل يوم.', 'Je bois de l’eau chaque jour.'],
-  ['أريد كوباً من الشاي.', 'Je voudrais une tasse de thé.'],
-  ['هل تريد عصيراً؟', 'Voulez-vous du jus ?'],
-  ['زجاجة الماء على الطاولة.', 'La bouteille d’eau est sur la table.']
-], [
-  ['Eau means:', ['ماء', 'حليب', 'عصير'], 'ماء', 'Eau تعني ماء.'],
-  ['Elle ___ du café chaque matin.', ['boit', 'bois', 'boire'], 'boit', 'مع elle نستخدم boit.'],
-  ['Je voudrais une tasse ___ thé.', ['de', 'à', 'dans'], 'de', 'نقول une tasse de thé.'],
-  ['Voulez-vous du jus ? is:', ['عرض مهذب', 'وداع', 'سؤال عن العمر'], 'عرض مهذب', 'Voulez-vous صيغة مهذبة لتقديم شيء.']
-]),
+L(8,'المشروبات والطلبات',
+[['Eau','ماء'],['Lait','حليب'],['Thé','شاي'],['Café','قهوة'],['Jus','عصير'],['Boire','يشرب'],['Verre','كوب زجاجي'],['Bouteille','زجاجة']],
+[['أشرب الماء كل يوم.','Je bois de l’eau chaque jour.'],['أريد كوباً من الشاي.','Je voudrais une tasse de thé.'],['هل تريد عصيراً؟','Voulez-vous du jus ?'],['زجاجة الماء على الطاولة.','La bouteille d’eau est sur la table.']],
+[['Eau means:',['ماء','حليب','عصير'],'ماء','Eau تعني ماء.'],['Elle ___ du café chaque matin.',['boit','bois','boire'],'boit','مع elle نستخدم boit.'],['Je voudrais une tasse ___ thé.',['de','à','dans'],'de','نقول une tasse de thé.'],['Voulez-vous du jus ? is:',['عرض مهذب','وداع','سؤال عن العمر'],'عرض مهذب','Voulez-vous صيغة مهذبة.']],
+{grammarPoint:'التعبير عن الكمية: du / de la / de l’ / des',grammarNote:'للتعبير عن كمية غير محددة: du (مذكر: du café), de la (مؤنث: de la limonade), de l’ (قبل متحرك: de l’eau), des (جمع: des boissons). هذه أدوات التنكير الجزئي (partitifs).',canDo:'أطلب المشروبات وأعبّر عمّا أحب',dialogue:[['Serveur','Vous voulez boire quelque chose ?','هل تريدون شرب شيء؟'],['Ahmed','Je voudrais de l’eau, s’il vous plaît.','أريد ماءً، من فضلك.'],['Sara','Et moi, un thé au lait.','وأنا، شاي بالحليب.'],['Serveur','Tout de suite.','فوراً.']]}),
 
-L(9, 'أيام الأسبوع والوقت', [
-  ['Lundi', 'الاثنين'], ['Mardi', 'الثلاثاء'], ['Mercredi', 'الأربعاء'], ['Jeudi', 'الخميس'],
-  ['Vendredi', 'الجمعة'], ['Samedi', 'السبت'], ['Dimanche', 'الأحد'], ['Aujourd’hui', 'اليوم']
-], [
-  ['اليوم هو الاثنين.', 'Aujourd’hui, c’est lundi.'],
-  ['أعمل يوم الجمعة.', 'Je travaille le vendredi.'],
-  ['غداً يوم السبت.', 'Demain, c’est samedi.'],
-  ['أذهب إلى المدرسة كل يوم.', 'Je vais à l’école chaque jour.']
-], [
-  ['Vendredi means:', ['الجمعة', 'الأحد', 'الثلاثاء'], 'الجمعة', 'Vendredi تعني الجمعة.'],
-  ['Aujourd’hui ___ dimanche.', ['est', 'sont', 'es'], 'est', 'Aujourd’hui مفرد فنستخدم est.'],
-  ['Je travaille ___ vendredi.', ['le', 'à', 'en'], 'le', 'نستخدم le مع أيام الأسبوع.'],
-  ['Demain means:', ['غداً', 'أمس', 'اليوم'], 'غداً', 'Demain تعني غداً.']
-]),
+L(9,'أيام الأسبوع والوقت',
+[['Lundi','الاثنين'],['Mardi','الثلاثاء'],['Mercredi','الأربعاء'],['Jeudi','الخميس'],['Vendredi','الجمعة'],['Samedi','السبت'],['Dimanche','الأحد'],['Aujourd’hui','اليوم']],
+[['اليوم هو الاثنين.','Aujourd’hui, c’est lundi.'],['أعمل يوم الجمعة.','Je travaille le vendredi.'],['غداً يوم السبت.','Demain, c’est samedi.'],['أذهب إلى المدرسة كل يوم.','Je vais à l’école chaque jour.']],
+[['Vendredi means:',['الجمعة','الأحد','الثلاثاء'],'الجمعة','Vendredi تعني الجمعة.'],['Aujourd’hui ___ dimanche.',['est','sont','es'],'est','Aujourd’hui مفرد فنستخدم est.'],['Je travaille ___ vendredi.',['le','à','en'],'le','نستخدم le مع أيام الأسبوع.'],['Demain means:',['غداً','أمس','اليوم'],'غداً','Demain تعني غداً.']],
+{grammarPoint:'حروف الجر مع أيام الأسبوع',grammarNote:'Le lundi = كل يوم اثنين (عادة متكررة). Lundi بدون أداة = يوم الاثنين القادم. للتعبير عن «يوم محدد»: le + اليوم.',canDo:'أتحدث عن جدولي الأسبوعي',dialogue:[['Sara','Tu travailles le samedi ?','هل تعمل يوم السبت؟'],['Ahmed','Oui, je travaille le lundi et le mardi.','نعم، أعمل يوم الاثنين والثلاثاء.'],['Sara','Et le week-end ?','وعطلة نهاية الأسبوع؟'],['Ahmed','Le week-end, je me repose.','في عطلة نهاية الأسبوع، أرتاح.']]}),
 
-L(10, 'الوقت والساعة والروتين', [
-  ['Heure', 'ساعة / وقت'], ['Minute', 'دقيقة'], ['Matin', 'صباح'], ['Après-midi', 'بعد الظهر'],
-  ['Soir', 'مساء'], ['Nuit', 'ليل'], ['Tôt', 'مبكراً'], ['Tard', 'متأخراً']
-], [
-  ['الساعة الآن الثالثة.', 'Il est trois heures.'],
-  ['أستيقظ في السادسة صباحاً.', 'Je me réveille à six heures du matin.'],
-  ['أذهب إلى العمل مبكراً.', 'Je vais au travail tôt.'],
-  ['أنام في العاشرة مساءً.', 'Je me couche à dix heures du soir.']
-], [
-  ['Le cours commence ___ neuf heures.', ['à', 'en', 'le'], 'à', 'نستخدم à مع الساعة المحددة.'],
-  ['Matin means:', ['صباح', 'مساء', 'ليل'], 'صباح', 'Matin تعني صباح.'],
-  ['Je ___ à six heures.', ['me réveille', 'te réveilles', 'se réveille'], 'me réveille', 'مع Je نستخدم me réveille.'],
-  ['Il est dix heures means:', ['الساعة العاشرة', 'عشرة أيام', 'عشرة كتب'], 'الساعة العاشرة', 'Il est … heures لقراءة الساعة.']
-])
+L(10,'الوقت والساعة والروتين',
+[['Heure','ساعة / وقت'],['Minute','دقيقة'],['Matin','صباح'],['Après-midi','بعد الظهر'],['Soir','مساء'],['Nuit','ليل'],['Tôt','مبكراً'],['Tard','متأخراً']],
+[['الساعة الآن الثالثة.','Il est trois heures.'],['أستيقظ في السادسة صباحاً.','Je me réveille à six heures du matin.'],['أذهب إلى العمل مبكراً.','Je vais au travail tôt.'],['أنام في العاشرة مساءً.','Je me couche à dix heures du soir.']],
+[['Le cours commence ___ neuf heures.',['à','en','le'],'à','نستخدم à مع الساعة المحددة.'],['Matin means:',['صباح','مساء','ليل'],'صباح','Matin تعني صباح.'],['Je ___ à six heures.',['me réveille','te réveilles','se réveille'],'me réveille','مع Je نستخدم me réveille.'],['Il est dix heures means:',['الساعة العاشرة','عشرة أيام','عشرة كتب'],'الساعة العاشرة','Il est … heures لقراءة الساعة.']],
+{grammarPoint:'قراءة الساعة',grammarNote:'Il est + العدد + heures. للساعة الكاملة: Il est trois heures. للنصف: et demie (3h30). للربع: et quart (3h15). للنقص: moins le quart (4h45). لصباحاً/مساءً: du matin / du soir.',canDo:'أقرأ الساعة وأتحدث عن روتيني اليومي',dialogue:[['Sara','Quelle heure est-il ?','كم الساعة؟'],['Ahmed','Il est huit heures et demie.','الساعة الثامنة والنصف.'],['Sara','À quelle heure commence le cours ?','متى تبدأ الحصة؟'],['Ahmed','Le cours commence à neuf heures.','تبدأ الحصة في التاسعة.']]})
 
 );
 
 /* ===== الدروس 11 - 20 ===== */
 window.LESSONS_FR_A1.push(
 
-L(11, 'الملابس والمظهر', [
-  ['Chemise', 'قميص'], ['T-shirt', 'قميص قصير'], ['Pantalon', 'بنطال'], ['Chaussures', 'حذاء'],
-  ['Robe', 'فستان'], ['Veste', 'سترة'], ['Chapeau', 'قبعة'], ['Porter', 'يرتدي']
-], [
-  ['أرتدي قميصاً أبيض.', 'Je porte une chemise blanche.'],
-  ['هي ترتدي فستاناً جميلاً.', 'Elle porte une belle robe.'],
-  ['حذائي جديد.', 'Mes chaussures sont neuves.'],
-  ['أحتاج إلى سترة في الشتاء.', 'J’ai besoin d’une veste en hiver.']
-], [
-  ['What does Chaussures mean?', ['حذاء', 'قميص', 'قبعة'], 'حذاء', 'Chaussures تعني أحذية.'],
-  ['Elle ___ une robe rouge.', ['porte', 'portes', 'porter'], 'porte', 'مع elle نستخدم porte.'],
-  ['Mes ___ sont noires.', ['chaussures', 'chemise', 'chapeau'], 'chaussures', 'نستخدم sont مع الجمع.'],
-  ['What do you wear in winter?', ['Une veste', 'Un maillot', 'Des sandales'], 'Une veste', 'السترة مناسبة للشتاء.']
-]),
+L(11,'الملابس والمظهر',
+[['Chemise','قميص'],['T-shirt','قميص قصير'],['Pantalon','بنطال'],['Chaussures','حذاء'],['Robe','فستان'],['Veste','سترة'],['Chapeau','قبعة'],['Porter','يرتدي']],
+[['أرتدي قميصاً أبيض.','Je porte une chemise blanche.'],['هي ترتدي فستاناً جميلاً.','Elle porte une belle robe.'],['حذائي جديد.','Mes chaussures sont neuves.'],['أحتاج إلى سترة في الشتاء.','J’ai besoin d’une veste en hiver.']],
+[['What does Chaussures mean?',['حذاء','قميص','قبعة'],'حذاء','Chaussures تعني أحذية.'],['Elle ___ une robe rouge.',['porte','portes','porter'],'porte','مع elle نستخدم porte.'],['Mes ___ sont noires.',['chaussures','chemise','chapeau'],'chaussures','نستخدم sont مع الجمع.'],['What do you wear in winter?',['Une veste','Un maillot','Des sandales'],'Une veste','السترة مناسبة للشتاء.']],
+{grammarPoint:'porter مقابل mettre',grammarNote:'Porter (يرتدي) = حالة مستمرة: «Je porte une chemise» (أرتدي قميصاً الآن). Mettre (يلبس) = حدث لحظي: «Je mets une chemise» (ألبس قميصاً الآن).',canDo:'أَصِف ملابسي وما يرتديه الآخرون',dialogue:[['Sara','Tu portes une très belle robe !','ترتدين فستاناً جميلاً جداً!'],['Ahmed','Merci ! C’est ma robe préférée.','شكراً! إنه فستاني المفضل.'],['Sara','Et tes chaussures ? Elles sont neuves ?','وأحذيتك؟ هل هي جديدة؟'],['Ahmed','Oui, je les ai achetées hier.','نعم، اشتريتها أمس.']]}),
 
-L(12, 'أجزاء الجسم والصحة', [
-  ['Tête', 'رأس'], ['Visage', 'وجه'], ['Œil', 'عين'], ['Oreille', 'أذن'], ['Nez', 'أنف'],
-  ['Bouche', 'فم'], ['Main', 'يد'], ['Pied', 'قدم'], ['Corps', 'جسم'], ['Ventre', 'بطن']
-], [
-  ['لدي عينان وأذنان.', 'J’ai deux yeux et deux oreilles.'],
-  ['رأسي يؤلمني.', 'J’ai mal à la tête.'],
-  ['أغسل يدي قبل الطعام.', 'Je me lave les mains avant de manger.'],
-  ['فمي صغير.', 'Ma bouche est petite.']
-], [
-  ['We see with our ___.', ['yeux', 'oreilles', 'mains'], 'yeux', 'نرى بأعيننا.'],
-  ['I hear with my ___.', ['oreilles', 'nez', 'pieds'], 'oreilles', 'نسمع بالأذنين.'],
-  ['Mon ventre ___.', ['fait mal', 'fais mal', 'font mal'], 'fait mal', 'Ventre مفرد فنستخدم fait mal.'],
-  ['What does Main mean?', ['يد', 'قدم', 'وجه'], 'يد', 'Main تعني يد.']
-]),
+L(12,'أجزاء الجسم والصحة',
+[['Tête','رأس'],['Visage','وجه'],['Œil','عين'],['Oreille','أذن'],['Nez','أنف'],['Bouche','فم'],['Main','يد'],['Pied','قدم'],['Corps','جسم'],['Ventre','بطن']],
+[['لدي عينان وأذنان.','J’ai deux yeux et deux oreilles.'],['رأسي يؤلمني.','J’ai mal à la tête.'],['أغسل يدي قبل الطعام.','Je me lave les mains avant de manger.'],['فمي صغير.','Ma bouche est petite.']],
+[['We see with our ___.',['yeux','oreilles','mains'],'yeux','نرى بأعيننا.'],['I hear with my ___.',['oreilles','nez','pieds'],'oreilles','نسمع بالأذنين.'],['Mon ventre ___.',['fait mal','fais mal','font mal'],'fait mal','Ventre مفرد فنستخدم fait mal.'],['What does Main mean?',['يد','قدم','وجه'],'يد','Main تعني يد.']],
+{grammarPoint:'avoir mal à (يؤلم)',grammarNote:'للتعبير عن الألم: avoir mal à + عضو الجسم. «J’ai mal à la tête» (رأسي يؤلمني). «J’ai mal au ventre» (بطني يؤلمني). لاحظ: à + le = au، à + les = aux.',canDo:'أَصِف أجزاء جسمي وأعبّر عن الألم',dialogue:[['Sara','Tu vas bien ?','هل أنت بخير؟'],['Ahmed','Non, j’ai mal à la tête.','لا، رأسي يؤلمني.'],['Sara','Tu as pris un médicament ?','هل تناولت دواءً؟'],['Ahmed','Pas encore. Je vais me reposer.','ليس بعد. سأرتاح.']]}),
 
-L(13, 'الحيوانات والطبيعة', [
-  ['Chat', 'قطة'], ['Chien', 'كلب'], ['Oiseau', 'طائر'], ['Poisson', 'سمكة'], ['Cheval', 'حصان'],
-  ['Éléphant', 'فيل'], ['Lion', 'أسد'], ['Lapin', 'أرنب'], ['Animal', 'حيوان'], ['Forêt', 'غابة']
-], [
-  ['لدي قطة صغيرة.', 'J’ai un petit chat.'],
-  ['الأسد حيوان قوي.', 'Le lion est un animal fort.'],
-  ['الطيور تطير في السماء.', 'Les oiseaux volent dans le ciel.'],
-  ['الفيل كبير جداً.', 'L’éléphant est très grand.']
-], [
-  ['Which animal can fly?', ['Oiseau', 'Poisson', 'Chat'], 'Oiseau', 'الطائر يطير.'],
-  ['L’éléphant est ___.', ['grand', 'petit', 'minuscule'], 'grand', 'الفيل حيوان كبير.'],
-  ['Un poisson vit dans ___.', ['l’eau', 'les arbres', 'les maisons'], 'l’eau', 'السمكة تعيش في الماء.'],
-  ['What does Forêt mean?', ['غابة', 'بحر', 'مدينة'], 'غابة', 'Forêt تعني غابة.']
-]),
+L(13,'الحيوانات والطبيعة',
+[['Chat','قطة'],['Chien','كلب'],['Oiseau','طائر'],['Poisson','سمكة'],['Cheval','حصان'],['Éléphant','فيل'],['Lion','أسد'],['Lapin','أرنب'],['Animal','حيوان'],['Forêt','غابة']],
+[['لدي قطة صغيرة.','J’ai un petit chat.'],['الأسد حيوان قوي.','Le lion est un animal fort.'],['الطيور تطير في السماء.','Les oiseaux volent dans le ciel.'],['الفيل كبير جداً.','L’éléphant est très grand.']],
+[['Which animal can fly?',['Oiseau','Poisson','Chat'],'Oiseau','الطائر يطير.'],['L’éléphant est ___.',['grand','petit','minuscule'],'grand','الفيل حيوان كبير.'],['Un poisson vit dans ___.',['l’eau','les arbres','les maisons'],'l’eau','السمكة تعيش في الماء.'],['What does Forêt mean?',['غابة','بحر','مدينة'],'غابة','Forêt تعني غابة.']],
+{grammarPoint:'جمع الكلمات (جمع شاذ)',grammarNote:'بعض الكلمات لها جمع شاذ: œil → yeux (عين → عيون), animal → animaux (حيوان → حيوانات), cheval → chevaux (حصان → خيول). القاعدة: نضيف s، لكن -al تصبح -aux.',canDo:'أَذكر أسماء الحيوانات وأَصِفها',dialogue:[['Sara','Tu as un animal à la maison ?','هل لديك حيوان في المنزل؟'],['Ahmed','Oui, j’ai un petit chat.','نعم، لدي قطة صغيرة.'],['Sara','Moi, j’ai un chien. Il est très fidèle.','أنا، لدي كلب. هو وفي جداً.'],['Ahmed','Les animaux sont adorables !','الحيوانات لطيفة جداً!']]}),
 
-L(14, 'المنزل والغرف', [
-  ['Maison', 'منزل'], ['Chez-soi', 'بيت'], ['Cuisine', 'مطبخ'], ['Chambre', 'غرفة نوم'],
-  ['Salle de bain', 'حمام'], ['Salon', 'غرفة معيشة'], ['Jardin', 'حديقة'], ['Porte', 'باب'],
-  ['Fenêtre', 'نافذة'], ['Toit', 'سقف']
-], [
-  ['منزلي كبير.', 'Ma maison est grande.'],
-  ['أمي في المطبخ.', 'Ma mère est dans la cuisine.'],
-  ['أنام في غرفة النوم.', 'Je dors dans la chambre.'],
-  ['لدينا حديقة جميلة.', 'Nous avons un beau jardin.']
-], [
-  ['Where do you sleep?', ['Dans la chambre', 'Dans la cuisine', 'Dans le jardin'], 'Dans la chambre', 'ننام في غرفة النوم.'],
-  ['Ma mère est ___ la cuisine.', ['dans', 'sur', 'sous'], 'dans', 'dans للتعبير عن داخل مكان.'],
-  ['What does Fenêtre mean?', ['نافذة', 'باب', 'سقف'], 'نافذة', 'Fenêtre تعني نافذة.'],
-  ['We cook food in the ___.', ['cuisine', 'chambre', 'salle de bain'], 'cuisine', 'نطبخ في المطبخ.']
-]),
+L(14,'المنزل والغرف',
+[['Maison','منزل'],['Chez-soi','بيت'],['Cuisine','مطبخ'],['Chambre','غرفة نوم'],['Salle de bain','حمام'],['Salon','غرفة معيشة'],['Jardin','حديقة'],['Porte','باب'],['Fenêtre','نافذة'],['Toit','سقف']],
+[['منزلي كبير.','Ma maison est grande.'],['أمي في المطبخ.','Ma mère est dans la cuisine.'],['أنام في غرفة النوم.','Je dors dans la chambre.'],['لدينا حديقة جميلة.','Nous avons un beau jardin.']],
+[['Where do you sleep?',['Dans la chambre','Dans la cuisine','Dans le jardin'],'Dans la chambre','ننام في غرفة النوم.'],['Ma mère est ___ la cuisine.',['dans','sur','sous'],'dans','dans للتعبير عن داخل مكان.'],['What does Fenêtre mean?',['نافذة','باب','سقف'],'نافذة','Fenêtre تعني نافذة.'],['We cook food in the ___.',['cuisine','chambre','salle de bain'],'cuisine','نطبخ في المطبخ.']],
+{grammarPoint:'حروف الجر المكانية: dans, sur, sous',grammarNote:'dans = في/داخل (dans la cuisine), sur = على (sur la table), sous = تحت (sous la chaise), devant = أمام, derrière = خلف. هذه أهم 6 حروف للمكان.',canDo:'أَصِف منزلي وغرفه وأماكن الأشياء',dialogue:[['Sara','Ta maison est grande ?','هل منزلك كبير؟'],['Ahmed','Oui, elle a trois chambres.','نعم، فيه ثلاث غرف نوم.'],['Sara','Il y a un jardin ?','هل هناك حديقة؟'],['Ahmed','Oui, un beau jardin derrière la maison.','نعم، حديقة جميلة خلف المنزل.']]}),
 
-L(15, 'الأثاث والأشياء المنزلية', [
-  ['Table', 'طاولة'], ['Chaise', 'كرسي'], ['Lit', 'سرير'], ['Canapé', 'أريكة'], ['Bureau', 'مكتب'],
-  ['Lampe', 'مصباح'], ['Miroir', 'مرآة'], ['Armoire', 'خزانة'], ['Tapis', 'سجادة'], ['Réfrigérateur', 'ثلاجة']
-], [
-  ['الكتاب على الطاولة.', 'Le livre est sur la table.'],
-  ['أجلس على الكرسي.', 'Je m’assois sur la chaise.'],
-  ['الثلاجة في المطبخ.', 'Le réfrigérateur est dans la cuisine.'],
-  ['هناك مصباح بجانب السرير.', 'Il y a une lampe à côté du lit.']
-], [
-  ['We sit on a ___.', ['chaise', 'lampe', 'miroir'], 'chaise', 'نجلس على الكرسي.'],
-  ['The food is in the ___.', ['réfrigérateur', 'lit', 'tapis'], 'réfrigérateur', 'نحفظ الطعام في الثلاجة.'],
-  ['The book is ___ the table.', ['sur', 'dans', 'sous'], 'sur', 'Sur تعني على.'],
-  ['What does Miroir mean?', ['مرآة', 'مصباح', 'خزانة'], 'مرآة', 'Miroir تعني مرآة.']
-]),
+L(15,'الأثاث والأشياء المنزلية',
+[['Table','طاولة'],['Chaise','كرسي'],['Lit','سرير'],['Canapé','أريكة'],['Bureau','مكتب'],['Lampe','مصباح'],['Miroir','مرآة'],['Armoire','خزانة'],['Tapis','سجادة'],['Réfrigérateur','ثلاجة']],
+[['الكتاب على الطاولة.','Le livre est sur la table.'],['أجلس على الكرسي.','Je m’assois sur la chaise.'],['الثلاجة في المطبخ.','Le réfrigérateur est dans la cuisine.'],['هناك مصباح بجانب السرير.','Il y a une lampe à côté du lit.']],
+[['We sit on a ___.',['chaise','lampe','miroir'],'chaise','نجلس على الكرسي.'],['The food is in the ___.',['réfrigérateur','lit','tapis'],'réfrigérateur','نحفظ الطعام في الثلاجة.'],['The book is ___ the table.',['sur','dans','sous'],'sur','Sur تعني على.'],['What does Miroir mean?',['مرآة','مصباح','خزانة'],'مرآة','Miroir تعني مرآة.']],
+{grammarPoint:'il y a (يوجد)',grammarNote:'il y a = يوجد (للمفرد والجمع). «Il y a un livre sur la table» (هناك كتاب). «Il y a des livres» (هناك كتب). النفي: «Il n’y a pas de livre» (لا يوجد كتاب).',canDo:'أَصِف أثاث منزلي وأماكن الأشياء',dialogue:[['Sara','Où est mon livre ?','أين كتابي؟'],['Ahmed','Il est sur la table.','إنه على الطاولة.'],['Sara','Et mon téléphone ?','وهاتفي؟'],['Ahmed','Il y a un téléphone sur le canapé.','هناك هاتف على الأريكة.']]}),
 
-L(16, 'الأماكن في المدينة', [
-  ['Ville', 'مدينة'], ['Rue', 'شارع'], ['Hôpital', 'مستشفى'], ['École', 'مدرسة'],
-  ['Banque', 'بنك'], ['Marché', 'سوق'], ['Restaurant', 'مطعم'], ['Parc', 'حديقة عامة'],
-  ['Mosquée', 'مسجد'], ['Pharmacie', 'صيدلية']
-], [
-  ['المستشفى قريب من منزلي.', 'L’hôpital est près de ma maison.'],
-  ['أذهب إلى السوق كل أسبوع.', 'Je vais au marché chaque semaine.'],
-  ['المسجد بجانب المدرسة.', 'La mosquée est à côté de l’école.'],
-  ['نحن نأكل في المطعم.', 'Nous mangeons au restaurant.']
-], [
-  ['Where can you buy medicine?', ['Pharmacie', 'École', 'Parc'], 'Pharmacie', 'Pharmacie تعني صيدلية.'],
-  ['We study at a ___.', ['école', 'banque', 'restaurant'], 'école', 'ندرس في المدرسة.'],
-  ['Le parc est ___ ma maison.', ['près de', 'mange', 'boit'], 'près de', 'Près de تعني قريب من.'],
-  ['What does Hôpital mean?', ['مستشفى', 'سوق', 'مطعم'], 'مستشفى', 'Hôpital تعني مستشفى.']
-]),
+L(16,'الأماكن في المدينة',
+[['Ville','مدينة'],['Rue','شارع'],['Hôpital','مستشفى'],['École','مدرسة'],['Banque','بنك'],['Marché','سوق'],['Restaurant','مطعم'],['Parc','حديقة عامة'],['Mosquée','مسجد'],['Pharmacie','صيدلية']],
+[['المستشفى قريب من منزلي.','L’hôpital est près de ma maison.'],['أذهب إلى السوق كل أسبوع.','Je vais au marché chaque semaine.'],['المسجد بجانب المدرسة.','La mosquée est à côté de l’école.'],['نحن نأكل في المطعم.','Nous mangeons au restaurant.']],
+[['Where can you buy medicine?',['Pharmacie','École','Parc'],'Pharmacie','Pharmacie تعني صيدلية.'],['We study at a ___.',['école','banque','restaurant'],'école','ندرس في المدرسة.'],['Le parc est ___ ma maison.',['près de','mange','boit'],'près de','Près de تعني قريب من.'],['What does Hôpital mean?',['مستشفى','سوق','مطعم'],'مستشفى','Hôpital تعني مستشفى.']],
+{grammarPoint:'aller à + مكان (يذهب إلى)',grammarNote:'aller à + مكان: Je vais à l’école (أذهب إلى المدرسة). Je vais au marché (au = à + le). Je vais aux toilettes (aux = à + les). للقريب/البعيد: près de (قريب من), loin de (بعيد عن), à côté de (بجانب).',canDo:'أَسأل عن الأماكن في المدينة وأَستخدمها',dialogue:[['Sara','Excusez-moi, où est la pharmacie ?','عذراً، أين الصيدلية؟'],['Ahmed','Elle est à côté de la banque.','إنها بجانب البنك.'],['Sara','C’est loin d’ici ?','هل هي بعيدة من هنا؟'],['Ahmed','Non, c’est près. Cinq minutes à pied.','لا، إنها قريبة. خمس دقائق سيراً.']]}),
 
-L(17, 'وسائل النقل والسفر', [
-  ['Voiture', 'سيارة'], ['Bus', 'حافلة'], ['Train', 'قطار'], ['Avion', 'طائرة'],
-  ['Taxi', 'سيارة أجرة'], ['Vélo', 'دراجة'], ['Aéroport', 'مطار'], ['Gare', 'محطة'],
-  ['Billet', 'تذكرة'], ['Voyager', 'يسافر']
-], [
-  ['أسافر بالطائرة.', 'Je voyage en avion.'],
-  ['أذهب إلى العمل بالحافلة.', 'Je vais au travail en bus.'],
-  ['أحتاج إلى تذكرة قطار.', 'J’ai besoin d’un billet de train.'],
-  ['المطار بعيد عن المدينة.', 'L’aéroport est loin de la ville.']
-], [
-  ['I travel ___ airplane.', ['en', 'à', 'sur'], 'en', 'نستخدم en مع وسيلة النقل.'],
-  ['Where do airplanes arrive?', ['Aéroport', 'École', 'Hôpital'], 'Aéroport', 'Aéroport تعني مطار.'],
-  ['I need a ___ to travel by train.', ['billet', 'fenêtre', 'chaise'], 'billet', 'Billet تعني تذكرة.'],
-  ['What does Vélo mean?', ['دراجة', 'قطار', 'سيارة'], 'دراجة', 'Vélo تعني دراجة.']
-]),
+L(17,'وسائل النقل والسفر',
+[['Voiture','سيارة'],['Bus','حافلة'],['Train','قطار'],['Avion','طائرة'],['Taxi','سيارة أجرة'],['Vélo','دراجة'],['Aéroport','مطار'],['Gare','محطة'],['Billet','تذكرة'],['Voyager','يسافر']],
+[['أسافر بالطائرة.','Je voyage en avion.'],['أذهب إلى العمل بالحافلة.','Je vais au travail en bus.'],['أحتاج إلى تذكرة قطار.','J’ai besoin d’un billet de train.'],['المطار بعيد عن المدينة.','L’aéroport est loin de la ville.']],
+[['I travel ___ airplane.',['en','à','sur'],'en','نستخدم en مع وسيلة النقل.'],['Where do airplanes arrive?',['Aéroport','École','Hôpital'],'Aéroport','Aéroport تعني مطار.'],['I need a ___ to travel by train.',['billet','fenêtre','chaise'],'billet','Billet تعني تذكرة.'],['What does Vélo mean?',['دراجة','قطار','سيارة'],'دراجة','Vélo تعني دراجة.']],
+{grammarPoint:'وسائل النقل: en مقابل à',grammarNote:'وسائل النقل: en voiture, en bus, en train, en avion, en vélo. لكن: à pied (سيراً - استثناء). مع وسيلة محددة: dans le train (داخل القطار المحدد).',canDo:'أَتَحدث عن وسائل النقل وكيف أتنقل',dialogue:[['Sara','Comment tu vas au travail ?','كيف تذهب إلى العمل؟'],['Ahmed','Je vais au travail en bus.','أذهب إلى العمل بالحافلة.'],['Sara','Et toi, tu prends le train ?','وأنتِ، هل تأخذين القطار؟'],['Ahmed','Non, je vais à pied. C’est près.','لا، أذهب سيراً. إنه قريب.']]}),
 
-L(18, 'المهن والعمل', [
-  ['Médecin', 'طبيب'], ['Professeur', 'معلم'], ['Ingénieur', 'مهندس'], ['Chauffeur', 'سائق'],
-  ['Infirmier', 'ممرض'], ['Fermier', 'مزارع'], ['Policier', 'شرطي'], ['Cuisinier', 'طاهٍ'],
-  ['Métier', 'وظيفة'], ['Travail', 'عمل']
-], [
-  ['أبي مهندس.', 'Mon père est ingénieur.'],
-  ['أمي معلمة.', 'Ma mère est professeur.'],
-  ['الطبيب يعمل في المستشفى.', 'Le médecin travaille à l’hôpital.'],
-  ['أخي سائق.', 'Mon frère est chauffeur.']
-], [
-  ['A person who teaches is a ___.', ['professeur', 'médecin', 'chauffeur'], 'professeur', 'Professeur تعني معلم.'],
-  ['A doctor works in a ___.', ['hôpital', 'école', 'banque'], 'hôpital', 'الطبيب يعمل في المستشفى.'],
-  ['Mon père ___ ingénieur.', ['est', 'sont', 'es'], 'est', 'نستخدم est مع المفرد الغائب.'],
-  ['What does Fermier mean?', ['مزارع', 'شرطي', 'طاهٍ'], 'مزارع', 'Fermier تعني مزارع.']
-]),
+L(18,'المهن والعمل',
+[['Médecin','طبيب'],['Professeur','معلم'],['Ingénieur','مهندس'],['Chauffeur','سائق'],['Infirmier','ممرض'],['Fermier','مزارع'],['Policier','شرطي'],['Cuisinier','طاهٍ'],['Métier','وظيفة'],['Travail','عمل']],
+[['أبي مهندس.','Mon père est ingénieur.'],['أمي معلمة.','Ma mère est professeur.'],['الطبيب يعمل في المستشفى.','Le médecin travaille à l’hôpital.'],['أخي سائق.','Mon frère est chauffeur.']],
+[['A person who teaches is a ___.',['professeur','médecin','chauffeur'],'professeur','Professeur تعني معلم.'],['A doctor works in a ___.',['hôpital','école','banque'],'hôpital','الطبيب يعمل في المستشفى.'],['Mon père ___ ingénieur.',['est','sont','es'],'est','نستخدم est مع المفرد الغائب.'],['What does Fermier mean?',['مزارع','شرطي','طاهٍ'],'مزارع','Fermier تعني مزارع.']],
+{grammarPoint:'المهن بدون أداة',grammarNote:'في الفرنسية، المهنة تأتي بدون أداة: «Il est médecin» (هو طبيب) - لا نقول «Il est un médecin». لكن مع الصفة: «C’est un bon médecin».',canDo:'أَتَحدث عن مهنة عائلتي ومهنتي المستقبلية',dialogue:[['Sara','Quel est le métier de ton père ?','ما هي مهنة أبيك؟'],['Ahmed','Il est ingénieur. Et ta mère ?','هو مهندس. وأمك؟'],['Sara','Elle est médecin à l’hôpital.','هي طبيبة في المستشفى.'],['Ahmed','Ce sont de beaux métiers !','إنها مهن جميلة!']]}),
 
-L(19, 'الأفعال اليومية والروتين', [
-  ['Se réveiller', 'يستيقظ'], ['Se lever', 'ينهض'], ['Se laver', 'يغسل'], ['Manger', 'يأكل'],
-  ['Boire', 'يشرب'], ['Aller', 'يذهب'], ['Étudier', 'يدرس'], ['Travailler', 'يعمل'],
-  ['Rentrer', 'يعود'], ['Dormir', 'ينام']
-], [
-  ['أستيقظ في السادسة صباحاً.', 'Je me réveille à six heures du matin.'],
-  ['أغسل وجهي كل صباح.', 'Je me lave le visage chaque matin.'],
-  ['أذهب إلى العمل في الثامنة.', 'Je vais au travail à huit heures.'],
-  ['أعود إلى المنزل مساءً.', 'Je rentre à la maison le soir.']
-], [
-  ['I ___ up at seven.', ['me réveille', 'se réveille', 'te réveilles'], 'me réveille', 'مع Je نستخدم me réveille.'],
-  ['Il ___ à l’école chaque jour.', ['va', 'vais', 'vas'], 'va', 'مع il نستخدم va.'],
-  ['What does Dormir mean?', ['ينام', 'يأكل', 'يستيقظ'], 'ينام', 'Dormir تعني ينام.'],
-  ['Je ___ de l’eau chaque matin.', ['bois', 'boit', 'boire'], 'bois', 'مع Je نستخدم bois.']
-]),
+L(19,'الأفعال اليومية والروتين',
+[['Se réveiller','يستيقظ'],['Se lever','ينهض'],['Se laver','يغسل'],['Manger','يأكل'],['Boire','يشرب'],['Aller','يذهب'],['Étudier','يدرس'],['Travailler','يعمل'],['Rentrer','يعود'],['Dormir','ينام']],
+[['أستيقظ في السادسة صباحاً.','Je me réveille à six heures du matin.'],['أغسل وجهي كل صباح.','Je me lave le visage chaque matin.'],['أذهب إلى العمل في الثامنة.','Je vais au travail à huit heures.'],['أعود إلى المنزل مساءً.','Je rentre à la maison le soir.']],
+[['I ___ up at seven.',['me réveille','se réveille','te réveilles'],'me réveille','مع Je نستخدم me réveille.'],['Il ___ à l’école chaque jour.',['va','vais','vas'],'va','مع il نستخدم va.'],['What does Dormir mean?',['ينام','يأكل','يستيقظ'],'ينام','Dormir تعني ينام.'],['Je ___ de l’eau chaque matin.',['bois','boit','boire'],'bois','مع Je نستخدم bois.']],
+{grammarPoint:'الأفعال الانعكاسية',grammarNote:'الفعل الانعكاسي يحتاج ضميراً قبل الفعل: Je me lave (أغتسل), Tu te laves, Il se lave, Nous nous lavons, Vous vous lavez, Ils se lavent. الضمير يتبع الفاعل: me, te, se, nous, vous, se.',canDo:'أَتَحدث عن روتيني اليومي كاملاً',dialogue:[['Sara','À quelle heure tu te réveilles ?','في أي ساعة تستيقظ؟'],['Ahmed','Je me réveille à six heures.','أستيقظ في السادسة.'],['Sara','Et après ?','وماذا بعد؟'],['Ahmed','Je me lave, puis je prends le petit-déjeuner.','أغتسل، ثم أتناول الإفطار.']]}),
 
-L(20, 'المضارع البسيط والعادات', [
-  ['Toujours', 'دائماً'], ['Souvent', 'غالباً'], ['Parfois', 'أحياناً'], ['Jamais', 'أبداً'],
-  ['Chaque jour', 'كل يوم'], ['Chaque semaine', 'كل أسبوع'], ['Habitude', 'عادة'],
-  ['Aimer', 'يحب'], ['Jouer', 'يلعب'], ['Lire', 'يقرأ']
-], [
-  ['أقرأ كل يوم.', 'Je lis chaque jour.'],
-  ['هي تشرب القهوة صباحاً.', 'Elle boit du café le matin.'],
-  ['نحن نلعب كرة القدم يوم الجمعة.', 'Nous jouons au football le vendredi.'],
-  ['هو لا يعمل يوم الأحد.', 'Il ne travaille pas le dimanche.']
-], [
-  ['Elle ___ anglais chaque jour.', ['étudie', 'étudies', 'étudier'], 'étudie', 'مع elle نستخدم étudie.'],
-  ['Je ___ au football le vendredi.', ['joue', 'joues', 'jouer'], 'joue', 'مع Je نستخدم joue.'],
-  ['Jamais means:', ['أبداً', 'دائماً', 'غالباً'], 'أبداً', 'Jamais تعني أبداً.'],
-  ['Il ne ___ pas de café.', ['boit', 'bois', 'boire'], 'boit', 'بعد ne … pas نستخدم boit مع il.']
-])
+L(20,'المضارع البسيط والعادات',
+[['Toujours','دائماً'],['Souvent','غالباً'],['Parfois','أحياناً'],['Jamais','أبداً'],['Chaque jour','كل يوم'],['Chaque semaine','كل أسبوع'],['Habitude','عادة'],['Aimer','يحب'],['Jouer','يلعب'],['Lire','يقرأ']],
+[['أقرأ كل يوم.','Je lis chaque jour.'],['هي تشرب القهوة صباحاً.','Elle boit du café le matin.'],['نحن نلعب كرة القدم يوم الجمعة.','Nous jouons au football le vendredi.'],['هو لا يعمل يوم الأحد.','Il ne travaille pas le dimanche.']],
+[['Elle ___ anglais chaque jour.',['étudie','étudies','étudier'],'étudie','مع elle نستخدم étudie.'],['Je ___ au football le vendredi.',['joue','joues','jouer'],'joue','مع Je نستخدم joue.'],['Jamais means:',['أبداً','دائماً','غالباً'],'أبداً','Jamais تعني أبداً.'],['Il ne ___ pas de café.',['boit','bois','boire'],'boit','بعد ne…pas نستخدم boit مع il.']],
+{grammarPoint:'ظروف التكرار',grammarNote:'ظروف التكرار توضع بعد الفعل المصرف: «Je lis toujours» (أقرأ دائماً). «Il ne travaille jamais» (لا يعمل أبداً). الترتيب: sujet + verbe + adverbe.',canDo:'أَتَحدث عن عاداتي وما أفعله كل يوم',dialogue:[['Sara','Tu lis souvent ?','هل تقرأ غالباً؟'],['Ahmed','Oui, je lis toujours avant de dormir.','نعم، أقرأ دائماً قبل النوم.'],['Sara','Moi, je ne lis jamais le soir.','أنا، لا أقرأ أبداً في المساء.'],['Ahmed','C’est dommage !','هذا مؤسف!']]})
 
 );
 
 /* ===== الدروس 21 - 30 ===== */
 window.LESSONS_FR_A1.push(
 
-L(21, 'تكوين الأسئلة الأساسية', [
-  ['Quoi', 'ماذا / ما'], ['Où', 'أين'], ['Qui', 'من'], ['Quand', 'متى'], ['Pourquoi', 'لماذا'],
-  ['Comment', 'كيف'], ['Quel', 'أي'], ['Question', 'سؤال'], ['Réponse', 'إجابة'], ['Demander', 'يسأل']
-], [
-  ['ما اسمك؟', 'Quel est ton nom ?'],
-  ['أين تعيش؟', 'Où habites-tu ?'],
-  ['من هذا الرجل؟', 'Qui est cet homme ?'],
-  ['كيف حالك اليوم؟', 'Comment vas-tu aujourd’hui ?'],
-  ['متى تبدأ المدرسة؟', 'Quand commence l’école ?']
-], [
-  ['___ est ton nom ?', ['Quel', 'Où', 'Qui'], 'Quel', 'Quel للسؤال عن الاسم.'],
-  ['___ habites-tu ?', ['Où', 'Quand', 'Pourquoi'], 'Où', 'Où للسؤال عن المكان.'],
-  ['___ est ton frère ?', ['Qui', 'Comment', 'Quoi'], 'Qui', 'Qui للسؤال عن الأشخاص.'],
-  ['___ es-tu en retard ?', ['Pourquoi', 'Où', 'Qui'], 'Pourquoi', 'Pourquoi للسؤال عن السبب.']
-]),
+L(21,'تكوين الأسئلة الأساسية',
+[['Quoi','ماذا'],['Où','أين'],['Qui','من'],['Quand','متى'],['Pourquoi','لماذا'],['Comment','كيف'],['Quel','أي'],['Question','سؤال'],['Réponse','إجابة'],['Demander','يسأل']],
+[['ما اسمك؟','Quel est ton nom ?'],['أين تعيش؟','Où habites-tu ?'],['من هذا الرجل؟','Qui est cet homme ?'],['كيف حالك اليوم؟','Comment vas-tu aujourd’hui ?'],['متى تبدأ المدرسة؟','Quand commence l’école ?']],
+[['___ est ton nom ?',['Quel','Où','Qui'],'Quel','Quel للسؤال عن الاسم.'],['___ habites-tu ?',['Où','Quand','Pourquoi'],'Où','Où للسؤال عن المكان.'],['___ est ton frère ?',['Qui','Comment','Quoi'],'Qui','Qui للسؤال عن الأشخاص.'],['___ es-tu en retard ?',['Pourquoi','Où','Qui'],'Pourquoi','Pourquoi للسؤال عن السبب.']],
+{grammarPoint:'أدوات الاستفهام',grammarNote:'أدوات الاستفهام: Qui (من), Que/Quoi (ماذا), Où (أين), Quand (متى), Pourquoi (لماذا), Comment (كيف), Combien (كم), Quel/Quelle (أي). كل أداة لسؤال محدد.',canDo:'أَطرح أسئلة أساسية وأَفهم الإجابات',dialogue:[['Sara','Quel est ton nom ?','ما اسمك؟'],['Ahmed','Je m’appelle Ahmed.','اسمي أحمد.'],['Sara','Où habites-tu ?','أين تسكن؟'],['Ahmed','J’habite à Khartoum.','أسكن في الخرطوم.']]}),
 
-L(22, 'النفي في اللغة الفرنسية', [
-  ['Ne…pas', 'لا'], ['Non', 'لا'], ['Ne…jamais', 'أبداً'], ['Ne…rien', 'لا شيء'],
-  ['Ne…personne', 'لا أحد'], ['Ne…pas encore', 'ليس بعد'], ['Impossible', 'مستحيل'],
-  ['Ne…plus', 'لم يعد'], ['Ne…ni…ni', 'لا … ولا'], ['Aucun', 'لا أحد / لا']
-], [
-  ['أنا لا أحب القهوة.', 'Je n’aime pas le café.'],
-  ['هي لا تعمل يوم الجمعة.', 'Elle ne travaille pas le vendredi.'],
-  ['نحن لا نعيش في لندن.', 'Nous n’habitons pas à Londres.'],
-  ['هو لا يستطيع السباحة.', 'Il ne peut pas nager.'],
-  ['ليس لدي سيارة.', 'Je n’ai pas de voiture.']
-], [
-  ['Je ___ aime pas le thé.', ['n’', 'ne', 'pas'], 'n’', 'نفي: ne…pas حول الفعل.'],
-  ['Elle ne parle ___ français.', ['pas', 'non', 'rien'], 'pas', 'pas بعد الفعل.'],
-  ['Il ne ___ pas de football.', ['joue', 'joues', 'jouer'], 'joue', 'بعد ne…pas نستخدم joue.'],
-  ['Impossible means:', ['مستحيل', 'ممكن', 'ساهل'], 'مستحيل', 'Impossible تعني مستحيل.']
-]),
+L(22,'النفي في اللغة الفرنسية',
+[['Ne…pas','لا'],['Non','لا'],['Ne…jamais','أبداً'],['Ne…rien','لا شيء'],['Ne…personne','لا أحد'],['Ne…pas encore','ليس بعد'],['Impossible','مستحيل'],['Ne…plus','لم يعد'],['Ne…ni…ni','لا … ولا'],['Aucun','لا أحد / لا']],
+[['أنا لا أحب القهوة.','Je n’aime pas le café.'],['هي لا تعمل يوم الجمعة.','Elle ne travaille pas le vendredi.'],['نحن لا نعيش في لندن.','Nous n’habitons pas à Londres.'],['هو لا يستطيع السباحة.','Il ne peut pas nager.'],['ليس لدي سيارة.','Je n’ai pas de voiture.']],
+[['Je ___ aime pas le thé.',['n’','ne','pas'],'n’','النفي: ne…pas حول الفعل.'],['Elle ne parle ___ français.',['pas','non','rien'],'pas','pas بعد الفعل.'],['Il ne ___ pas de football.',['joue','joues','jouer'],'joue','بعد ne…pas نستخدم joue.'],['Impossible means:',['مستحيل','ممكن','ساهل'],'مستحيل','Impossible تعني مستحيل.']],
+{grammarPoint:'النفي: ne…pas',grammarNote:'النفي: sujet + ne + verbe + pas. «Je ne parle pas». قبل حرف متحرك ne ← n’: «Je n’aime pas». نفي آخر: ne…jamais (أبداً), ne…rien (لا شيء), ne…personne (لا أحد).',canDo:'أَنفي الجمل وأَستخدم أنواع النفي المختلفة',dialogue:[['Sara','Tu aimes le café ?','هل تحب القهوة؟'],['Ahmed','Non, je n’aime pas le café.','لا، لا أحب القهوة.'],['Sara','Tu bois du thé alors ?','هل تشرب الشاي إذن؟'],['Ahmed','Oui, j’en bois chaque matin.','نعم، أشربه كل صباح.']]}),
 
-L(23, 'الملكية والعلاقات', [
-  ['Mon', 'لي'], ['Ton', 'لك'], ['Son', 'له / لها'], ['Notre', 'لنا'],
-  ['Votre', 'لكم'], ['Leur', 'لهم'], ['Le mien', 'ملكي'], ['Le tien', 'ملكك'],
-  ['Famille', 'عائلة'], ['Appartenir', 'ينتمي']
-], [
-  ['هذا كتابي.', 'C’est mon livre.'],
-  ['هذه سيارتها.', 'C’est sa voiture.'],
-  ['منزله كبير.', 'Sa maison est grande.'],
-  ['هذه مدرستنا.', 'C’est notre école.'],
-  ['هذا القلم ملكي.', 'Ce stylo est le mien.']
-], [
-  ['C’est ___ maison.', ['ma', 'mon', 'mes'], 'ma', 'ma قبل الاسم المؤنث المفرد.'],
-  ['Ahmed aime ___ mère.', ['sa', 'son', 'ses'], 'sa', 'sa mère = أمه.'],
-  ['C’est ___ salle de classe.', ['notre', 'nous', 'nos'], 'notre', 'Notre تعني خاصتنا.'],
-  ['Le mien means:', ['ملكي', 'ملكك', 'ملكهم'], 'ملكي', 'Le mien ضمير ملكية للمذكر.']
-]),
+L(23,'الملكية والعلاقات',
+[['Mon','لي'],['Ton','لك'],['Son','له / لها'],['Notre','لنا'],['Votre','لكم'],['Leur','لهم'],['Le mien','ملكي'],['Le tien','ملكك'],['Famille','عائلة'],['Appartenir','ينتمي']],
+[['هذا كتابي.','C’est mon livre.'],['هذه سيارتها.','C’est sa voiture.'],['منزله كبير.','Sa maison est grande.'],['هذه مدرستنا.','C’est notre école.'],['هذا القلم ملكي.','Ce stylo est le mien.']],
+[['C’est ___ maison.',['ma','mon','mes'],'ma','ma قبل المؤنث المفرد.'],['Ahmed aime ___ mère.',['sa','son','ses'],'sa','sa mère = أمه.'],['C’est ___ salle de classe.',['notre','nous','nos'],'notre','Notre تعني خاصتنا.'],['Le mien means:',['ملكي','ملكك','ملكهم'],'ملكي','Le mien ضمير ملكية للمذكر.']],
+{grammarPoint:'صفات الملكية',grammarNote:'صفات الملكية تتبع جنس الشيء المملوك لا جنس المالك: mon livre (كتابي - مذكر), ma voiture (سيارتي - مؤنث), mes amis (أصدقائي - جمع). «son» تُستخدم له ولها معاً!',canDo:'أَتَحدث عن أشيائي وعلاقاتي بالآخرين',dialogue:[['Sara','C’est ton sac ?','هل هذه حقيبتك؟'],['Ahmed','Non, c’est son sac à elle.','لا، إنها حقيبتها هي.'],['Sara','Et ce stylo ?','وهذا القلم؟'],['Ahmed','C’est le mien.','إنه لي.']]}),
 
-L(24, 'أسماء الإشارة والمكان', [
-  ['Ce', 'هذا (مذكر)'], ['Cette', 'هذه (مؤنث)'], ['Ces', 'هؤلاء'],
-  ['Celui-là', 'ذلك'], ['Ici', 'هنا'], ['Là-bas', 'هناك'],
-  ['Près', 'قريب'], ['Loin', 'بعيد'], ['À côté de', 'بجانب'], ['Entre', 'بين']
-], [
-  ['هذا كتابي.', 'Ceci est mon livre.'],
-  ['تلك سيارة جميلة.', 'Cette voiture est belle.'],
-  ['هؤلاء أصدقائي.', 'Ce sont mes amis.'],
-  ['المدرسة بجانب المسجد.', 'L’école est à côté de la mosquée.'],
-  ['المتجر بين البنك والمستشفى.', 'Le magasin est entre la banque et l’hôpital.']
-], [
-  ['___ est mon stylo ici.', ['Ce', 'Ces', 'Cette'], 'Ce', 'Ce للمفرد المذكر.'],
-  ['___ sont mes amis.', ['Ce', 'Cette', 'Ces'], 'Ce', 'Ce sont للمقدمات.'],
-  ['La banque est ___ l’hôpital et l’école.', ['entre', 'sous', 'derrière'], 'entre', 'Entre تعني بين شيئين.'],
-  ['Loin means:', ['بعيد', 'قريب', 'هنا'], 'بعيد', 'Loin تعني بعيد.']
-]),
+L(24,'أسماء الإشارة والمكان',
+[['Ce','هذا (مذكر)'],['Cette','هذه (مؤنث)'],['Ces','هؤلاء'],['Celui-là','ذلك'],['Ici','هنا'],['Là-bas','هناك'],['Près','قريب'],['Loin','بعيد'],['À côté de','بجانب'],['Entre','بين']],
+[['هذا كتابي.','Ceci est mon livre.'],['تلك سيارة جميلة.','Cette voiture est belle.'],['هؤلاء أصدقائي.','Ce sont mes amis.'],['المدرسة بجانب المسجد.','L’école est à côté de la mosquée.'],['المتجر بين البنك والمستشفى.','Le magasin est entre la banque et l’hôpital.']],
+[['___ est mon stylo ici.',['Ce','Ces','Cette'],'Ce','Ce للمفرد المذكر.'],['___ sont mes amis.',['Ce','Cette','Ces'],'Ce','Ce sont للمقدمات.'],['La banque est ___ l’hôpital et l’école.',['entre','sous','derrière'],'entre','Entre تعني بين شيئين.'],['Loin means:',['بعيد','قريب','هنا'],'بعيد','Loin تعني بعيد.']],
+{grammarPoint:'أسماء الإشارة',grammarNote:'أسماء الإشارة: ce (مذكر: ce livre), cette (مؤنث: cette maison), ces (جمع: ces amis). للتأكيد: -ci (قريب: ce livre-ci) أو -là (بعيد: ce livre-là).',canDo:'أَستخدم أسماء الإشارة لتحديد الأشياء والأماكن',dialogue:[['Sara','Ce livre est à toi ?','هل هذا الكتاب لك؟'],['Ahmed','Non, celui-là est à moi.','لا، ذاك لي.'],['Sara','Et cette chaise ?','وهذا الكرسي؟'],['Ahmed','Elle est à côté de la table.','إنه بجانب الطاولة.']]}),
 
-L(25, 'حروف الجر الأساسية', [
-  ['Dans', 'في / داخل'], ['Sur', 'على'], ['À', 'عند / في'], ['Sous', 'تحت'],
-  ['Derrière', 'خلف'], ['Devant', 'أمام'], ['Entre', 'بين'], ['À côté de', 'بجانب'],
-  ['Au-dessus de', 'فوق'], ['À l’intérieur', 'بالداخل']
-], [
-  ['الكتاب في الحقيبة.', 'Le livre est dans le sac.'],
-  ['الهاتف على الطاولة.', 'Le téléphone est sur la table.'],
-  ['القطة تحت الكرسي.', 'Le chat est sous la chaise.'],
-  ['السيارة أمام المنزل.', 'La voiture est devant la maison.'],
-  ['أنا في المدرسة.', 'Je suis à l’école.']
-], [
-  ['Les clés sont ___ la table.', ['sur', 'sous', 'derrière'], 'sur', 'Sur تعني على.'],
-  ['Le chat est ___ la chaise.', ['sous', 'entre', 'au-dessus'], 'sous', 'Sous تعني تحت.'],
-  ['Je suis ___ l’école.', ['à', 'sur', 'sous'], 'à', 'À تستخدم في تعبيرات مثل à l’école.'],
-  ['La voiture est ___ la maison.', ['devant', 'dans', 'sous'], 'devant', 'Devant تعني أمام.']
-]),
+L(25,'حروف الجر الأساسية',
+[['Dans','في / داخل'],['Sur','على'],['À','عند / في'],['Sous','تحت'],['Derrière','خلف'],['Devant','أمام'],['Entre','بين'],['À côté de','بجانب'],['Au-dessus de','فوق'],['À l’intérieur','بالداخل']],
+[['الكتاب في الحقيبة.','Le livre est dans le sac.'],['الهاتف على الطاولة.','Le téléphone est sur la table.'],['القطة تحت الكرسي.','Le chat est sous la chaise.'],['السيارة أمام المنزل.','La voiture est devant la maison.'],['أنا في المدرسة.','Je suis à l’école.']],
+[['Les clés sont ___ la table.',['sur','sous','derrière'],'sur','Sur تعني على.'],['Le chat est ___ la chaise.',['sous','entre','au-dessus'],'sous','Sous تعني تحت.'],['Je suis ___ l’école.',['à','sur','sous'],'à','À تستخدم في تعبيرات مثل à l’école.'],['La voiture est ___ la maison.',['devant','dans','sous'],'devant','Devant تعني أمام.']],
+{grammarPoint:'حروف الجر المكانية',grammarNote:'الفرق: dans = داخل (dans la boîte), sur = على سطح (sur la table), sous = تحت (sous le lit). للاتجاه: à droite (يمين), à gauche (يسار). للمكان المحدد: à + مكان (à l’école).',canDo:'أَستخدم حروف الجر لوصف مكان الأشياء بدقة',dialogue:[['Sara','Où sont mes clés ?','أين مفاتيحي؟'],['Ahmed','Elles sont sur la table.','إنها على الطاولة.'],['Sara','Et mon sac ?','وحقيبتي؟'],['Ahmed','Ton sac est sous la chaise.','حقيبتك تحت الكرسي.']]}),
 
-L(26, 'الصفات ووصف الأشخاص', [
-  ['Grand', 'طويل'], ['Petit', 'قصير'], ['Jeune', 'شاب'], ['Vieux', 'كبير السن'],
-  ['Beau', 'جميل'], ['Amical', 'ودود'], ['Gentil', 'لطيف'], ['Drôle', 'مضحك'],
-  ['Intelligent', 'ذكي'], ['Fort', 'قوي']
-], [
-  ['أخي طويل.', 'Mon frère est grand.'],
-  ['صديقتي لطيفة.', 'Mon amie est gentille.'],
-  ['المعلم ذكي.', 'Le professeur est intelligent.'],
-  ['هذا الرجل ودود.', 'Cet homme est amical.'],
-  ['الطفل مضحك.', 'L’enfant est drôle.']
-], [
-  ['A person who helps others is ___.', ['gentil', 'en colère', 'paresseux'], 'gentil', 'Gentil تعني لطيف.'],
-  ['Mon frère est très ___.', ['grand', 'petit', 'vieux'], 'grand', 'Grand تعني طويل.'],
-  ['Intelligent means:', ['ذكي', 'حزين', 'غاضب'], 'ذكي', 'Intelligent تعني ذكي.'],
-  ['The opposite of vieux is:', ['jeune', 'fort', 'amical'], 'jeune', 'Jeune عكس vieux.']
-]),
+L(26,'الصفات ووصف الأشخاص',
+[['Grand','طويل'],['Petit','قصير'],['Jeune','شاب'],['Vieux','كبير السن'],['Beau','جميل'],['Amical','ودود'],['Gentil','لطيف'],['Drôle','مضحك'],['Intelligent','ذكي'],['Fort','قوي']],
+[['أخي طويل.','Mon frère est grand.'],['صديقتي لطيفة.','Mon amie est gentille.'],['المعلم ذكي.','Le professeur est intelligent.'],['هذا الرجل ودود.','Cet homme est amical.'],['الطفل مضحك.','L’enfant est drôle.']],
+[['A person who helps others is ___.',['gentil','en colère','paresseux'],'gentil','Gentil تعني لطيف.'],['Mon frère est très ___.',['grand','petit','vieux'],'grand','Grand تعني طويل.'],['Intelligent means:',['ذكي','حزين','غاضب'],'ذكي','Intelligent تعني ذكي.'],['The opposite of vieux is:',['jeune','fort','amical'],'jeune','Jeune عكس vieux.']],
+{grammarPoint:'الصفات: الجنس والعدد',grammarNote:'الصفة تتبع الاسم في الجنس والعدد: grand/grande/grands/grandes. استثناء: beau → belle, vieux → vieille, gentil → gentille.',canDo:'أَصِف الأشخاص (شكلهم وشخصيتهم)',dialogue:[['Sara','Comment est ton frère ?','كيف هو أخوك؟'],['Ahmed','Il est grand et intelligent.','هو طويل وذكي.'],['Sara','Et il est gentil ?','وهل هو لطيف؟'],['Ahmed','Oui, très gentil et drôle !','نعم، لطيف جداً ومضحك!']]}),
 
-L(27, 'الطقس والفصول', [
-  ['Temps', 'طقس'], ['Ensoleillé', 'مشمس'], ['Pluvieux', 'ممطر'], ['Nuageux', 'غائم'],
-  ['Venteux', 'عاصف'], ['Chaud', 'حار'], ['Froid', 'بارد'], ['Printemps', 'الربيع'],
-  ['Été', 'الصيف'], ['Hiver', 'الشتاء'], ['Automne', 'الخريف']
-], [
-  ['الطقس مشمس اليوم.', 'Il fait beau aujourd’hui.'],
-  ['الجو بارد في الشتاء.', 'Il fait froid en hiver.'],
-  ['أحب فصل الصيف.', 'J’aime l’été.'],
-  ['إنها تمطر الآن.', 'Il pleut maintenant.'],
-  ['السماء غائمة.', 'Le ciel est nuageux.']
-], [
-  ['Il fait ___ aujourd’hui. Prends un parapluie.', ['mauvais', 'beau', 'chaud'], 'mauvais', 'Mauvais temps = طقس سيئ.'],
-  ['Hiver means:', ['الشتاء', 'الصيف', 'الربيع'], 'الشتاء', 'Hiver تعني الشتاء.'],
-  ['The opposite of chaud is:', ['froid', 'tiède', 'doux'], 'froid', 'Froid عكس chaud.'],
-  ['Le ciel est plein de nuages. Il est ___.', ['nuageux', 'venteux', 'chaud'], 'nuageux', 'Nuageux تعني غائم.']
-]),
+L(27,'الطقس والفصول',
+[['Temps','طقس'],['Ensoleillé','مشمس'],['Pluvieux','ممطر'],['Nuageux','غائم'],['Venteux','عاصف'],['Chaud','حار'],['Froid','بارد'],['Printemps','الربيع'],['Été','الصيف'],['Hiver','الشتاء'],['Automne','الخريف']],
+[['الطقس مشمس اليوم.','Il fait beau aujourd’hui.'],['الجو بارد في الشتاء.','Il fait froid en hiver.'],['أحب فصل الصيف.','J’aime l’été.'],['إنها تمطر الآن.','Il pleut maintenant.'],['السماء غائمة.','Le ciel est nuageux.']],
+[['Il fait ___ aujourd’hui. Prends un parapluie.',['mauvais','beau','chaud'],'mauvais','Mauvais temps = طقس سيئ.'],['Hiver means:',['الشتاء','الصيف','الربيع'],'الشتاء','Hiver تعني الشتاء.'],['The opposite of chaud is:',['froid','tiède','doux'],'froid','Froid عكس chaud.'],['Le ciel est plein de nuages. Il est ___.',['nuageux','venteux','chaud'],'nuageux','Nuageux تعني غائم.']],
+{grammarPoint:'il fait + طقس',grammarNote:'للتعبير عن الطقس نستخدم il fait: il fait beau (جميل), il fait froid (بارد), il fait chaud (حار). للمطر: il pleut. للثلج: il neige. للرياح: il y a du vent.',canDo:'أَتَحدث عن الطقس والفصول',dialogue:[['Sara','Quel temps fait-il aujourd’hui ?','كيف الطقس اليوم؟'],['Ahmed','Il fait beau et chaud.','الجو جميل وحار.'],['Sara','Parfait pour sortir !','مثالي للخروج!'],['Ahmed','Oui, allons au parc !','نعم، لنذهب إلى الحديقة!']]}),
 
-L(28, 'في المطعم وطلب الطعام', [
-  ['Menu', 'قائمة الطعام'], ['Serveur', 'نادل'], ['Serveuse', 'نادلة'], ['Commander', 'يطلب'],
-  ['Addition', 'فاتورة'], ['Table', 'طاولة'], ['Délicieux', 'لذيذ'], ['Affamé', 'جائع'],
-  ['Assoiffé', 'عطشان'], ['Eau', 'ماء'], ['S’il vous plaît', 'من فضلك']
-], [
-  ['أريد قائمة الطعام من فضلك.', 'Je voudrais le menu, s’il vous plaît.'],
-  ['هل يمكنني طلب الطعام؟', 'Puis-je commander ?'],
-  ['هذا الطعام لذيذ جداً.', 'Ce plat est très délicieux.'],
-  ['أريد الفاتورة من فضلك.', 'Je voudrais l’addition, s’il vous plaît.'],
-  ['أنا عطشان، أريد ماءً.', 'Je suis assoiffé. Je voudrais de l’eau.']
-], [
-  ['Je suis très ___. J’ai besoin de nourriture.', ['affamé', 'assoiffé', 'fatigué'], 'affamé', 'Affamé تعني جائع.'],
-  ['Puis-je ___ une pizza ?', ['commander', 'commandes', 'commande'], 'commander', 'بعد puis-je نستخدم المصدر.'],
-  ['Le ___ apporte la nourriture.', ['serveur', 'médecin', 'chauffeur'], 'serveur', 'Serveur هو النادل.'],
-  ['Je voudrais l’___, s’il vous plaît.', ['addition', 'fenêtre', 'crayon'], 'addition', 'Addition تعني الفاتورة.']
-]),
+L(28,'في المطعم وطلب الطعام',
+[['Menu','قائمة الطعام'],['Serveur','نادل'],['Serveuse','نادلة'],['Commander','يطلب'],['Addition','فاتورة'],['Table','طاولة'],['Délicieux','لذيذ'],['Affamé','جائع'],['Assoiffé','عطشان'],['Eau','ماء'],['S’il vous plaît','من فضلك']],
+[['أريد قائمة الطعام من فضلك.','Je voudrais le menu, s’il vous plaît.'],['هل يمكنني طلب الطعام؟','Puis-je commander ?'],['هذا الطعام لذيذ جداً.','Ce plat est très délicieux.'],['أريد الفاتورة من فضلك.','Je voudrais l’addition, s’il vous plaît.'],['أنا عطشان، أريد ماءً.','Je suis assoiffé. Je voudrais de l’eau.']],
+[['Je suis très ___. J’ai besoin de nourriture.',['affamé','assoiffé','fatigué'],'affamé','Affamé تعني جائع.'],['Puis-je ___ une pizza ?',['commander','commandes','commande'],'commander','بعد puis-je نستخدم المصدر.'],['Le ___ apporte la nourriture.',['serveur','médecin','chauffeur'],'serveur','Serveur هو النادل.'],['Je voudrais l’___, s’il vous plaît.',['addition','fenêtre','crayon'],'addition','Addition تعني الفاتورة.']],
+{grammarPoint:'الطلب المهذب: je voudrais',grammarNote:'Je voudrais (أود) أكثر تهذيباً من Je veux (أريد). في المطعم: «Je voudrais le menu», «Je voudrais commander», «L’addition, s’il vous plaît».',canDo:'أَطلب الطعام بلطف في المطعم',dialogue:[['Serveur','Bonjour, vous avez choisi ?','صباح الخير، اخترتم؟'],['Sara','Oui, je voudrais un steak frites.','نعم، أريد ستيك بالبطاطس.'],['Serveur','Et comme boisson ?','وما هو المشروب؟'],['Sara','De l’eau, s’il vous plaît.','ماء، من فضلك.']]}),
 
-L(29, 'التسوق والمال والأسعار', [
-  ['Magasin', 'متجر'], ['Marché', 'سوق'], ['Acheter', 'يشتري'], ['Vendre', 'يبيع'],
-  ['Prix', 'سعر'], ['Bon marché', 'رخيص'], ['Cher', 'غالي'], ['Argent', 'مال'],
-  ['Espèces', 'نقد'], ['Monnaie', 'الباقي'], ['Combien', 'بكم']
-], [
-  ['كم سعر هذا القميص؟', 'Combien coûte cette chemise ?'],
-  ['أريد شراء حذاء جديد.', 'Je veux acheter de nouvelles chaussures.'],
-  ['هذا الهاتف غالي جداً.', 'Ce téléphone est très cher.'],
-  ['هل تقبل الدفع نقداً؟', 'Acceptez-vous les espèces ?'],
-  ['هذا المتجر يبيع الملابس.', 'Ce magasin vend des vêtements.']
-], [
-  ['Combien means:', ['بكم', 'أين', 'متى'], 'بكم', 'Combien للسؤال عن السعر.'],
-  ['Je veux ___ un nouveau téléphone.', ['acheter', 'achètes', 'achète'], 'acheter', 'بعد vouloir نستخدم المصدر.'],
-  ['The opposite of cher is:', ['bon marché', 'grand', 'fort'], 'bon marché', 'Bon marché تعني رخيص.'],
-  ['Acceptez-vous les ___ ?', ['espèces', 'temps', 'maison'], 'espèces', 'Espèces تعني الدفع النقدي.']
-]),
+L(29,'التسوق والمال والأسعار',
+[['Magasin','متجر'],['Marché','سوق'],['Acheter','يشتري'],['Vendre','يبيع'],['Prix','سعر'],['Bon marché','رخيص'],['Cher','غالي'],['Argent','مال'],['Espèces','نقد'],['Monnaie','الباقي'],['Combien','بكم']],
+[['كم سعر هذا القميص؟','Combien coûte cette chemise ?'],['أريد شراء حذاء جديد.','Je veux acheter de nouvelles chaussures.'],['هذا الهاتف غالي جداً.','Ce téléphone est très cher.'],['هل تقبل الدفع نقداً؟','Acceptez-vous les espèces ?'],['هذا المتجر يبيع الملابس.','Ce magasin vend des vêtements.']],
+[['Combien means:',['بكم','أين','متى'],'بكم','Combien للسؤال عن السعر.'],['Je veux ___ un nouveau téléphone.',['acheter','achètes','achète'],'acheter','بعد vouloir نستخدم المصدر.'],['The opposite of cher is:',['bon marché','grand','fort'],'bon marché','Bon marché تعني رخيص.'],['Acceptez-vous les ___ ?',['espèces','temps','maison'],'espèces','Espèces تعني الدفع النقدي.']],
+{grammarPoint:'السؤال عن السعر',grammarNote:'«Combien ça coûte ?» (كم السعر؟) أو «Combien coûte + اسم؟». للإجابة: «Ça coûte 10 euros». للرخص: «C’est bon marché». للغالي: «C’est cher».',canDo:'أَتسوق وأَسأل عن الأسعار وأَدفع',dialogue:[['Sara','Combien coûte cette robe ?','كم سعر هذا الفستان؟'],['Ahmed','Elle coûte 50 euros.','سعره 50 يورو.'],['Sara','C’est trop cher pour moi.','إنه غالٍ جداً بالنسبة لي.'],['Ahmed','Regardez, il y a une réduction.','انظري، هناك خصم.']]}),
 
-L(30, 'الساعة والمواعيد والحياة اليومية', [
-  ['Montre', 'ساعة يد'], ['Horloge', 'ساعة حائط'], ['Heure', 'وقت'], ['Tôt', 'مبكراً'],
-  ['Tard', 'متأخراً'], ['Rendez-vous', 'موعد'], ['Aujourd’hui', 'اليوم'], ['Demain', 'غداً'],
-  ['Hier', 'أمس'], ['Minute', 'دقيقة'], ['Week-end', 'عطلة نهاية الأسبوع']
-], [
-  ['لدي موعد في الساعة العاشرة.', 'J’ai un rendez-vous à dix heures.'],
-  ['أنا متأخر خمس دقائق.', 'Je suis en retard de cinq minutes.'],
-  ['سأراك غداً.', 'Je te verrai demain.'],
-  ['أذهب إلى العمل مبكراً.', 'Je vais au travail tôt.'],
-  ['أمس ذهبت إلى السوق.', 'Hier, je suis allé au marché.']
-], [
-  ['La réunion commence ___ huit heures.', ['à', 'sur', 'sous'], 'à', 'نستخدم à مع الساعة المحددة.'],
-  ['Demain means:', ['غداً', 'أمس', 'اليوم'], 'غداً', 'Demain تعني غداً.'],
-  ['Je suis cinq minutes ___.', ['en retard', 'tôt', 'affamé'], 'en retard', 'En retard تعني متأخر.'],
-  ['Week-end means:', ['عطلة نهاية الأسبوع', 'بداية الأسبوع', 'منتصف اليوم'], 'عطلة نهاية الأسبوع', 'Week-end تعني عطلة نهاية الأسبوع.']
-])
+L(30,'الساعة والمواعيد والحياة اليومية',
+[['Montre','ساعة يد'],['Horloge','ساعة حائط'],['Heure','وقت'],['Tôt','مبكراً'],['Tard','متأخراً'],['Rendez-vous','موعد'],['Aujourd’hui','اليوم'],['Demain','غداً'],['Hier','أمس'],['Minute','دقيقة'],['Week-end','عطلة نهاية الأسبوع']],
+[['لدي موعد في الساعة العاشرة.','J’ai un rendez-vous à dix heures.'],['أنا متأخر خمس دقائق.','Je suis en retard de cinq minutes.'],['سأراك غداً.','Je te verrai demain.'],['أذهب إلى العمل مبكراً.','Je vais au travail tôt.'],['أمس ذهبت إلى السوق.','Hier, je suis allé au marché.']],
+[['La réunion commence ___ huit heures.',['à','sur','sous'],'à','نستخدم à مع الساعة المحددة.'],['Demain means:',['غداً','أمس','اليوم'],'غداً','Demain تعني غداً.'],['Je suis cinq minutes ___.',['en retard','tôt','affamé'],'en retard','En retard تعني متأخر.'],['Week-end means:',['عطلة نهاية الأسبوع','بداية الأسبوع','منتصف اليوم'],'عطلة نهاية الأسبوع','Week-end تعني عطلة نهاية الأسبوع.']],
+{grammarPoint:'الساعة والمواعيد',grammarNote:'Il est + العدد + heures. للنصف: et demie (3h30). للربع: et quart (3h15). للنقص: moins le quart (4h45). الساعة المحددة: à + heure. «Je suis en retard» (متأخر), «Je suis à l’heure» (في الموعد).',canDo:'أَقرأ الساعة وأَتَحدث عن مواعيدي',dialogue:[['Sara','Quelle heure est-il ?','كم الساعة؟'],['Ahmed','Il est dix heures et quart.','الساعة العاشرة والربع.'],['Sara','À quelle heure est le rendez-vous ?','متى الموعد؟'],['Ahmed','À dix heures et demie.','في العاشرة والنصف.']]})
 
 );
 
 /* ===== الدروس 31 - 40 ===== */
 window.LESSONS_FR_A1.push(
 
-L(31, 'المضارع المستمر', [
-  ['Maintenant', 'الآن'], ['En ce moment', 'في هذه اللحظة'], ['Lire', 'يقرأ'],
-  ['Écrire', 'يكتب'], ['Écouter', 'يستمع'], ['Parler', 'يتحدث'],
-  ['Regarder', 'يشاهد'], ['Jouer', 'يلعب'], ['Étudier', 'يدرس'], ['Travailler', 'يعمل']
-], [
-  ['أنا أقرأ الآن.', 'Je suis en train de lire.'],
-  ['هي تشاهد التلفاز.', 'Elle regarde la télé.'],
-  ['هم يلعبون كرة القدم.', 'Ils jouent au football.'],
-  ['نحن ندرس الإنجليزية حالياً.', 'Nous étudions l’anglais en ce moment.'],
-  ['ماذا تفعل الآن؟', 'Qu’est-ce que tu fais maintenant ?']
-], [
-  ['Elle ___ maintenant.', ['regarde', 'regardait', 'regardera'], 'regarde', 'الآن = مضارع.'],
-  ['Ils ___ en train de jouer.', ['sont', 'est', 'sommes'], 'sont', 'ils + sont.'],
-  ['Je suis en train de ___ (étudier).', ['étudier', 'étudie', 'étudié'], 'étudier', 'en train de + infinitif.'],
-  ['Présent progressif décrit :', ['حدث الآن', 'عادة', 'حدث ماضٍ'], 'حدث الآن', 'المضارع المستمر يصف حدثاً يقع الآن.']
-]),
+L(31,'المضارع المستمر',
+[['Maintenant','الآن'],['En ce moment','في هذه اللحظة'],['Lire','يقرأ'],['Écrire','يكتب'],['Écouter','يستمع'],['Parler','يتحدث'],['Regarder','يشاهد'],['Jouer','يلعب'],['Étudier','يدرس'],['Travailler','يعمل']],
+[['أنا أقرأ الآن.','Je suis en train de lire.'],['هي تشاهد التلفاز.','Elle regarde la télé.'],['هم يلعبون كرة القدم.','Ils jouent au football.'],['نحن ندرس الإنجليزية حالياً.','Nous étudions l’anglais en ce moment.'],['ماذا تفعل الآن؟','Qu’est-ce que tu fais maintenant ?']],
+[['Elle ___ maintenant.',['regarde','regardait','regardera'],'regarde','الآن = مضارع.'],['Ils ___ en train de jouer.',['sont','est','sommes'],'sont','ils + sont.'],['Je suis en train de ___ (étudier).',['étudier','étudie','étudié'],'étudier','en train de + infinitif.'],['Présent progressif décrit :',['حدث الآن','عادة','حدث ماضٍ'],'حدث الآن','المضارع المستمر يصف حدثاً يقع الآن.']],
+{grammarPoint:'المضارع المستمر: être en train de',grammarNote:'للتعبير عن الحدث الجاري الآن: être en train de + infinitif. «Je suis en train de lire». ملاحظة: الفرنسية تفضّل المضارع البسيط للحدث الآني: «Je lis» تعني «أقرأ الآن» أيضاً.',canDo:'أَصِف ما يحدث الآن بلحظته',dialogue:[['Sara','Qu’est-ce que tu fais ?','ماذا تفعل؟'],['Ahmed','Je suis en train de lire un livre.','أنا أقرأ كتاباً.'],['Sara','Et ta sœur ?','وأختك؟'],['Ahmed','Elle regarde la télé.','هي تشاهد التلفاز.']]}),
 
-L(32, 'القدرة can / can’t', [
-  ['Pouvoir', 'يستطيع'], ['Ne pas pouvoir', 'لا يستطيع'], ['Nager', 'يسبح'], ['Conduire', 'يقود'],
-  ['Cuisiner', 'يطبخ'], ['Parler', 'يتحدث'], ['Comprendre', 'يفهم'], ['Jouer', 'يلعب'],
-  ['Aider', 'يساعد'], ['Capacité', 'قدرة']
-], [
-  ['أستطيع السباحة.', 'Je peux nager.'],
-  ['لا أستطيع الطهي.', 'Je ne peux pas cuisiner.'],
-  ['هل تستطيع التحدث بالفرنسية؟', 'Peux-tu parler français ?'],
-  ['هي تستطيع القيادة.', 'Elle peut conduire.'],
-  ['هل يمكنك مساعدتي؟', 'Peux-tu m’aider ?']
-], [
-  ['Je ___ nager.', ['peux', 'peut', 'pouvons'], 'peux', 'مع Je نستخدم peux.'],
-  ['Elle ___ parler français.', ['peut', 'peux', 'pouvons'], 'peut', 'مع elle نستخدم peut.'],
-  ['Peux-tu…? asks about:', ['القدرة', 'الوقت', 'المكان'], 'القدرة', 'Peux-tu للسؤال عن القدرة.'],
-  ['After "pouvoir" we use:', ['المصدر', 'المضارع', 'الماضي'], 'المصدر', 'pouvoir + infinitif.']
-]),
+L(32,'القدرة pouvoir / savoir',
+[['Pouvoir','يستطيع'],['Ne pas pouvoir','لا يستطيع'],['Nager','يسبح'],['Conduire','يقود'],['Cuisiner','يطبخ'],['Parler','يتحدث'],['Comprendre','يفهم'],['Jouer','يلعب'],['Aider','يساعد'],['Capacité','قدرة']],
+[['أستطيع السباحة.','Je peux nager.'],['لا أستطيع الطهي.','Je ne peux pas cuisiner.'],['هل تستطيع التحدث بالفرنسية؟','Peux-tu parler français ?'],['هي تستطيع القيادة.','Elle peut conduire.'],['هل يمكنك مساعدتي؟','Peux-tu m’aider ?']],
+[['Je ___ nager.',['peux','peut','pouvons'],'peux','مع Je نستخدم peux.'],['Elle ___ parler français.',['peut','peux','pouvons'],'peut','مع elle نستخدم peut.'],['Peux-tu…? asks about:',['القدرة','الوقت','المكان'],'القدرة','Peux-tu للسؤال عن القدرة.'],['After "pouvoir" we use:',['المصدر','المضارع','الماضي'],'المصدر','pouvoir + infinitif.']],
+{grammarPoint:'pouvoir مقابل savoir',grammarNote:'Pouvoir = يستطيع/يمكن (إمكانية): «Je peux nager» (أستطيع - عندي القدرة). Savoir = يعرف كيف (مهارة مكتسبة): «Je sais nager» (أعرف السباحة - تعلمتها).',canDo:'أَتحدث عن قدراتي وطلباتي المهذبة',dialogue:[['Sara','Tu sais cuisiner ?','هل تعرف الطبخ؟'],['Ahmed','Oui, je sais cuisiner le couscous.','نعم، أعرف طبخ الكسكس.'],['Sara','Tu peux m’apprendre ?','هل يمكنك أن تعلمني؟'],['Ahmed','Bien sûr !','بالطبع!']]}),
 
-L(33, 'الماضي البسيط: was / were', [
-  ['Étais', 'كنت'], ['Était', 'كان'], ['Étions', 'كنا'], ['Étiez', 'كنتم'],
-  ['Étaient', 'كانوا'], ['Hier', 'أمس'], ['Hier soir', 'الليلة الماضية'], ['Il y a', 'منذ'],
-  ['Né', 'مولود'], ['Fatigué', 'متعب'], ['Content', 'سعيد'], ['Triste', 'حزين']
-], [
-  ['كنت في المنزل أمس.', 'J’étais à la maison hier.'],
-  ['كان الجو بارداً.', 'Il faisait froid.'],
-  ['كنا في المدرسة.', 'Nous étions à l’école.'],
-  ['كانوا متعبين.', 'Ils étaient fatigués.'],
-  ['أين كنت أمس؟', 'Où étais-tu hier ?']
-], [
-  ['Je ___ à la maison hier.', ['étais', 'était', 'étions'], 'étais', 'مع Je نستخدم étais.'],
-  ['Ils ___ contents.', ['étaient', 'était', 'étais'], 'étaient', 'مع ils نستخدم étaient.'],
-  ['Past of "je suis":', ['j’étais', 'j’ai été', 'je serai'], 'j’étais', 'Imparfait de être.'],
-  ['Past of "ils sont":', ['ils étaient', 'ils ont été', 'ils seront'], 'ils étaient', 'Imparfait de être.']
-]),
+L(33,'الماضي البسيط: was / were',
+[['Étais','كنت'],['Était','كان'],['Étions','كنا'],['Étiez','كنتم'],['Étaient','كانوا'],['Hier','أمس'],['Hier soir','الليلة الماضية'],['Il y a','منذ'],['Né','مولود'],['Fatigué','متعب'],['Content','سعيد'],['Triste','حزين']],
+[['كنت في المنزل أمس.','J’étais à la maison hier.'],['كان الجو بارداً.','Il faisait froid.'],['كنا في المدرسة.','Nous étions à l’école.'],['كانوا متعبين.','Ils étaient fatigués.'],['أين كنت أمس؟','Où étais-tu hier ?']],
+[['Je ___ à la maison hier.',['étais','était','étions'],'étais','مع Je نستخدم étais.'],['Ils ___ contents.',['étaient','était','étais'],'étaient','مع ils نستخدم étaient.'],['Past of "je suis":',['j’étais','j’ai été','je serai'],'j’étais','Imparfait de être.'],['Past of "ils sont":',['ils étaient','ils ont été','ils seront'],'ils étaient','Imparfait de être.']],
+{grammarPoint:'l’imparfait (الماضي الناقص)',grammarNote:'l’imparfait يصف حالة أو وصفاً في الماضي: «J’étais fatigué» (كنت متعباً). للتصريف: نحذف -ons من المضارع مع nous ونضيف: -ais, -ais, -ait, -ions, -iez, -aient. être شاذ: ét- + النهايات.',canDo:'أَتَحدث عن حالاتي في الماضي',dialogue:[['Sara','Où étais-tu hier ?','أين كنت أمس؟'],['Ahmed','J’étais à la maison.','كنت في المنزل.'],['Sara','Tu étais fatigué ?','هل كنت متعباً؟'],['Ahmed','Oui, j’étais très fatigué.','نعم، كنت متعباً جداً.']]}),
 
-L(34, 'الماضي البسيط: الأفعال المنتظمة', [
-  ['Joué', 'لعب'], ['Travaillé', 'عمل'], ['Étudié', 'درس'], ['Visité', 'زار'],
-  ['Regardé', 'شاهد'], ['Marché', 'مشى'], ['Parlé', 'تحدث'], ['Aimé', 'أحب'],
-  ['Voulu', 'أراد'], ['La semaine dernière', 'الأسبوع الماضي']
-], [
-  ['لعبت كرة القدم أمس.', 'J’ai joué au football hier.'],
-  ['زرت جدي الأسبوع الماضي.', 'J’ai visité mon grand-père la semaine dernière.'],
-  ['درست الإنجليزية أمس.', 'J’ai étudié l’anglais hier.'],
-  ['عملت في المكتب.', 'J’ai travaillé au bureau.'],
-  ['شاهدت فيلماً جيداً.', 'J’ai regardé un bon film.']
-], [
-  ['J’___ au football hier.', ['ai joué', 'joue', 'jouais'], 'ai joué', 'Passé composé: avoir + participe.'],
-  ['Elle ___ la télé hier soir.', ['a regardé', 'regarde', 'regardera'], 'a regardé', 'Passé composé.'],
-  ['Past of "jouer":', ['joué', 'jouer', 'jouais'], 'joué', 'Participe passé.'],
-  ['Past of "étudier":', ['étudié', 'étudier', 'étudiais'], 'étudié', 'Participe passé en -é.']
-]),
+L(34,'الماضي البسيط: الأفعال المنتظمة',
+[['Joué','لعب'],['Travaillé','عمل'],['Étudié','درس'],['Visité','زار'],['Regardé','شاهد'],['Marché','مشى'],['Parlé','تحدث'],['Aimé','أحب'],['Voulu','أراد'],['La semaine dernière','الأسبوع الماضي']],
+[['لعبت كرة القدم أمس.','J’ai joué au football hier.'],['زرت جدي الأسبوع الماضي.','J’ai visité mon grand-père la semaine dernière.'],['درست الإنجليزية أمس.','J’ai étudié l’anglais hier.'],['عملت في المكتب.','J’ai travaillé au bureau.'],['شاهدت فيلماً جيداً.','J’ai regardé un bon film.']],
+[['J’___ au football hier.',['ai joué','joue','jouais'],'ai joué','Passé composé: avoir + participe.'],['Elle ___ la télé hier soir.',['a regardé','regarde','regardera'],'a regardé','Passé composé.'],['Past of "jouer":',['joué','jouer','jouais'],'joué','Participe passé.'],['Past of "étudier":',['étudié','étudier','étudiais'],'étudié','Participe passé en -é.']],
+{grammarPoint:'passé composé مع avoir',grammarNote:'passé composé: avoir + participe passé. الأفعال المنتظمة (er) → participe passé = -é: jouer → joué, manger → mangé, travailler → travaillé. نستخدمه لحدث مكتمل في الماضي.',canDo:'أَتحدث عن أحداث ماضية مكتملة',dialogue:[['Sara','Qu’est-ce que tu as fait hier ?','ماذا فعلت أمس؟'],['Ahmed','J’ai joué au football.','لعبت كرة القدم.'],['Sara','Tu as aimé ?','هل أحببت؟'],['Ahmed','Oui, j’ai beaucoup aimé !','نعم، أحببت كثيراً!']]}),
 
-L(35, 'الماضي البسيط: الأفعال الشاذة', [
-  ['Allé', 'ذهب'], ['Venu', 'جاء'], ['Vu', 'رأى'], ['Mangé', 'أكل'], ['Bu', 'شرب'],
-  ['Pris', 'أخذ'], ['Fait', 'فعل'], ['Dit', 'قال'], ['Eu', 'حصل على'], ['Été', 'كان']
-], [
-  ['ذهبت إلى السوق.', 'Je suis allé au marché.'],
-  ['أكلت الطعام.', 'J’ai mangé la nourriture.'],
-  ['رأيت صديقي.', 'J’ai vu mon ami.'],
-  ['أخذت الحافلة.', 'J’ai pris le bus.'],
-  ['شربت الماء.', 'J’ai bu de l’eau.']
-], [
-  ['Je ___ à l’école.', ['suis allé', 'ai allé', 'allais'], 'suis allé', 'Aller يأخذ être في passé composé.'],
-  ['Elle ___ un livre.', ['a lu', 'lit', 'lisait'], 'a lu', 'Lire → lu.'],
-  ['Past of "aller":', ['allé', 'allais', 'va'], 'allé', 'Aller → allé.'],
-  ['Past of "manger":', ['mangé', 'mangeais', 'mange'], 'mangé', 'Manger → mangé.']
-]),
+L(35,'الماضي البسيط: الأفعال الشاذة',
+[['Allé','ذهب'],['Venu','جاء'],['Vu','رأى'],['Mangé','أكل'],['Bu','شرب'],['Pris','أخذ'],['Fait','فعل'],['Dit','قال'],['Eu','حصل على'],['Été','كان']],
+[['ذهبت إلى السوق.','Je suis allé au marché.'],['أكلت الطعام.','J’ai mangé la nourriture.'],['رأيت صديقي.','J’ai vu mon ami.'],['أخذت الحافلة.','J’ai pris le bus.'],['شربت الماء.','J’ai bu de l’eau.']],
+[['Je ___ à l’école.',['suis allé','ai allé','allais'],'suis allé','Aller يأخذ être في passé composé.'],['Elle ___ un livre.',['a lu','lit','lisait'],'a lu','Lire → lu.'],['Past of "aller":',['allé','allais','va'],'allé','Aller → allé.'],['Past of "manger":',['mangé','mangeais','mange'],'mangé','Manger → mangé.']],
+{grammarPoint:'passé composé مع être',grammarNote:'أفعال الحركة (aller, venir, arriver, partir, entrer, sortir, naître, mourir, rester, tomber) تأخذ être: «Je suis allé». الأفعال الانعكاسية أيضاً: «Je me suis levé».',canDo:'أَتحدث عن أحداث ماضية بأفعال شاذة',dialogue:[['Sara','Où es-tu allé hier ?','أين ذهبت أمس؟'],['Ahmed','Je suis allé au marché.','ذهبت إلى السوق.'],['Sara','Qu’est-ce que tu as acheté ?','وماذا اشتريت؟'],['Ahmed','J’ai acheté du pain et du fromage.','اشتريت خبزاً وجبناً.']]}),
 
-L(36, 'المستقبل مع going to', [
-  ['Aller', 'سوف'], ['Demain', 'غداً'], ['La semaine prochaine', 'الأسبوع القادم'],
-  ['L’année prochaine', 'السنة القادمة'], ['Bientôt', 'قريباً'], ['Plan', 'خطة'],
-  ['Voyager', 'يسافر'], ['Visiter', 'يزور'], ['Avenir', 'مستقبل'], ['Futur', 'مستقبل']
-], [
-  ['سأسافر غداً.', 'Je vais voyager demain.'],
-  ['هي ستدرس الليلة.', 'Elle va étudier ce soir.'],
-  ['نحن سنزور جدتي.', 'Nous allons visiter ma grand-mère.'],
-  ['هل ستأتي معنا؟', 'Vas-tu venir avec nous ?'],
-  ['سيمطر غداً.', 'Il va pleuvoir demain.']
-], [
-  ['Je ___ voyager.', ['vais', 'va', 'vas'], 'vais', 'aller + infinitif للمستقبل.'],
-  ['Elle ___ étudier.', ['va', 'vas', 'allons'], 'va', 'elle + va.'],
-  ['"aller + infinitif" exprime :', ['خطة مستقبلية', 'حدث ماضٍ', 'عادة'], 'خطة مستقبلية', 'المستقبل القريب.'],
-  ['Après "aller" on utilise :', ['المصدر', 'المضارع', 'الماضي'], 'المصدر', 'aller + infinitif.']
-]),
+L(36,'المستقبل مع going to',
+[['Aller','سوف'],['Demain','غداً'],['La semaine prochaine','الأسبوع القادم'],['L’année prochaine','السنة القادمة'],['Bientôt','قريباً'],['Plan','خطة'],['Voyager','يسافر'],['Visiter','يزور'],['Avenir','مستقبل'],['Futur','مستقبل']],
+[['سأسافر غداً.','Je vais voyager demain.'],['هي ستدرس الليلة.','Elle va étudier ce soir.'],['نحن سنزور جدتي.','Nous allons visiter ma grand-mère.'],['هل ستأتي معنا؟','Vas-tu venir avec nous ?'],['سيمطر غداً.','Il va pleuvoir demain.']],
+[['Je ___ voyager.',['vais','va','vas'],'vais','aller + infinitif للمستقبل.'],['Elle ___ étudier.',['va','vas','allons'],'va','elle + va.'],['"aller + infinitif" exprime :',['خطة مستقبلية','حدث ماضٍ','عادة'],'خطة مستقبلية','المستقبل القريب.'],['Après "aller" on utilise :',['المصدر','المضارع','الماضي'],'المصدر','aller + infinitif.']],
+{grammarPoint:'futur proche (المستقبل القريب)',grammarNote:'aller في المضارع + infinitif: «Je vais voyager» (سأسافر). هذا المستقبل القريب، للخطط المؤكدة. مقابل futur simple (المستقبل البعيد): «Je voyagerai» - أكثر رسمية.',canDo:'أَتحدث عن خططي المستقبلية القريبة',dialogue:[['Sara','Qu’est-ce que tu vas faire demain ?','ماذا ستفعل غداً؟'],['Ahmed','Je vais étudier le français.','سأدرس الفرنسية.'],['Sara','Tu vas sortir ce soir ?','هل ستخرج الليلة؟'],['Ahmed','Non, je vais rester à la maison.','لا، سأبقى في المنزل.']]}),
 
-L(37, 'There is / There are', [
-  ['Il y a', 'يوجد'], ['Quelques', 'بعض'], ['Un', 'واحد'], ['Beaucoup', 'كثير'],
-  ['Aucun', 'لا يوجد'], ['Une chambre', 'غرفة'], ['Des gens', 'أشخاص'],
-  ['Un livre', 'كتاب'], ['Des enfants', 'أطفال'], ['Il n’y a pas', 'لا يوجد']
-], [
-  ['هناك كتاب على الطاولة.', 'Il y a un livre sur la table.'],
-  ['هناك أطفال في الحديقة.', 'Il y a des enfants dans le jardin.'],
-  ['هل هناك مطعم قريب؟', 'Y a-t-il un restaurant près d’ici ?'],
-  ['لا يوجد ماء.', 'Il n’y a pas d’eau.'],
-  ['هناك كثير من الناس.', 'Il y a beaucoup de gens.']
-], [
-  ['___ un livre sur la table.', ['Il y a', 'Il est', 'Il a'], 'Il y a', 'Il y a = يوجد.'],
-  ['___ beaucoup d’étudiants.', ['Il y a', 'Il est', 'Il a'], 'Il y a', 'Il y a مع الجمع أيضاً.'],
-  ['"Il y a" is used with:', ['المفرد والجمع', 'المفرد فقط', 'الجمع فقط'], 'المفرد والجمع', 'Il y a مع الاثنين.'],
-  ['Negative of "Il y a":', ['Il n’y a pas', 'Il n’a pas', 'Il n’est pas'], 'Il n’y a pas', 'النفي: Il n’y a pas.']
-]),
+L(37,'There is / There are',
+[['Il y a','يوجد'],['Quelques','بعض'],['Un','واحد'],['Beaucoup','كثير'],['Aucun','لا يوجد'],['Une chambre','غرفة'],['Des gens','أشخاص'],['Un livre','كتاب'],['Des enfants','أطفال'],['Il n’y a pas','لا يوجد']],
+[['هناك كتاب على الطاولة.','Il y a un livre sur la table.'],['هناك أطفال في الحديقة.','Il y a des enfants dans le jardin.'],['هل هناك مطعم قريب؟','Y a-t-il un restaurant près d’ici ?'],['لا يوجد ماء.','Il n’y a pas d’eau.'],['هناك كثير من الناس.','Il y a beaucoup de gens.']],
+[['___ un livre sur la table.',['Il y a','Il est','Il a'],'Il y a','Il y a = يوجد.'],['___ beaucoup d’étudiants.',['Il y a','Il est','Il a'],'Il y a','Il y a مع الجمع أيضاً.'],['"Il y a" is used with:',['المفرد والجمع','المفرد فقط','الجمع فقط'],'المفرد والجمع','Il y a مع الاثنين.'],['Negative of "Il y a":',['Il n’y a pas','Il n’a pas','Il n’est pas'],'Il n’y a pas','النفي: Il n’y a pas.']],
+{grammarPoint:'il y a (يوجد)',grammarNote:'il y a = يوجد (للمفرد والجمع). «Il y a un livre» / «Il y a des livres». النفي: «Il n’y a pas de…». السؤال: «Y a-t-il…?».',canDo:'أَصِف وجود الأشياء والأماكن',dialogue:[['Sara','Il y a un restaurant près d’ici ?','هل هناك مطعم قريب من هنا؟'],['Ahmed','Oui, il y a un bon restaurant.','نعم، هناك مطعم جيد.'],['Sara','Il y a beaucoup de monde ?','هل هناك أناس كثيرون؟'],['Ahmed','Non, il n’y a pas beaucoup de monde.','لا، ليس هناك أناس كثيرون.']]}),
 
-L(38, 'Have got / Has got', [
-  ['Avoir', 'لدي'], ['J’ai', 'لدي'], ['Tu as', 'لديك'], ['Il a', 'لديه'],
-  ['Elle a', 'لديها'], ['Nous avons', 'لدينا'], ['Vous avez', 'لديكم'], ['Ils ont', 'لديهم'],
-  ['Un animal', 'حيوان أليف'], ['Des cheveux', 'شعر']
-], [
-  ['لدي أخ.', 'J’ai un frère.'],
-  ['لديها قطة.', 'Elle a un chat.'],
-  ['لدينا سيارة.', 'Nous avons une voiture.'],
-  ['ليس لدي سيارة.', 'Je n’ai pas de voiture.'],
-  ['هل لديك كلب؟', 'As-tu un chien ?']
-], [
-  ['J’___ un chat.', ['ai', 'as', 'a'], 'ai', 'مع Je نستخدم ai.'],
-  ['Elle ___ de longs cheveux.', ['a', 'ai', 'as'], 'a', 'مع elle نستخدم a.'],
-  ['"avoir" means:', ['لدي', 'أنا', 'ليست'], 'لدي', 'Avoir تعني الملكية.'],
-  ['Negative of "J’ai":', ['Je n’ai pas', 'Je n’ai point', 'Je n’ai rien'], 'Je n’ai pas', 'النفي: Je n’ai pas.']
-]),
+L(38,'Have got / Has got',
+[['Avoir','لدي'],['J’ai','لدي'],['Tu as','لديك'],['Il a','لديه'],['Elle a','لديها'],['Nous avons','لدينا'],['Vous avez','لديكم'],['Ils ont','لديهم'],['Un animal','حيوان أليف'],['Des cheveux','شعر']],
+[['لدي أخ.','J’ai un frère.'],['لديها قطة.','Elle a un chat.'],['لدينا سيارة.','Nous avons une voiture.'],['ليس لدي سيارة.','Je n’ai pas de voiture.'],['هل لديك كلب؟','As-tu un chien ?']],
+[['J’___ un chat.',['ai','as','a'],'ai','مع Je نستخدم ai.'],['Elle ___ de longs cheveux.',['a','ai','as'],'a','مع elle نستخدم a.'],['"avoir" means:',['لدي','أنا','ليست'],'لدي','Avoir تعني الملكية.'],['Negative of "J’ai":',['Je n’ai pas','Je n’ai point','Je n’ai rien'],'Je n’ai pas','النفي: Je n’ai pas.']],
+{grammarPoint:'avoir (يملك)',grammarNote:'avoir فعل الملكية: J’ai, Tu as, Il a, Nous avons, Vous avez, Ils ont. يُستخدم للعمر (J’ai 20 ans) والاحتياجات (J’ai faim). النفي: «Je n’ai pas de + nom».',canDo:'أَتَحدث عن أشيائي وأفعالي اليومية',dialogue:[['Sara','Tu as un animal ?','هل لديك حيوان؟'],['Ahmed','Oui, j’ai un chat et un chien.','نعم، لدي قطة وكلب.'],['Sara','Tu as une voiture ?','هل لديك سيارة؟'],['Ahmed','Non, je n’ai pas de voiture.','لا، ليس لدي سيارة.']]}),
 
-L(39, 'أدوات التعريف a / an / the', [
-  ['Un', 'أداة تنكير مذكر'], ['Une', 'أداة تنكير مؤنث'], ['Des', 'أداة تنكير جمع'],
-  ['Le', 'أداة تعريف مذكر'], ['La', 'أداة تعريف مؤنث'], ['Les', 'أداة تعريف جمع'],
-  ['Pomme', 'تفاحة'], ['Livre', 'كتاب'], ['Œuf', 'بيضة'], ['Heure', 'ساعة'], ['Université', 'جامعة']
-], [
-  ['أنا طالب.', 'Je suis un étudiant.'],
-  ['أريد تفاحة.', 'Je veux une pomme.'],
-  ['القمر مضيء.', 'La lune est brillante.'],
-  ['هذه ساعة.', 'C’est une heure.'],
-  ['الجامعة قريبة.', 'L’université est proche.']
-], [
-  ['Je veux ___ pomme.', ['une', 'un', 'le'], 'une', 'Pomme مؤنثة فتأخذ une.'],
-  ['Elle est ___ professeur.', ['un', 'une', 'le'], 'un', 'Professeur مذكر.'],
-  ['"une" is used with:', ['المؤنث', 'المذكر', 'الجمع'], 'المؤنث', 'Une قبل المؤنث.'],
-  ['"des" is used with:', ['الجمع', 'المفرد', 'المؤنث'], 'الجمع', 'Des قبل الجمع.']
-]),
+L(39,'أدوات التعريف a / an / the',
+[['Un','أداة تنكير مذكر'],['Une','أداة تنكير مؤنث'],['Des','أداة تنكير جمع'],['Le','أداة تعريف مذكر'],['La','أداة تعريف مؤنث'],['Les','أداة تعريف جمع'],['Pomme','تفاحة'],['Livre','كتاب'],['Œuf','بيضة'],['Heure','ساعة'],['Université','جامعة']],
+[['أنا طالب.','Je suis un étudiant.'],['أريد تفاحة.','Je veux une pomme.'],['القمر مضيء.','La lune est brillante.'],['هذه ساعة.','C’est une heure.'],['الجامعة قريبة.','L’université est proche.']],
+[['Je veux ___ pomme.',['une','un','le'],'une','Pomme مؤنثة فتأخذ une.'],['Elle est ___ professeur.',['un','une','le'],'un','Professeur مذكر.'],['"une" is used with:',['المؤنث','المذكر','الجمع'],'المؤنث','Une قبل المؤنث.'],['"des" is used with:',['الجمع','المفرد','المؤنث'],'الجمع','Des قبل الجمع.']],
+{grammarPoint:'أدوات التنكير والتعريف',grammarNote:'أدوات التنكير: un (مذكر), une (مؤنث), des (جمع). التعريف: le (مذكر), la (مؤنث), les (جمع). قبل حرف متحرك: le/la ← l’ (l’heure, l’université).',canDo:'أَستخدم الأدوات بدقة حسب جنس الاسم وعدده',dialogue:[['Sara','C’est un livre ?','هل هذا كتاب؟'],['Ahmed','Oui, c’est le livre de français.','نعم، إنه كتاب الفرنسية.'],['Sara','Et ce sont des cahiers ?','وهل هذه دفاتر؟'],['Ahmed','Oui, ce sont les cahiers de l’étudiant.','نعم، إنها دفاتر الطالب.']]}),
 
-L(40, 'صيغ الجمع', [
-  ['Livres', 'كتب'], ['Enfants', 'أطفال'], ['Femmes', 'نساء'], ['Hommes', 'رجال'],
-  ['Pieds', 'أقدام'], ['Dents', 'أسنان'], ['Gens', 'أشخاص'], ['Moutons', 'خراف'],
-  ['Poissons', 'أسماك'], ['Souris', 'فئران']
-], [
-  ['لدي ثلاثة كتب.', 'J’ai trois livres.'],
-  ['الأطفال يلعبون.', 'Les enfants jouent.'],
-  ['النساء يعملن.', 'Les femmes travaillent.'],
-  ['هناك أرجل كثيرة.', 'Il y a beaucoup de pieds.'],
-  ['أسنانك نظيفة.', 'Tes dents sont propres.']
-], [
-  ['Plural of "enfant":', ['enfants', 'enfantes', 'enfant'], 'enfants', 'نضيف s.'],
-  ['Plural of "cheval":', ['chevaux', 'chevals', 'chevales'], 'chevaux', '-al → -aux.'],
-  ['Plural of "œil":', ['yeux', 'œils', 'œiles'], 'yeux', 'جمع شاذ.'],
-  ['Plural of "souris":', ['souris', 'souris', 'sourises'], 'souris', 'لا يتغير.']
-])
+L(40,'صيغ الجمع',
+[['Livres','كتب'],['Enfants','أطفال'],['Femmes','نساء'],['Hommes','رجال'],['Pieds','أقدام'],['Dents','أسنان'],['Gens','أشخاص'],['Moutons','خراف'],['Poissons','أسماك'],['Souris','فئران']],
+[['لدي ثلاثة كتب.','J’ai trois livres.'],['الأطفال يلعبون.','Les enfants jouent.'],['النساء يعملن.','Les femmes travaillent.'],['هناك أرجل كثيرة.','Il y a beaucoup de pieds.'],['أسنانك نظيفة.','Tes dents sont propres.']],
+[['Plural of "enfant":',['enfants','enfantes','enfant'],'enfants','نضيف s.'],['Plural of "cheval":',['chevaux','chevals','chevales'],'chevaux','-al → -aux.'],['Plural of "œil":',['yeux','œils','œiles'],'yeux','جمع شاذ.'],['Plural of "souris":',['souris','souris','sourises'],'souris','لا يتغير.']],
+{grammarPoint:'جمع الكلمات',grammarNote:'القاعدة العامة: نضيف s. -al → -aux (cheval → chevaux, animal → animaux). -eau → -eaux (bateau → bateaux). كلمات لا تتغير: souris, fils. جمع شاذ: œil → yeux.',canDo:'أَستخدم الجمع الصحيح في الحديث',dialogue:[['Sara','Tu as combien de livres ?','كم كتاباً لديك؟'],['Ahmed','J’ai trois livres.','لدي ثلاثة كتب.'],['Sara','Et des enfants ?','وأطفال؟'],['Ahmed','Non, je n’ai pas d’enfants.','لا، ليس لدي أطفال.']]})
 
 );
-
 /* ===== الدروس 41 - 50 ===== */
 window.LESSONS_FR_A1.push(
 
-L(41, 'المعدود وغير المعدود', [
-  ['Du', 'بعض (مذكر)'], ['De la', 'بعض (مؤنث)'], ['De l’', 'بعض (قبل مصوت)'],
-  ['Des', 'بعض (جمع)'], ['Beaucoup', 'كثير'], ['Peu', 'قليل'],
-  ['Combien', 'كم'], ['Assez', 'كفاية'], ['Trop', 'أكثر من اللازم'], ['Un peu', 'قليلاً']
-], [
-  ['عندي بعض الماء.', 'J’ai de l’eau.'],
-  ['هل لديك أي أطفال؟', 'As-tu des enfants ?'],
-  ['ليس لدينا وقت كثير.', 'Nous n’avons pas beaucoup de temps.'],
-  ['هناك أموال كثيرة.', 'Il y a beaucoup d’argent.'],
-  ['كم عدد الطلاب؟', 'Combien d’étudiants y a-t-il ?']
-], [
-  ['J’ai ___ eau.', ['de l’', 'du', 'des'], 'de l’', 'de l’ قبل الكلمات المبدوءة بمصوت.'],
-  ['As-tu ___ questions ?', ['des', 'du', 'de la'], 'des', 'Des قبل الجمع.'],
-  ['"beaucoup" means:', ['كثير', 'قليل', 'كفاية'], 'كثير', 'Beaucoup = كثير.'],
-  ['"peu" means:', ['قليل', 'كثير', 'كفاية'], 'قليل', 'Peu = قليل.']
-]),
+L(41,'صيغة الأمر',
+[['Écoute','استمع'],['Écoutez','استمعوا'],['Parle','تحدث'],['Parlez','تحدثوا'],['Regarde','انظر'],['Regardez','انظروا'],['Viens','تعال'],['Venez','تعالوا'],['Fais','افعل'],['Faites','افعلوا']],
+[['استمع جيداً!','Écoute bien !'],['تحدث ببطء من فضلك.','Parle lentement, s’il vous plaît.'],['تعال إلى هنا.','Viens ici.'],['افتح الكتاب.','Ouvre le livre.'],['لا تتأخر!','Ne sois pas en retard !']],
+[['___ bien ! (regarder, tu)',['Regarde','Regardez','Regarder'],'Regarde','صيغة الأمر مع tu.'],['___ le livre. (ouvrir, vous)',['Ouvrez','Ouvre','Ouvrir'],'Ouvrez','صيغة الأمر مع vous.'],['Negative imperative of "parler" (tu):',['Ne parle pas','Ne parles pas','Pas parle'],'Ne parle pas','النفي في الأمر: ne + فعل الأمر + pas.'],['"Viens" is used with:',['tu','vous','nous'],'Viens','Viens مع tu.']],
+{grammarPoint:'صيغة الأمر (impératif)',grammarNote:'صيغة الأمر تُستخدم لـ tu, nous, vous فقط. مع -er الأفعال نحذف s مع tu: «Tu parles» → «Parle !». مع vous: نستخدم تصريف المضارع: «Vous parlez» → «Parlez !». النفي: «Ne parle pas !».',canDo:'أُعطي أوامر وطلبات ونصائح',dialogue:[['Sara','Écoute bien la leçon !','استمع جيداً للدرس!'],['Ahmed','Oui, madame.','نعم، أستاذة.'],['Sara','Ouvre ton livre à la page dix.','افتح كتابك على الصفحة عشرة.'],['Ahmed','D’accord, je l’ouvre.','حسناً، أفتحه.']]}),
 
-L(42, 'ظروف التكرار', [
-  ['Toujours', 'دائماً'], ['Souvent', 'غالباً'], ['Parfois', 'أحياناً'], ['Jamais', 'أبداً'],
-  ['Rarement', 'نادراً'], ['De temps en temps', 'من حين لآخر'], ['Chaque jour', 'كل يوم'],
-  ['Une fois', 'مرة'], ['Deux fois', 'مرتين'], ['Habituellement', 'عادةً']
-], [
-  ['دائماً أستيقظ مبكراً.', 'Je me réveille toujours tôt.'],
-  ['عادةً أشرب القهوة.', 'Je bois habituellement du café.'],
-  ['أحياناً أذهب إلى السوق.', 'Je vais parfois au marché.'],
-  ['لا أذهب أبداً.', 'Je n’y vais jamais.'],
-  ['أذهب مرتين في الأسبوع.', 'Je vais deux fois par semaine.']
-], [
-  ['Je ___ me réveille tôt.', ['toujours', 'toujours de', 'toujours à'], 'toujours', 'toujours ظرف تكرار.'],
-  ['Jamais means:', ['أبداً', 'دائماً', 'غالباً'], 'أبداً', 'Jamais تعني أبداً.'],
-  ['Toujours means:', ['دائماً', 'أبداً', 'أحياناً'], 'دائماً', 'Toujours تعني دائماً.'],
-  ['Position of frequency adverb:', ['قبل الفعل', 'بعد الفعل', 'آخر الجملة'], 'قبل الفعل', 'يوضع عادةً قبل الفعل.']
-]),
+L(42,'المضارع البسيط - الأفعال المنتظمة',
+[['Parler','يتحدث'],['Manger','يأكل'],['Étudier','يدرس'],['Travailler','يعمل'],['Aimer','يحب'],['Jouer','يلعب'],['Regarder','يشاهد'],['Écouter','يستمع'],['Habiter','يسكن'],['Chanter','يغني']],
+[['أتحدث الفرنسية.','Je parle français.'],['نأكل في المطعم.','Nous mangeons au restaurant.'],['هي تدرس كل يوم.','Elle étudie chaque jour.'],['هم يعملون في شركة.','Ils travaillent dans une entreprise.'],['أحب القراءة.','J’aime lire.']],
+[['Je ___ français.',['parle','parles','parler'],'parle','مع Je نستخدم parle.'],['Nous ___ au restaurant.',['mangeons','mangez','mangent'],'mangeons','مع Nous نستخدم mangeons.'],['Elle ___ chaque jour.',['étudie','étudies','étudier'],'étudie','مع elle نستخدم étudie.'],['Ils ___ au football.',['jouent','jouons','jouez'],'jouent','مع ils نستخدم jouent.']],
+{grammarPoint:'تصريف الأفعال المنتظمة (-er)',grammarNote:'الأفعال المنتظمة تنتهي بـ -er. التصريف: Je -e, Tu -es, Il/Elle -e, Nous -ons, Vous -ez, Ils/Elles -ent. ملاحظة: manger → nous mangeons (نضيف e للحفاظ على الصوت).',canDo:'أُصرّف الأفعال المنتظمة وأُكوّن جملاً بسيطة',dialogue:[['Sara','Tu parles français ?','هل تتحدث الفرنسية؟'],['Ahmed','Oui, je parle un peu français.','نعم، أتحدث الفرنسية قليلاً.'],['Sara','Tu habites où ?','أين تسكن؟'],['Ahmed','J’habite à Paris.','أسكن في باريس.']]}),
 
-L(43, 'المقارنة (Comparatives)', [
-  ['Plus grand', 'أطول'], ['Plus petit', 'أقصر'], ['Plus vieux', 'أكبر'], ['Plus jeune', 'أصغر'],
-  ['Plus gros', 'أكبر حجماً'], ['Plus petit', 'أصغر'], ['Meilleur', 'أفضل'], ['Pire', 'أسوأ'],
-  ['Que', 'من'], ['Plus', 'أكثر']
-], [
-  ['أخي أطول مني.', 'Mon frère est plus grand que moi.'],
-  ['القاهرة أكبر من أسيوط.', 'Le Caire est plus grand qu’Assiout.'],
-  ['هذه السيارة أفضل من تلك.', 'Cette voiture est meilleure que celle-là.'],
-  ['هو أصغر من أخته.', 'Il est plus jeune que sa sœur.'],
-  ['هذا الكتاب أكثر إثارة.', 'Ce livre est plus intéressant.']
-], [
-  ['Elle est ___ que moi.', ['plus grande', 'grande', 'la plus grande'], 'plus grande', 'plus + adj + que.'],
-  ['C’est ___ que ça.', ['meilleur', 'bon', 'le meilleur'], 'meilleur', 'comparatif de bon.'],
-  ['Comparative of "grand":', ['plus grand', 'grand', 'le plus grand'], 'plus grand', 'plus + adj.'],
-  ['Comparative of "intéressant":', ['plus intéressant', 'intéressant', 'intéressanter'], 'plus intéressant', 'الصفات الطويلة تأخذ plus.']
-]),
+L(43,'المضارع البسيط - الأفعال الشاذة',
+[['Être','يكون'],['Avoir','يملك'],['Aller','يذهب'],['Faire','يفعل'],['Venir','يأتي'],['Prendre','يأخذ'],['Voir','يرى'],['Savoir','يعرف'],['Pouvoir','يستطيع'],['Vouloir','يريد']],
+[['أذهب إلى المدرسة.','Je vais à l’école.'],['أفعل واجبي المنزلي.','Je fais mes devoirs.'],['يأتي صديقي إلى المنزل.','Mon ami vient à la maison.'],['آخذ الحافلة كل يوم.','Je prends le bus chaque jour.'],['أريد بعض الماء.','Je veux de l’eau.']],
+[['Je ___ à l’école.',['vais','vas','va'],'vais','Aller: Je vais.'],['Tu ___ tes devoirs.',['fais','fait','faisons'],'fais','Faire: Tu fais.'],['Il ___ à la maison.',['vient','viens','venons'],'vient','Venir: Il vient.'],['Nous ___ le bus.',['prenons','prenez','prennent'],'prenons','Prendre: Nous prenons.']],
+{grammarPoint:'الأفعال الشاذة',grammarNote:'أفعال شاذة مهمة: être (Je suis), avoir (J’ai), aller (Je vais), faire (Je fais), venir (Je viens), prendre (Je prends), voir (Je vois), savoir (Je sais), pouvoir (Je peux), vouloir (Je veux). يجب حفظ تصريفها.',canDo:'أَستخدم الأفعال الشاذة الشائعة في الحديث اليومي',dialogue:[['Sara','Qu’est-ce que tu fais ?','ماذا تفعل؟'],['Ahmed','Je fais mes devoirs. Et toi ?','أفعل واجبي. وأنتِ؟'],['Sara','Je vais au marché.','أذهب إلى السوق.'],['Ahmed','Tu veux du pain ?','هل تريد خبزاً؟']]}),
 
-L(44, 'التفضيل (Superlatives)', [
-  ['Le plus grand', 'الأطول'], ['Le meilleur', 'الأفضل'], ['Le plus gros', 'الأكبر'],
-  ['Le plus beau', 'الأجمل'], ['Le plus vieux', 'الأقدم'], ['Le pire', 'الأسوأ'],
-  ['Dans le monde', 'في العالم'], ['De tous', 'من بين الكل'], ['Le plus', 'الأكثر'],
-  ['Le moins', 'الأقل']
-], [
-  ['هو الأطول في الصف.', 'Il est le plus grand de la classe.'],
-  ['هذه أفضل سيارة.', 'C’est la meilleure voiture.'],
-  ['إنها أجمل مدينة.', 'C’est la plus belle ville.'],
-  ['القاهرة أكبر مدينة في مصر.', 'Le Caire est la plus grande ville d’Égypte.'],
-  ['هذا أسوأ فيلم.', 'C’est le pire film.']
-], [
-  ['Elle est ___ de la classe.', ['la plus grande', 'plus grande', 'grande'], 'la plus grande', 'le/la plus + adj.'],
-  ['Superlative of "bon":', ['le meilleur', 'bon', 'meilleur'], 'le meilleur', 'bon → le meilleur.'],
-  ['Superlative with long adjectives:', ['le plus + adj', 'adj + issime', 'plus + adj'], 'le plus + adj', 'الصفات الطويلة: le plus.'],
-  ['"le pire" is superlative of:', ['mauvais', 'pire', 'plus mauvais'], 'mauvais', 'mauvais → pire → le pire.']
-]),
+L(44,'التفضيلات: أحب / لا أحب',
+[['Aimer','يحب'],['Adorer','يعشق'],['Détester','يكره'],['Préférer','يفضل'],['Beaucoup','كثيراً'],['Un peu','قليلاً'],['Passionné','متحمس'],['Intéressant','مثير'],['Ennuyeux','ممل'],['C’est','إنه']],
+[['أحب القهوة.','J’aime le café.'],['أعشق الشوكولاتة.','J’adore le chocolat.'],['أكره الرياضيات.','Je déteste les mathématiques.'],['أفضل الشاي على القهوة.','Je préfère le thé au café.'],['هل تحب القراءة؟','Aimes-tu lire ?']],
+[['J’___ le chocolat !',['adore','déteste','préfère'],'adore','Adorer = يعشق (مستوى قوي).'],['Je ___ les mathématiques.',['déteste','aime','adore'],'déteste','Détester = يكره.'],['Je préfère le thé ___ café.',['au','à','de'],'au','Préférer A à B → A au B.'],['"Un peu" means:',['قليلاً','كثيراً','أبداً'],'قليلاً','Un peu تعني قليلاً.']],
+{grammarPoint:'أفعال التفضيل',grammarNote:'سلم التفضيل: adorer (يعشق) > aimer beaucoup (يحب كثيراً) > aimer (يحب) > aimer un peu (يحب قليلاً) > ne pas aimer (لا يحب) > détester (يكره). «Préférer A à B» = يفضل A على B.',canDo:'أُعبّر عن تفضيلاتي وأحب/أكره الأشياء',dialogue:[['Sara','Tu aimes le café ?','هل تحب القهوة؟'],['Ahmed','J’adore le café !','أعشق القهوة!'],['Sara','Et le thé ?','والشاي؟'],['Ahmed','Je préfère le thé au café.','أفضل الشاي على القهوة.']]}),
 
-L(45, 'صيغة الأمر (Imperatives)', [
-  ['Assieds-toi', 'اجلس'], ['Lève-toi', 'قف'], ['Ouvre', 'افتح'], ['Ferme', 'أغلق'],
-  ['Viens ici', 'تعال هنا'], ['Ne…pas', 'لا'], ['S’il te plaît', 'من فضلك'], ['Écoute', 'استمع'],
-  ['Arrête', 'توقف'], ['Regarde', 'انظر']
-], [
-  ['اجلس من فضلك.', 'Assieds-toi, s’il te plaît.'],
-  ['افتح الكتاب.', 'Ouvre le livre.'],
-  ['لا تتأخر.', 'Ne sois pas en retard.'],
-  ['استمع إليّ.', 'Écoute-moi.'],
-  ['انظر إلى السبورة.', 'Regarde le tableau.']
-], [
-  ['___ la porte.', ['Ouvre', 'Ouvres', 'Ouvrir'], 'Ouvre', 'الأمر بالفعل الأساسي.'],
-  ['___ pas ici.', ['Ne fume', 'Fume', 'Pas fume'], 'Ne fume', 'النفي: ne + أمر + pas.'],
-  ['Imperative of "venir":', ['Viens', 'Vient', 'Venir'], 'Viens', 'Venir → viens.'],
-  ['Imperatives are used for:', ['الأوامر والطلبات', 'الماضي', 'المستقبل'], 'الأوامر والطلبات', 'صيغة الأمر للأوامر.']
-]),
+L(45,'المقارنة',
+[['Plus','أكثر'],['Moins','أقل'],['Aussi','مثل'],['Que','من / كما'],['Meilleur','أفضل'],['Pire','أسوأ'],['Mieux','أحسن'],['Grand','كبير'],['Petit','صغير'],['Riche','غني']],
+[['أحمد أطول من علي.','Ahmed est plus grand qu’Ali.'],['هذا الكتاب أقل إثارة.','Ce livre est moins intéressant.'],['باريس جميلة مثل روما.','Paris est aussi belle que Rome.'],['هذا أفضل مطعم.','C’est le meilleur restaurant.'],['الطقس اليوم أسوأ من أمس.','Le temps est pire qu’hier.']],
+[['Ahmed est ___ grand qu’Ali.',['plus','moins','aussi'],'plus','Plus = أكثر.'],['Ce livre est ___ intéressant.',['moins','plus','aussi'],'moins','Moins = أقل.'],['Paris est ___ belle que Rome.',['aussi','plus','moins'],'aussi','Aussi = مثل (مساواة).'],['"Meilleur" means:',['أفضل','أسوأ','أكبر'],'أفضل','Meilleur = أفضل.']],
+{grammarPoint:'المقارنة',grammarNote:'المقارنة: plus + صفة + que (أكثر من), moins + صفة + que (أقل من), aussi + صفة + que (مثل). استثناءات: bon → meilleur (أفضل), mauvais → pire (أسوأ), bien → mieux (أحسن).',canDo:'أُقارن بين الأشخاص والأشياء',dialogue:[['Sara','Qui est plus grand, Ahmed ou Ali ?','من أطول، أحمد أم علي؟'],['Ahmed','Ahmed est plus grand qu’Ali.','أحمد أطول من علي.'],['Sara','Et qui est le meilleur étudiant ?','ومن أفضل طالب؟'],['Ahmed','Sara est la meilleure !','سارة هي الأفضل!']]}),
 
-L(46, 'ضمائر المفعول (Object Pronouns)', [
-  ['Me', 'إياي'], ['Te', 'إياك'], ['Le', 'إياه'], ['La', 'إياها'], ['L’', 'إياه/إياها'],
-  ['Nous', 'إيانا'], ['Vous', 'إياكم'], ['Les', 'إياهم'], ['Aimer', 'يحب'], ['Connaître', 'يعرف']
-], [
-  ['أحبك.', 'Je t’aime.'],
-  ['أعرفه.', 'Je le connais.'],
-  ['ساعدهم.', 'Aide-les.'],
-  ['شاهدتها.', 'Je l’ai vue.'],
-  ['هل يمكنك مساعدتي؟', 'Peux-tu m’aider ?']
-], [
-  ['Je ___ aime.', ['t’', 'te', 'tu'], 't’', 'ضمير مفعول tu هو te / t’.'],
-  ['Elle ___ connaît.', ['le', 'lui', 'il'], 'le', 'le = إياه.'],
-  ['Object of "il":', ['le', 'lui', 'il'], 'le', 'il → le.'],
-  ['Object of "ils":', ['les', 'ils', 'leur'], 'les', 'ils → les.']
-]),
+L(46,'التفضيل المطلق',
+[['Le plus','الأكثر'],['Le moins','الأقل'],['Le meilleur','الأفضل'],['Le pire','الأسوأ'],['Le mieux','الأحسن'],['Toujours','دائماً'],['De tous','من بين الجميع'],['Le plus grand','الأكبر'],['Le plus beau','الأجمل'],['Le plus intelligent','الأذكى']],
+[['هذا أكبر منزل في المدينة.','C’est la plus grande maison de la ville.'],['هو أفضل طالب في الصف.','Il est le meilleur élève de la classe.'],['هذا أسوأ فيلم شاهدته.','C’est le pire film que j’ai vu.'],['هي الأجمل في العائلة.','Elle est la plus belle de la famille.'],['هذا هو الحل الأحسن.','C’est la meilleure solution.']],
+[['C’est ___ plus grand maison.',['la','le','les'],'la','Maison مؤنثة → la plus.'],['Il est ___ meilleur élève.',['le','la','les'],'le','Meilleur مذكر → le meilleur.'],['C’est ___ pire film.',['le','la','les'],'le','Pire مع مذكر → le pire.'],['"Le mieux" means:',['الأحسن','الأسوأ','الأكبر'],'الأحسن','Le mieux = الأحسن.']],
+{grammarPoint:'التفضيل المطلق (superlatif)',grammarNote:'التفضيل: le/la/les + plus/moins + صفة + de. مثال: «le plus grand de la classe» (الأكبر في الصف). استثناءات: bon → le meilleur, mauvais → le pire, bien → le mieux.',canDo:'أُحدّد الأفضل والأسوأ والأكبر ضمن مجموعة',dialogue:[['Sara','Qui est le plus intelligent de la classe ?','من الأذكى في الصف؟'],['Ahmed','Je pense que c’est Karim.','أعتقد أنه كريم.'],['Sara','Et la plus travailleuse ?','والأكثر اجتهاداً؟'],['Ahmed','C’est toi, Sara !','إنها أنتِ يا سارة!']]}),
 
-L(47, 'الملكية بـ de', [
-  ['Le livre de Ahmed', 'كتاب أحمد'], ['La voiture de ma mère', 'سيارة أمي'],
-  ['La maison de mon frère', 'بيت أخي'], ['Le sac de Sara', 'حقيبة سارة'],
-  ['Maison', 'منزل'], ['Voiture', 'سيارة'], ['Livre', 'كتاب'],
-  ['Ami', 'صديق'], ['Nom', 'اسم'], ['Possession', 'ملكية']
-], [
-  ['هذا كتاب أحمد.', 'C’est le livre d’Ahmed.'],
-  ['سيارة أمي جديدة.', 'La voiture de ma mère est neuve.'],
-  ['صديق أخي طبيب.', 'L’ami de mon frère est médecin.'],
-  ['بيت سارة كبير.', 'La maison de Sara est grande.'],
-  ['ما اسم صديقك؟', 'Quel est le nom de ton ami ?']
-], [
-  ['C’est ___ livre d’Ahmed.', ['le', 'de', 'la'], 'le', 'Le livre d’Ahmed = كتاب أحمد.'],
-  ['___ voiture est rouge.', ['La voiture de Sara', 'Sara voiture', 'Sara’s voiture'], 'La voiture de Sara', 'الملكية: de + اسم.'],
-  ['Possession with "de" shows:', ['الملكية', 'الجمع', 'الماضي'], 'الملكية', 'de + اسم للملكية.'],
-  ['"le sac de mon frère" means:', ['حقيبة أخي', 'أخي وحقيبة', 'حقيبة وأخ'], 'حقيبة أخي', 'de + اسم للملكية.']
-]),
+L(47,'الظروف',
+[['Rapidement','بسرعة'],['Lentement','ببطء'],['Bien','جيداً'],['Mal','بشكل سيئ'],['Beaucoup','كثيراً'],['Un peu','قليلاً'],['Toujours','دائماً'],['Jamais','أبداً'],['Ici','هنا'],['Maintenant','الآن']],
+[['أعمل بسرعة.','Je travaille rapidement.'],['يتحدث ببطء.','Il parle lentement.'],['أعرف المدينة جيداً.','Je connais bien la ville.'],['أحب القهوة كثيراً.','J’aime beaucoup le café.'],['هي دائماً متأخرة.','Elle est toujours en retard.']],
+[['Il parle ___.',['lentement','lent','lente'],'lentement','ظرف من الصفة lent.'],['Je travaille ___.',['rapidement','rapide','rapides'],'rapidement','ظرف من rapide.'],['"Bien" means:',['جيداً','سيئاً','كثيراً'],'جيداً','Bien = جيداً.'],['"Beaucoup" means:',['كثيراً','قليلاً','أبداً'],'كثيراً','Beaucoup = كثيراً.']],
+{grammarPoint:'تكوين الظروف',grammarNote:'القاعدة: صفة مؤنث + -ment. «lent» → «lente» → «lentement». «rapide» → «rapidement». استثناءات: bon → bien (جيداً), mauvais → mal (بشكل سيئ).',canDo:'أَستخدم الظروف لوصف طريقة الفعل',dialogue:[['Sara','Tu parles bien français ?','هل تتحدث الفرنسية جيداً؟'],['Ahmed','Oui, je parle assez bien.','نعم، أتحدث بشكل جيد.'],['Sara','Tu peux parler plus lentement ?','هل يمكنك التحدث ببطء أكثر؟'],['Ahmed','Bien sûr, je vais parler lentement.','بالطبع، سأتحدث ببطء.']]}),
 
-L(48, 'أشهر السنة والتواريخ', [
-  ['Janvier', 'يناير'], ['Février', 'فبراير'], ['Mars', 'مارس'], ['Avril', 'أبريل'],
-  ['Mai', 'مايو'], ['Juin', 'يونيو'], ['Juillet', 'يوليو'], ['Août', 'أغسطس'],
-  ['Septembre', 'سبتمبر'], ['Octobre', 'أكتوبر'], ['Novembre', 'نوفمبر'], ['Décembre', 'ديسمبر']
-], [
-  ['عيد ميلادي في مارس.', 'Mon anniversaire est en mars.'],
-  ['الشهر الأول هو يناير.', 'Le premier mois est janvier.'],
-  ['نذهب في يوليو.', 'Nous partons en juillet.'],
-  ['أعيادنا في ديسمبر.', 'Nos vacances sont en décembre.'],
-  ['ما تاريخ اليوم؟', 'Quelle est la date d’aujourd’hui ?']
-], [
-  ['First month of the year:', ['janvier', 'février', 'décembre'], 'janvier', 'يناير هو الشهر الأول.'],
-  ['"mars" is month number:', ['3', '5', '1'], '3', 'مارس هو الشهر الثالث.'],
-  ['We use ___ with months.', ['en', 'le', 'à'], 'en', 'en مع الأشهر.'],
-  ['Décembre is month number:', ['12', '10', '2'], '12', 'ديسمبر هو الشهر الثاني عشر.']
-]),
+L(48,'مراجعة أدوات الاستفهام',
+[['Qu’est-ce que','ماذا'],['Qui','من'],['Où','أين'],['Quand','متى'],['Pourquoi','لماذا'],['Comment','كيف'],['Combien','كم'],['Quel','أي'],['Est-ce que','هل'],['Qui est-ce','من هذا']],
+[['ماذا تفعل؟','Qu’est-ce que tu fais ?'],['أين تعيش؟','Où habites-tu ?'],['متى تبدأ المدرسة؟','Quand commence l’école ?'],['لماذا تدرس الفرنسية؟','Pourquoi étudies-tu le français ?'],['كم عمرك؟','Quel âge as-tu ?']],
+[['___ tu fais ?',['Qu’est-ce que','Qui','Où'],'Qu’est-ce que','للسؤال عن الشيء.'],['___ habites-tu ?',['Où','Quand','Comment'],'Où','للمكان.'],['___ étudies-tu le français ?',['Pourquoi','Où','Qui'],'Pourquoi','للسبب.'],['___ âge as-tu ?',['Quel','Quelle','Quels'],'Quel','Age مذكر → Quel.'],['___ est-ce que tu viens ?',['Quand','Où','Qui'],'Quand','Quand = متى.']],
+{grammarPoint:'أدوات الاستفهام',grammarNote:'أدوات الاستفهام: Qui (من), Que/Qu’est-ce que (ماذا), Où (أين), Quand (متى), Pourquoi (لماذا), Comment (كيف), Combien (كم), Quel/Quelle (أي). «Est-ce que» تُستخدم لصياغة السؤال بنعم/لا.',canDo:'أَطرح جميع أنواع الأسئلة وأَفهم الإجابات',dialogue:[['Sara','Pourquoi tu étudies le français ?','لماذا تدرس الفرنسية؟'],['Ahmed','Parce que je veux voyager en France.','لأنني أريد السفر إلى فرنسا.'],['Sara','Quand vas-tu voyager ?','متى ستسافر؟'],['Ahmed','Je vais voyager l’été prochain.','سأسافر الصيف القادم.']]}),
 
-L(49, 'الأرقام الترتيبية', [
-  ['Premier', 'الأول'], ['Deuxième', 'الثاني'], ['Troisième', 'الثالث'], ['Quatrième', 'الرابع'],
-  ['Cinquième', 'الخامس'], ['Sixième', 'السادس'], ['Septième', 'السابع'], ['Huitième', 'الثامن'],
-  ['Neuvième', 'التاسع'], ['Dixième', 'العاشر']
-], [
-  ['هو الأول في الفصل.', 'Il est le premier de la classe.'],
-  ['اليوم الثالث من الأسبوع.', 'C’est le troisième jour de la semaine.'],
-  ['أخي الثاني.', 'Mon frère est le deuxième.'],
-  ['الشهر الخامس هو مايو.', 'Le cinquième mois est mai.'],
-  ['هذا هو العاشر.', 'C’est le dixième.']
-], [
-  ['Ordinal of "un":', ['premier', 'unème', 'unième'], 'premier', 'Un → premier.'],
-  ['"3ème" is:', ['troisième', 'trois', 'tiers'], 'troisième', '3ème = troisième.'],
-  ['"deuxième" means:', ['الثاني', 'الأول', 'الثالث'], 'الثاني', 'Deuxième تعني الثاني.'],
-  ['Ordinal of "cinq":', ['cinquième', 'cinqème', 'cinq'], 'cinquième', 'Cinq → cinquième.']
-]),
+L(49,'الأرقام من 20 إلى 100',
+[['Vingt','عشرون'],['Trente','ثلاثون'],['Quarante','أربعون'],['Cinquante','خمسون'],['Soixante','ستون'],['Soixante-dix','سبعون'],['Quatre-vingts','ثمانون'],['Quatre-vingt-dix','تسعون'],['Cent','مئة'],['Mille','ألف']],
+[['عمري ثلاثون سنة.','J’ai trente ans.'],['هناك خمسون طالباً.','Il y a cinquante étudiants.'],['السعر ثمانون يورو.','Le prix est quatre-vingts euros.'],['لدي مئة كتاب.','J’ai cent livres.'],['العدد تسعة وتسعون.','Le numéro est quatre-vingt-dix-neuf.']],
+[['Thirty in French is:',['Trente','Treize','Trentième'],'Trente','Trente = 30.'],['Seventy in French is:',['Soixante-dix','Septante','Sept'],'Soixante-dix','70 = soixante-dix.'],['Ninety is:',['Quatre-vingt-dix','Neufante','Neuf'],'Quatre-vingt-dix','90 = quatre-vingt-dix.'],['One hundred is:',['Cent','Mille','Dix'],'Cent','Cent = 100.']],
+{grammarPoint:'الأرقام الفرنسية',grammarNote:'الأرقام: 20 vingt, 30 trente, 40 quarante, 50 cinquante, 60 soixante. 70 = soixante-dix (60+10), 80 = quatre-vingts (4×20), 90 = quatre-vingt-dix (80+10). 100 = cent, 1000 = mille.',canDo:'أَستخدم الأرقام حتى 100 في السياقات اليومية',dialogue:[['Sara','Quel âge as-tu ?','كم عمرك؟'],['Ahmed','J’ai vingt-cinq ans.','عمري 25 سنة.'],['Sara','Combien coûte ce livre ?','كم سعر هذا الكتاب؟'],['Ahmed','Il coûte quinze euros.','سعره 15 يورو.']]}),
 
-L(50, 'الساعة بالتفصيل', [
-  ['Heure', 'تمام الساعة'], ['Et demie', 'والنصف'], ['Et quart', 'والربع'],
-  ['Moins le quart', 'إلا ربعاً'], ['Du matin', 'صباحاً'], ['Du soir', 'مساءً'],
-  ['Midi', 'الظهر'], ['Minuit', 'منتصف الليل'], ['Pile', 'تماماً'], ['Environ', 'حوالي']
-], [
-  ['الساعة الآن الثالثة تماماً.', 'Il est trois heures pile.'],
-  ['الساعة الثالثة والنصف.', 'Il est trois heures et demie.'],
-  ['الساعة الثالثة والربع.', 'Il est trois heures et quart.'],
-  ['الساعة الرابعة إلا ربعاً.', 'Il est quatre heures moins le quart.'],
-  ['الاجتماع في الثانية عشرة ظهراً.', 'La réunion est à midi.']
-], [
-  ['"et demie" =', ['3:30', '3:15', '2:30'], '3:30', 'et demie = والنصف.'],
-  ['"moins le quart" =', ['3:45', '4:15', '4:45'], '3:45', 'moins le quart = إلا ربعاً.'],
-  ['12:00 PM is:', ['midi', 'minuit', 'matin'], 'midi', '12:00 PM = الظهر.'],
-  ['"et quart" =', ['2:15', '2:45', '1:45'], '2:15', 'et quart = والربع.']
-])
+L(50,'مراجعة شاملة A1',
+[['Bonjour','مرحباً'],['Merci','شكراً'],['S’il vous plaît','من فضلك'],['Au revoir','مع السلامة'],['Oui','نعم'],['Non','لا'],['Peut-être','ربما'],['Bien sûr','بالطبع'],['D’accord','حسناً'],['Excusez-moi','عذراً']],
+[['مرحباً، أنا أحمد، من السودان.','Bonjour, je m’appelle Ahmed, je viens du Soudan.'],['عمري خمسة وعشرون عاماً.','J’ai vingt-cinq ans.'],['أدرس الفرنسية.','J’étudie le français.'],['أحب القهوة والقراءة.','J’aime le café et la lecture.'],['سعيد بلقائك!','Enchanté de faire votre connaissance !']],
+[['How do you introduce yourself?',['Je m’appelle…','Au revoir…','Merci…'],'Je m’appelle…','Je m’appelle = اسمي.'],['How do you express age?',['J’ai vingt ans','Je suis vingt','J’ai vingt'],'J’ai vingt ans','العمر بـ avoir.'],['How do you say شكراً?',['Merci','De rien','Bonjour'],'Merci','Merci = شكراً.'],['How do you say من فضلك?',['S’il vous plaît','Merci','Au revoir'],'S’il vous plaît','S’il vous plaît = من فضلك.'],['How do you say مع السلامة?',['Au revoir','Bonjour','Bonsoir'],'Au revoir','Au revoir = مع السلامة.']],
+{grammarPoint:'مراجعة شاملة',grammarNote:'لقد أكملت المستوى A1! راجعت: التحيات، التقديم، être، الضمائر، العائلة، الأرقام، الألوان، الطعام، الأيام، الساعة، الملابس، الصحة، الحيوانات، المنزل، الأثاث، المدينة، النقل، المهن، الروتين، الأسئلة، النفي، الملكية، الإشارة، حروف الجر، الصفات، الطقس، المطعم، التسوق، المواعيد، المضارع المستمر، pouvoir، الماضي، المستقبل، il y a، avoir، الأدوات، الجمع، الأمر، الأفعال المنتظمة والشاذة، التفضيل، المقارنة، الظروف، وأدوات الاستفهام.',canDo:'أُقدّم نفسي، أَطرح أسئلة، أَتحدث عن حياتي اليومية، وأَستخدم الفرنسية في مواقف الحياة الأساسية',dialogue:[['Sara','Bonjour ! Comment tu t’appelles ?','صباح الخير! ما اسمك؟'],['Ahmed','Bonjour ! Je m’appelle Ahmed. Je viens du Soudan.','صباح الخير! اسمي أحمد. أنا من السودان.'],['Sara','Enchantée ! Tu habites où ?','سعيدة بلقائك! أين تسكن؟'],['Ahmed','J’habite à Khartoum. J’étudie le français. Et toi ?','أسكن في الخرطوم. أدرس الفرنسية. وأنتِ؟'],['Sara','Moi, j’habite à Paris. J’aime beaucoup la langue arabe !','أنا، أسكن في باريس. أحب اللغة العربية كثيراً!']]})
 
 );
-
 /* ===== الدروس 51 - 60 ===== */
 window.LESSONS_FR_A1.push(
 
-L(51, 'الأرقام الكبيرة والكميات', [
-  ['Cent', 'مئة'], ['Mille', 'ألف'], ['Un million', 'مليون'], ['Un milliard', 'مليار'],
-  ['Moitié', 'نصف'], ['Quart', 'ربع'], ['Paire', 'زوج'], ['Douzaine', 'دستة'],
-  ['Double', 'ضعف'], ['Simple', 'فردي / بسيط']
-], [
-  ['مئة قلم.', 'Cent stylos.'],
-  ['ألف شخص.', 'Mille personnes.'],
-  ['نصف الكعكة.', 'La moitié du gâteau.'],
-  ['كيلو تفاح.', 'Un kilo de pommes.'],
-  ['اشتريت دستة بيض.', 'J’ai acheté une douzaine d’œufs.']
-], [
-  ['100 =', ['cent', 'mille', 'dix'], 'cent', '100 = cent.'],
-  ['1,000 =', ['mille', 'cent', 'un million'], 'mille', '1,000 = mille.'],
-  ['Half of 10 =', ['5', '2', '20'], '5', 'نصف العشرة خمسة.'],
-  ['Une douzaine =', ['12', '10', '20'], '12', 'الدستة 12.']
-]),
+L(51,'الأرقام من 100 إلى 1000',
+[['Cent','مئة'],['Deux cents','مئتان'],['Trois cents','ثلاثمئة'],['Mille','ألف'],['Million','مليون'],['Milliard','مليار'],['Numéro','رقم'],['Pourcentage','نسبة مئوية'],['Demi','نصف'],['Double','ضعف']],
+[['لدي مئة كتاب.','J’ai cent livres.'],['السعر مئتا يورو.','Le prix est deux cents euros.'],['هناك ألف طالب.','Il y a mille étudiants.'],['العدد مئة وخمسة وعشرون.','Le numéro est cent vingt-cinq.'],['نصف الساعة.','Une demi-heure.']],
+[['One thousand is:',['Mille','Cent','Million'],'Mille','Mille = 1000.'],['Two hundred is:',['Deux cents','Deux cent','Vingt'],'Deux cents','Deux cents مع s.'],['"Million" means:',['مليون','ألف','مئة'],'مليون','Million = مليون.'],['One hundred twenty-five is:',['Cent vingt-cinq','Cent cinq','Vingt-cinq'],'Cent vingt-cinq','100 + 25.']],
+{grammarPoint:'الأرقام الكبيرة',grammarNote:'الأرقام: cent (100), deux cents (200) - تأخذ s في الجمع. mille (1000) - لا يتغير أبداً. million/milliard تأخذ s في الجمع (des millions). لاحظ: cent لا يأخذ s إذا تلاه رقم آخر (cent un).',canDo:'أَستخدم الأرقام الكبيرة في السياقات اليومية',dialogue:[['Sara','Combien coûte cette voiture ?','كم سعر هذه السيارة؟'],['Ahmed','Elle coûte deux mille euros.','سعرها ألفا يورو.'],['Sara','C’est cher ! Et combien d’étudiants à l’école ?','هذا غالٍ! وكم طالباً في المدرسة؟'],['Ahmed','Il y a cinq cents étudiants.','هناك خمسمئة طالب.']]}),
 
-L(52, 'الاتجاهات', [
-  ['Gauche', 'يسار'], ['Droite', 'يمين'], ['Tout droit', 'مستقيم'], ['Tourner', 'ينعطف'],
-  ['Coin', 'زاوية'], ['En face', 'مقابل'], ['Entre', 'بين'], ['Près', 'قريب'],
-  ['Loin', 'بعيد'], ['Traverser', 'يعبر']
-], [
-  ['اذهب إلى اليمين.', 'Allez à droite.'],
-  ['استمر مستقيماً.', 'Continuez tout droit.'],
-  ['المستشفى على اليسار.', 'L’hôpital est à gauche.'],
-  ['البنك مقابل المسجد.', 'La banque est en face de la mosquée.'],
-  ['انعطف عند الزاوية.', 'Tournez au coin.']
-], [
-  ['Tournez ___ au coin.', ['à gauche', 'à droite', 'tout droit'], 'à gauche', 'À gauche تعني يسار.'],
-  ['Continuez ___ droit.', ['tout', 'à', 'en'], 'tout', 'Tout droit تعني مستقيم.'],
-  ['"en face" means:', ['مقابل', 'بجانب', 'خلف'], 'مقابل', 'En face تعني مقابل.'],
-  ['"près" means:', ['قريب', 'بعيد', 'فوق'], 'قريب', 'Près تعني قريب.']
-]),
+L(52,'الأشهر والفصول والتواريخ',
+[['Janvier','يناير'],['Février','فبراير'],['Mars','مارس'],['Avril','أبريل'],['Mai','مايو'],['Juin','يونيو'],['Juillet','يوليو'],['Août','أغسطس'],['Septembre','سبتمبر'],['Octobre','أكتوبر'],['Novembre','نوفمبر'],['Décembre','ديسمبر']],
+[['عيد ميلادي في مايو.','Mon anniversaire est en mai.'],['اليوم هو الأول من يناير.','Aujourd’hui, c’est le premier janvier.'],['الشتاء يبدأ في ديسمبر.','L’hiver commence en décembre.'],['نحن في شهر يوليو.','Nous sommes au mois de juillet.'],['أحب فصل الربيع.','J’aime le printemps.']],
+[['My birthday is ___ May.',['en','au','le'],'en','نستخدم en مع الأشهر.'],['The first of January is:',['Le premier janvier','Le un janvier','Premier janvier'],'Le premier janvier','الأول = le premier.'],['Hiver means:',['الشتاء','الصيف','الربيع'],'الشتاء','Hiver = الشتاء.'],['We use ___ with months.',['en','à','de'],'en','En + شهر.']],
+{grammarPoint:'الأشهر والتواريخ',grammarNote:'الأشهر: janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre. للتعبير عن الشهر: en + شهر (en mai). للتاريخ: le + العدد + الشهر (le 5 mai). الأول = le premier.',canDo:'أَذكر الأشهر والفصول وأَحدد التواريخ',dialogue:[['Sara','Quelle est la date aujourd’hui ?','ما تاريخ اليوم؟'],['Ahmed','C’est le dix octobre.','اليوم هو العاشر من أكتوبر.'],['Sara','Ton anniversaire, c’est quand ?','متى عيد ميلادك؟'],['Ahmed','C’est en mars.','في مارس.']]}),
 
-L(53, 'في الفندق', [
-  ['Hôtel', 'فندق'], ['Chambre', 'غرفة'], ['Clé', 'مفتاح'], ['Arrivée', 'تسجيل الوصول'],
-  ['Départ', 'تسجيل المغادرة'], ['Réception', 'استقبال'], ['Chambre simple', 'غرفة مفردة'],
-  ['Chambre double', 'غرفة مزدوجة'], ['Réservation', 'حجز'], ['Petit-déjeuner', 'إفطار']
-], [
-  ['أريد غرفة مفردة.', 'Je voudrais une chambre simple.'],
-  ['لدي حجز.', 'J’ai une réservation.'],
-  ['المفتاح في الاستقبال.', 'La clé est à la réception.'],
-  ['متى الإفطار؟', 'À quelle heure est le petit-déjeuner ?'],
-  ['أريد تسجيل المغادرة.', 'Je voudrais partir.']
-], [
-  ['"arrivée" means:', ['تسجيل الوصول', 'المغادرة', 'الحجز'], 'تسجيل الوصول', 'Arrivée = وصول.'],
-  ['"réception" means:', ['استقبال', 'غرفة', 'مفتاح'], 'استقبال', 'Réception = استقبال.'],
-  ['A room for one person:', ['chambre simple', 'chambre double', 'grande chambre'], 'chambre simple', 'Chambre simple = غرفة مفردة.'],
-  ['"réservation" means:', ['حجز', 'فاتورة', 'مفتاح'], 'حجز', 'Réservation = حجز.']
-]),
+L(53,'حروف الجر مع البلدان والمدن',
+[['En','في (مؤنث)'],['Au','في (مذكر)'],['Aux','في (جمع)'],['À','في (مدينة)'],['De','من'],['Du','من (مذكر)'],['Des','من (جمع)'],['France','فرنسا'],['Soudan','السودان'],['Égypte','مصر']],
+[['أعيش في فرنسا.','J’habite en France.'],['أسافر إلى السودان.','Je voyage au Soudan.'],['أنا من مصر.','Je viens d’Égypte.'],['أذهب إلى باريس.','Je vais à Paris.'],['هي من لندن.','Elle vient de Londres.']],
+[['Je vais ___ France.',['en','au','à'],'en','France مؤنث → en.'],['Je vais ___ Soudan.',['au','en','à'],'au','Soudan مذكر → au.'],['Je vais ___ Paris.',['à','en','au'],'à','المدن تأخذ à.'],['Je viens ___ Égypte.',['d’','de','du'],'d’','قبل متحرك → d’.'],['Je viens ___ Maroc.',['du','de','d’'],'du','Maroc مذكر → du.']],
+{grammarPoint:'حروف الجر مع الأماكن',grammarNote:'البلدان المؤنثة: en (en France, en Égypte). البلدان المذكرة: au (au Soudan, au Maroc). الجمع: aux (aux États-Unis). المدن: à (à Paris). للأصل: de + مؤنث (de France), du + مذكر (du Soudan), des + جمع (des États-Unis).',canDo:'أَتَحدث عن السفر والأصل والوجهات',dialogue:[['Sara','Tu viens d’où ?','من أين أنت؟'],['Ahmed','Je viens du Soudan.','أنا من السودان.'],['Sara','Tu habites en France ?','هل تسكن في فرنسا؟'],['Ahmed','Oui, j’habite à Paris.','نعم، أسكن في باريس.']]}),
 
-L(54, 'عند الطبيب', [
-  ['Médecin', 'طبيب'], ['Patient', 'مريض'], ['Mal de tête', 'صداع'], ['Fièvre', 'حمى'],
-  ['Toux', 'سعال'], ['Médicament', 'دواء'], ['Ordonnance', 'وصفة طبية'], ['Douleur', 'ألم'],
-  ['Malade', 'مريض'], ['En bonne santé', 'صحي']
-], [
-  ['أشعر بالصداع.', 'J’ai mal à la tête.'],
-  ['لدي حمى.', 'J’ai de la fièvre.'],
-  ['أحتاج دواء.', 'J’ai besoin de médicaments.'],
-  ['اشرب الماء وارتاح.', 'Bois de l’eau et repose-toi.'],
-  ['أين يؤلمك؟', 'Où as-tu mal ?']
-], [
-  ['J’ai un ___.', ['mal de tête', 'médecin', 'médicament'], 'mal de tête', 'Mal de tête = صداع.'],
-  ['"ordonnance" means:', ['وصفة طبية', 'دواء', 'طبيب'], 'وصفة طبية', 'Ordonnance = وصفة طبية.'],
-  ['Un ___ examine les patients.', ['médecin', 'chauffeur', 'professeur'], 'médecin', 'الطبيب يفحص المرضى.'],
-  ['"en bonne santé" means:', ['صحي', 'مريض', 'متعب'], 'صحي', 'En bonne santé = صحي.']
-]),
+L(54,'الأفعال الانعكاسية - تعميق',
+[['Se réveiller','يستيقظ'],['Se lever','ينهض'],['Se laver','يغتسل'],['S’habiller','يلبس'],['Se coucher','ينام'],['Se dépêcher','يستعجل'],['Se reposer','يرتاح'],['S’amuser','يستمتع'],['Se souvenir','يتذكر'],['Se sentir','يشعر']],
+[['أستيقظ مبكراً كل يوم.','Je me réveille tôt chaque jour.'],['أنهض في السابعة.','Je me lève à sept heures.'],['أغتسل ثم ألبس.','Je me lave puis je m’habille.'],['أنام في العاشرة.','Je me couche à dix heures.'],['نحن نستمتع في الحديقة.','Nous nous amusons dans le jardin.']],
+[['Je ___ à sept heures.',['me lève','te lèves','se lève'],'me lève','مع Je → me.'],['Tu ___ à dix heures.',['te couches','me couche','se couche'],'te couches','مع Tu → te.'],['Ils ___ dans le parc.',['s’amusent','nous amusons','vous amusez'],'s’amusent','مع Ils → se.'],['"Se dépêcher" means:',['يستعجل','يرتاح','ينام'],'يستعجل','Se dépêcher = يستعجل.']],
+{grammarPoint:'الأفعال الانعكاسية',grammarNote:'الضمائر الانعكاسية: me, te, se, nous, vous, se. الترتيب: sujet + ضمير + فعل. «Je me lave» (أغتسل). النفي: «Je ne me lave pas». الأمر: «Lave-toi !» (اغتسل!).',canDo:'أَصِف روتيني اليومي بالأفعال الانعكاسية',dialogue:[['Sara','À quelle heure tu te réveilles ?','في أي ساعة تستيقظ؟'],['Ahmed','Je me réveille à six heures.','أستيقظ في السادسة.'],['Sara','Tu te dépêches le matin ?','هل تستعجل في الصباح؟'],['Ahmed','Oui, je me dépêche toujours.','نعم، أستعجل دائماً.']]}),
 
-L(55, 'في المطار', [
-  ['Aéroport', 'مطار'], ['Passeport', 'جواز سفر'], ['Bagages', 'أمتعة'], ['Carte d’embarquement', 'بطاقة صعود'],
-  ['Porte', 'بوابة'], ['Vol', 'رحلة جوية'], ['Départ', 'مغادرة'], ['Arrivée', 'وصول'],
-  ['Retard', 'تأخير'], ['Siège', 'مقعد']
-], [
-  ['أين بوابة الطيران؟', 'Où est la porte ?'],
-  ['هذه تذكرتي وجواز سفري.', 'Voici mon billet et mon passeport.'],
-  ['الرحلة متأخرة.', 'Le vol est retardé.'],
-  ['أين حقيبتي؟', 'Où sont mes bagages ?'],
-  ['أحتاج بطاقة الصعود.', 'J’ai besoin de la carte d’embarquement.']
-], [
-  ['You need a ___ to travel abroad.', ['passeport', 'menu', 'addition'], 'passeport', 'جواز السفر للسفر.'],
-  ['"bagages" means:', ['أمتعة', 'طعام', 'تذكرة'], 'أمتعة', 'Bagages = أمتعة.'],
-  ['"retard" means:', ['تأخير', 'وصول', 'مغادرة'], 'تأخير', 'Retard = تأخير.'],
-  ['You board a plane at the ___.', ['porte', 'cuisine', 'jardin'], 'porte', 'البوابة = porte.']
-]),
+L(55,'في المقهى',
+[['Café','مقهى'],['Expresso','إسبريسو'],['Cappuccino','كابتشينو'],['Croissant','كرواسان'],['Sandwich','ساندويتش'],['Sucre','سكر'],['Lait','حليب'],['Tasse','فنجان'],['Addition','فاتورة'],['Terrasse','شرفة']],
+[['أريد فنجان قهوة.','Je voudrais un café.'],['قهوة بالحليب من فضلك.','Un café au lait, s’il vous plaît.'],['هل لديكم كرواسان؟','Avez-vous des croissants ?'],['سأجلس على الشرفة.','Je vais m’asseoir en terrasse.'],['الفاتورة من فضلك.','L’addition, s’il vous plaît.']],
+[['Je voudrais ___ café.',['un','une','des'],'un','Café مذكر → un.'],['Un café ___ lait.',['au','à','de'],'au','Au lait = بالحليب.'],['"Addition" means:',['الفاتورة','القهوة','السكر'],'الفاتورة','Addition = الفاتورة.'],['We drink coffee in a:',['m Café','m Mairie','m École'],'m Café','Café = مقهى.']],
+{grammarPoint:'الطلب في المقهى',grammarNote:'في المقهى: «Je voudrais un café» (أريد قهوة). «Un café au lait» (قهوة بالحليب). «Un café noir» (قهوة سادة). «L’addition, s’il vous plaît» (الفاتورة). «Sur place ou à emporter ?» (هنا أم للخارج؟).',canDo:'أَطلب القهوة والوجبات الخفيفة في المقهى',dialogue:[['Serveur','Bonjour, vous désirez ?','صباح الخير، ماذا تريد؟'],['Sara','Je voudrais un café au lait et un croissant.','أريد قهوة بالحليب وكرواسان.'],['Serveur','Sur place ou à emporter ?','هنا أم للخارج؟'],['Sara','Sur place, merci.','هنا، شكراً.']]}),
 
-L(56, 'الإعجاب والتفضيل: aimer / adorer / détester', [
-  ['Aimer', 'يحب'], ['Adorer', 'يعشق'], ['Détester', 'يكره'], ['Ne pas aimer', 'لا يحب'],
-  ['Préférer', 'يفضل'], ['Intéressé par', 'مهتم بـ'], ['Favori', 'المفضل'],
-  ['Lecture', 'القراءة'], ['Natation', 'السباحة'], ['Cuisine', 'الطبخ']
-], [
-  ['أحب القراءة.', 'J’aime lire.'],
-  ['أكره الرياضيات.', 'Je déteste les maths.'],
-  ['أفضل الشاي.', 'Je préfère le thé.'],
-  ['أنا مهتم بالموسيقى.', 'Je suis intéressé par la musique.'],
-  ['ما هو طعامك المفضل؟', 'Quel est ton plat favori ?']
-], [
-  ['After "aimer" we use:', ['المصدر', 'المضارع', 'الماضي'], 'المصدر', 'aimer + infinitif.'],
-  ['J’adore ___.', ['lire', 'lis', 'lisais'], 'lire', 'Adorer + infinitif.'],
-  ['"préférer" means:', ['يفضل', 'يكره', 'يحب'], 'يفضل', 'Préférer = يفضل.'],
-  ['"favori" means:', ['المفضل', 'المكروه', 'الممل'], 'المفضل', 'Favori = المفضل.']
-]),
+L(56,'في الفندق',
+[['Hôtel','فندق'],['Chambre','غرفة'],['Réservation','حجز'],['Nuit','ليلة'],['Clé','مفتاح'],['Ascenseur','مصعد'],['Étage','طابق'],['Petit-déjeuner','إفطار'],['Wifi','واي فاي'],['Facture','فاتورة']],
+[['لدي حجز.','J’ai une réservation.'],['أريد غرفة لشخصين.','Je voudrais une chambre pour deux personnes.'],['كم سعر الليلة؟','Combien coûte la nuit ?'],['هل يوجد واي فاي؟','Y a-t-il du wifi ?'],['الإفطار مشمول.','Le petit-déjeuner est inclus.']],
+[['J’ai une ___.',['réservation','chambre','clé'],'réservation','Réservation = حجز.'],['Je voudrais une ___ pour deux.',['chambre','hôtel','nuit'],'chambre','Chambre = غرفة.'],['"Clé" means:',['مفتاح','غرفة','فندق'],'مفتاح','Clé = مفتاح.'],['We sleep in a ___ at a hotel.',['chambre','cuisine','jardin'],'chambre','Chambre = غرفة النوم.']],
+{grammarPoint:'الحجز في الفندق',grammarNote:'عبارات مهمة: «J’ai une réservation» (لدي حجز). «Une chambre pour deux personnes» (غرفة لشخصين). «Combien coûte la nuit ?» (كم الليلة؟). «À quel étage ?» (في أي طابق؟). «La clé, s’il vous plaît» (المفتاح).',canDo:'أَحجز غرفة في فندق وأَسأل عن الخدمات',dialogue:[['Réceptionniste','Bonjour, vous avez une réservation ?','صباح الخير، هل لديكم حجز؟'],['Ahmed','Oui, une chambre pour deux personnes.','نعم، غرفة لشخصين.'],['Réceptionniste','Pour combien de nuits ?','لكم ليلة؟'],['Ahmed','Pour trois nuits, s’il vous plaît.','لثلاث ليالٍ، من فضلك.']]}),
 
-L(57, 'الهوايات ووقت الفراغ', [
-  ['Loisir', 'هواية'], ['Lecture', 'القراءة'], ['Écriture', 'الكتابة'], ['Dessin', 'الرسم'],
-  ['Peinture', 'التلوين'], ['Chant', 'الغناء'], ['Danse', 'الرقص'], ['Cuisine', 'الطبخ'],
-  ['Natation', 'السباحة'], ['Randonnée', 'المشي الطويل']
-], [
-  ['هوايتي القراءة.', 'Mon passe-temps est la lecture.'],
-  ['أحب الرسم.', 'J’aime le dessin.'],
-  ['أطبخ في وقتي الحر.', 'Je cuisine pendant mon temps libre.'],
-  ['ألعب كرة القدم.', 'Je joue au football.'],
-  ['ما هوايتك؟', 'Quel est ton passe-temps ?']
-], [
-  ['"loisir" means:', ['هواية', 'عمل', 'طعام'], 'هواية', 'Loisir = هواية.'],
-  ['A person who paints is interested in:', ['peinture', 'cuisine', 'chant'], 'peinture', 'Peinture = التلوين.'],
-  ['"danse" means:', ['الرقص', 'الغناء', 'السباحة'], 'الرقص', 'Danse = الرقص.'],
-  ['Free time activity:', ['loisir', 'travail', 'école'], 'loisir', 'الهواية نشاط وقت الفراغ.']
-]),
+L(57,'في المطار والسفر',
+[['Aéroport','مطار'],['Vol','رحلة'],['Passeport','جواز سفر'],['Bagage','حقيبة'],['Carte d’embarquement','بطاقة صعود'],['Porte','بوابة'],['Douane','جمارك'],['Retard','تأخير'],['Départ','مغادرة'],['Arrivée','وصول']],
+[['أين بوابة المغادرة؟','Où est la porte d’embarquement ?'],['رحلتي في الساعة الثالثة.','Mon vol est à trois heures.'],['هذا جواز سفري.','Voici mon passeport.'],['الرحلة متأخرة ساعة.','Le vol a une heure de retard.'],['أين استلام الأمتعة؟','Où est la livraison des bagages ?']],
+[['Where do you check in?',['Aéroport','Hôtel','Restaurant'],'Aéroport','Aéroport = مطار.'],['Mon ___ est à trois heures.',['vol','passeport','bagage'],'vol','Vol = رحلة.'],['"Passeport" means:',['جواز سفر','تذكرة','حقيبة'],'جواز سفر','Passeport = جواز سفر.'],['"Retard" means:',['تأخير','وصول','مغادرة'],'تأخير','Retard = تأخير.']],
+{grammarPoint:'عبارات السفر',grammarNote:'في المطار: «Où est la porte d’embarquement ?» (أين بوابة الصعود؟). «Mon vol est à…» (رحلتي في…). «J’ai un bagage» (لدي حقيبة). «Le vol a du retard» (الرحلة متأخرة). «La douane» (الجمارك).',canDo:'أَتَنقل في المطار وأَتعامل مع إجراءات السفر',dialogue:[['Agent','Votre passeport, s’il vous plaît.','جواز سفرك، من فضلك.'],['Sara','Voici mon passeport.','هذا جواز سفري.'],['Agent','Vous avez des bagages ?','هل لديك أمتعة؟'],['Sara','Oui, un bagage à main.','نعم، حقيبة يد.']]}),
 
-L(58, 'الرياضة', [
-  ['Football', 'كرة القدم'], ['Basket', 'كرة السلة'], ['Tennis', 'التنس'], ['Natation', 'السباحة'],
-  ['Course', 'الجري'], ['Vélo', 'ركوب الدراجة'], ['Équipe', 'فريق'], ['Joueur', 'لاعب'],
-  ['Match', 'مباراة'], ['Entraîneur', 'مدرب']
-], [
-  ['أحب كرة القدم.', 'J’aime le football.'],
-  ['هو لاعب ممتاز.', 'Il est un excellent joueur.'],
-  ['نلعب التنس.', 'Nous jouons au tennis.'],
-  ['المباراة اليوم.', 'Le match est aujourd’hui.'],
-  ['المدرب في الملعب.', 'L’entraîneur est sur le terrain.']
-], [
-  ['A person who plays sport:', ['joueur', 'entraîneur', 'arbitre'], 'joueur', 'Joueur = لاعب.'],
-  ['A group of players:', ['équipe', 'match', 'ballon'], 'équipe', 'Équipe = فريق.'],
-  ['"match" means:', ['مباراة', 'مدرب', 'لاعب'], 'مباراة', 'Match = مباراة.'],
-  ['A person who trains players:', ['entraîneur', 'joueur', 'fan'], 'entraîneur', 'Entraîneur = مدرب.']
-]),
+L(58,'عند الطبيب والصيدلية',
+[['Médecin','طبيب'],['Malade','مريض'],['Fièvre','حمى'],['Toux','سعال'],['Douleur','ألم'],['Ordonnance','وصفة طبية'],['Médicament','دواء'],['Pharmacie','صيدلية'],['Grippe','إنفلونزا'],['Repos','راحة']],
+[['أنا مريض.','Je suis malade.'],['لدي حمى وسعال.','J’ai de la fièvre et une toux.'],['أين يؤلمك؟','Où avez-vous mal ?'],['هذا دواء للحمى.','C’est un médicament pour la fièvre.'],['خذ دواءً وارتاح.','Prenez un médicament et reposez-vous.']],
+[['Je suis ___.',['malade','médecin','pharmacie'],'malade','Malade = مريض.'],['J’ai de la ___.',['fièvre','toux','douleur'],'fièvre','Fièvre = حمى.'],['"Ordonnance" means:',['وصفة طبية','دواء','طبيب'],'وصفة طبية','Ordonnance = وصفة.'],['You buy medicine at the:',['pharmacie','école','banque'],'pharmacie','Pharmacie = صيدلية.']],
+{grammarPoint:'التعبير عن المرض',grammarNote:'عبارات مهمة: «Je suis malade» (أنا مريض). «J’ai mal à la tête» (رأسي يؤلمني). «J’ai de la fièvre» (لدي حمى). «J’ai une toux» (لدي سعال). «Où avez-vous mal ?» (أين يؤلمك؟).',canDo:'أَصِف أعراض المرض وأَطلب المساعدة الطبية',dialogue:[['Médecin','Bonjour, qu’est-ce que vous avez ?','صباح الخير، ما بك؟'],['Ahmed','J’ai mal à la tête et de la fièvre.','رأسي يؤلمني ولدي حمى.'],['Médecin','Depuis quand ?','منذ متى؟'],['Ahmed','Depuis deux jours.','منذ يومين.']]}),
 
-L(59, 'التكنولوجيا والهواتف', [
-  ['Téléphone', 'هاتف'], ['Ordinateur', 'حاسوب'], ['Internet', 'إنترنت'], ['Email', 'بريد إلكتروني'],
-  ['Message', 'رسالة'], ['Appel', 'مكالمة'], ['Caméra', 'كاميرا'], ['Écran', 'شاشة'],
-  ['Batterie', 'بطارية'], ['Charger', 'يشحن']
-], [
-  ['هاتفي نفدت بطاريته.', 'Mon téléphone est déchargé.'],
-  ['أحتاج للاتصال.', 'J’ai besoin d’appeler.'],
-  ['الإنترنت بطيء.', 'L’internet est lent.'],
-  ['أنا أرسل رسالة.', 'J’envoie un message.'],
-  ['أحتاج لشحن هاتفي.', 'J’ai besoin de charger mon téléphone.']
-], [
-  ['"batterie" means:', ['بطارية', 'شاشة', 'كاميرا'], 'بطارية', 'Batterie = بطارية.'],
-  ['To give power to a phone:', ['charger', 'appeler', 'envoyer'], 'charger', 'Charger = يشحن.'],
-  ['"écran" means:', ['شاشة', 'بطارية', 'رسالة'], 'شاشة', 'Écran = شاشة.'],
-  ['A written message sent online:', ['email', 'batterie', 'écran'], 'email', 'Email = بريد إلكتروني.']
-]),
+L(59,'في البنك والمال',
+[['Banque','بنك'],['Compte','حساب'],['Argent','مال'],['Carte bancaire','بطاقة بنكية'],['Retrait','سحب'],['Dépôt','إيداع'],['Change','صرف'],['Devise','عملة'],['Taux','سعر الصرف'],['Guichet','شباك']],
+[['أريد فتح حساب.','Je voudrais ouvrir un compte.'],['أين ماكينة الصراف؟','Où est le distributeur ?'],['أريد سحب مئة يورو.','Je voudrais retirer cent euros.'],['ما سعر الصرف اليوم؟','Quel est le taux de change aujourd’hui ?'],['هذه بطاقتي البنكية.','Voici ma carte bancaire.']],
+[['I want to open a .',['compte','guichet','devise'],'compte','Compte = حساب.'],[' means withdrawal.',['Retrait','Dépôt','Change'],'Retrait','Retrait = سحب.'],['"Devise" means:',['عملة','بطاقة','حساب'],'عملة','Devise = عملة.'],['You withdraw money at the:',['guichet','école','marché'],'guichet','Guichet = شباك.']],
+{grammarPoint:'عبارات البنك',grammarNote:'في البنك: «Je voudrais ouvrir un compte» (أريد فتح حساب). «Je voudrais retirer de l’argent» (أريد سحب مال). «Quel est le taux de change ?» (ما سعر الصرف؟). «Le distributeur automatique» (ماكينة الصراف).',canDo:'أَتعامل مع البنك وأَسأل عن الخدمات المالية',dialogue:[['Employé','Bonjour, je peux vous aider ?','صباح الخير، هل يمكنني مساعدتك؟'],['Sara','Oui, je voudrais ouvrir un compte.','نعم، أريد فتح حساب.'],['Employé','Vous avez une pièce d’identité ?','هل لديك بطاقة هوية؟'],['Sara','Oui, voici mon passeport.','نعم، هذا جواز سفري.']]}),
 
-L(60, 'الأفلام والترفيه', [
-  ['Film', 'فيلم'], ['Cinéma', 'سينما'], ['Théâtre', 'مسرح'], ['Acteur', 'ممثل'],
-  ['Actrice', 'ممثلة'], ['Série', 'مسلسل'], ['Regarder', 'يشاهد'], ['Drôle', 'مضحك'],
-  ['Ennuyeux', 'ممل'], ['Intéressant', 'ممتع']
-], [
-  ['أحب الأفلام.', 'J’aime les films.'],
-  ['الفيلم ممتع.', 'Le film est intéressant.'],
-  ['دعنا نذهب إلى السينما.', 'Allons au cinéma.'],
-  ['هذا المسلسل ممل.', 'Cette série est ennuyeuse.'],
-  ['من هو ممثلك المفضل؟', 'Quel est ton acteur favori ?']
-], [
-  ['We watch a movie at the ___.', ['cinéma', 'cuisine', 'marché'], 'cinéma', 'السينما = cinéma.'],
-  ['"ennuyeux" means:', ['ممل', 'ممتع', 'مضحك'], 'ممل', 'Ennuyeux = ممل.'],
-  ['A female actor:', ['actrice', 'acteur', 'joueuse'], 'actrice', 'Actrice = ممثلة.'],
-  ['"intéressant" means:', ['ممتع', 'ممل', 'غريب'], 'ممتع', 'Intéressant = ممتع.']
-])
+L(60,'في مكتب البريد',
+[['Poste','بريد'],['Timbre','طابع'],['Lettre','رسالة'],['Colis','طرد'],['Enveloppe','ظرف'],['Adresse','عنوان'],['Expéditeur','مرسل'],['Destinataire','مرسل إليه'],['Recommandé','مسجل'],['Poids','وزن']],
+[['أريد إرسال رسالة.','Je voudrais envoyer une lettre.'],['كم سعر الطابع؟','Combien coûte le timbre ?'],['أريد إرسال طرد إلى السودان.','Je voudrais envoyer un colis au Soudan.'],['ما عنوانك؟','Quelle est votre adresse ?'],['أريد رسالة مسجلة.','Je voudrais une lettre recommandée.']],
+[['I want to send a ___.',['lettre','timbre','poste'],'lettre','Lettre = رسالة.'],['You need a ___ to send a letter.',['timbre','colis','adresse'],'timbre','Timbre = طابع.'],['"Colis" means:',['طرد','رسالة','عنوان'],'طرد','Colis = طرد.'],['"Adresse" means:',['عنوان','طابع','بريد'],'عنوان','Adresse = عنوان.']],
+{grammarPoint:'عبارات البريد',grammarNote:'في مكتب البريد: «Je voudrais envoyer une lettre» (أريد إرسال رسالة). «Un timbre pour…» (طابع لـ…). «Une lettre recommandée» (رسالة مسجلة). «Un colis» (طرد). «Quel est le poids ?» (ما الوزن؟).',canDo:'أُرسل رسائل وطروداً وأَسأل عن الخدمات البريدية',dialogue:[['Employé','Bonjour, vous désirez ?','صباح الخير، ماذا تريد؟'],['Ahmed','Je voudrais envoyer une lettre au Soudan.','أريد إرسال رسالة إلى السودان.'],['Employé','Lettre simple ou recommandée ?','رسالة عادية أم مسجلة؟'],['Ahmed','Recommandée, s’il vous plaît.','مسجلة، من فضلك.']]})
 
 );
 
 /* ===== الدروس 61 - 70 ===== */
 window.LESSONS_FR_A1.push(
 
-L(61, 'المشاعر والأحاسيس', [
-  ['Heureux', 'سعيد'], ['Triste', 'حزين'], ['En colère', 'غاضب'], ['Fatigué', 'متعب'], ['Affamé', 'جائع'],
-  ['Assoiffé', 'عطشان'], ['Ennuyé', 'مملول'], ['Excité', 'متحمس'], ['Effrayé', 'خائف'],
-  ['Surpris', 'متفاجئ']
-], [
-  ['أنا سعيد.', 'Je suis heureux.'],
-  ['هي حزينة.', 'Elle est triste.'],
-  ['هم متعبون.', 'Ils sont fatigués.'],
-  ['أشعر بالبرد.', 'J’ai froid.'],
-  ['لماذا أنت غاضب؟', 'Pourquoi es-tu en colère ?']
-], [
-  ['Je me sens ___.', ['triste', 'tristesse', 'tristement'], 'triste', 'نستخدم الصفة بعد sentir.'],
-  ['"effrayé" means:', ['خائف', 'سعيد', 'غاضب'], 'خائف', 'Effrayé = خائف.'],
-  ['"excité" means:', ['متحمس', 'متعب', 'حزين'], 'متحمس', 'Excité = متحمس.'],
-  ['Opposite of heureux:', ['triste', 'content', 'en colère'], 'triste', 'Triste عكس heureux.']
-]),
+L(61,'المدرسة والتعليم',
+[['École','مدرسة'],['Université','جامعة'],['Classe','فصل'],['Cours','درس'],['Devoir','واجب'],['Examen','امتحان'],['Note','درجة'],['Étudiant','طالب'],['Professeur','معلم'],['Bibliothèque','مكتبة']],
+[['أدرس في المدرسة.','J’étudie à l’école.'],['لدي امتحان غداً.','J’ai un examen demain.'],['الواجب صعب.','Le devoir est difficile.'],['أذهب إلى المكتبة كل يوم.','Je vais à la bibliothèque chaque jour.'],['ما درجتك في الامتحان؟','Quelle est ta note à l’examen ?']],
+[['I study at the ___.',['école','banque','marché'],'école','École = مدرسة.'],['J’ai un ___ demain.',['examen','devoir','cours'],'examen','Examen = امتحان.'],['"Bibliothèque" means:',['مكتبة','مدرسة','فصل'],'مكتبة','Bibliothèque = مكتبة.'],['"Note" means:',['درجة','واجب','درس'],'درجة','Note = درجة.']],
+{grammarPoint:'عبارات التعليم',grammarNote:'في المدرسة: «Je suis étudiant» (أنا طالب). «J’étudie le français» (أدرس الفرنسية). «J’ai un examen» (لدي امتحان). «Je fais mes devoirs» (أفعل واجبي). «La salle de classe» (قاعة الدرس).',canDo:'أَتَحدث عن دراستي وحياتي المدرسية',dialogue:[['Sara','Tu étudies quoi ?','ماذا تدرس؟'],['Ahmed','J’étudie le français et l’anglais.','أدرس الفرنسية والإنجليزية.'],['Sara','Tu as un examen bientôt ?','هل لديك امتحان قريباً؟'],['Ahmed','Oui, j’ai un examen lundi.','نعم، لدي امتحان يوم الاثنين.']]}),
 
-L(62, 'صفات الشخصية', [
-  ['Amical', 'ودود'], ['Gentil', 'لطيف'], ['Drôle', 'مضحك'], ['Intelligent', 'ذكي'], ['Timide', 'خجول'],
-  ['Confiant', 'واثق'], ['Patient', 'صبور'], ['Généreux', 'كريم'], ['Honnête', 'صادق'],
-  ['Paresseux', 'كسول']
-], [
-  ['صديقي ودود.', 'Mon ami est amical.'],
-  ['هي ذكية.', 'Elle est intelligente.'],
-  ['هو خجول.', 'Il est timide.'],
-  ['معلمتي صبورة.', 'Mon professeur est patient.'],
-  ['أخي كسول.', 'Mon frère est paresseux.']
-], [
-  ['A person who tells the truth is ___.', ['honnête', 'paresseux', 'timide'], 'honnête', 'Honnête = صادق.'],
-  ['A person who shares with others is ___.', ['généreux', 'paresseux', 'timide'], 'généreux', 'Généreux = كريم.'],
-  ['"patient" means:', ['صبور', 'غاضب', 'ممل'], 'صبور', 'Patient = صبور.'],
-  ['Opposite of travailleur:', ['paresseux', 'intelligent', 'gentil'], 'paresseux', 'Paresseux = كسول.']
-]),
+L(62,'الرياضة والهوايات',
+[['Sport','رياضة'],['Football','كرة القدم'],['Basketball','كرة السلة'],['Natation','سباحة'],['Tennis','تنس'],['Courir','يجري'],['Nager','يسبح'],['Jouer','يلعب'],['Gagner','يفوز'],['Perdre','يخسر']],
+[['ألعب كرة القدم.','Je joue au football.'],['أحب السباحة.','J’aime la natation.'],['نحن نجري في الحديقة.','Nous courons dans le parc.'],['فريقي فاز أمس.','Mon équipe a gagné hier.'],['هي تسبح جيداً.','Elle nage bien.']],
+[['I play ___.',['au football','le football','football'],'au football','Jouer à + sport → au.'],['J’aime la ___.',['natation','nager','nage'],'natation','Natation = سباحة.'],['"Gagner" means:',['يفوز','يخسر','يلعب'],'يفوز','Gagner = يفوز.'],['"Perdre" means:',['يخسر','يفوز','يجري'],'يخسر','Perdre = يخسر.']],
+{grammarPoint:'الأفعال مع الرياضة',grammarNote:'مع الرياضات: jouer à + sport (jouer au football, jouer au tennis). مع السباحة والجري: faire de la natation, faire du sport. «Je fais du sport» (أمارس الرياضة).',canDo:'أَتَحدث عن الرياضات التي أُمارسها وأُشاهدها',dialogue:[['Sara','Tu fais du sport ?','هل تمارس الرياضة؟'],['Ahmed','Oui, je joue au football.','نعم، ألعب كرة القدم.'],['Sara','Tu joues bien ?','هل تلعب جيداً؟'],['Ahmed','Je joue assez bien.','ألعب بشكل جيد.']]}),
 
-L(63, 'وصف المظهر', [
-  ['Grand', 'طويل'], ['Petit', 'قصير'], ['Mince', 'نحيف'], ['Gros', 'سمين'], ['Jeune', 'شاب'],
-  ['Vieux', 'كبير'], ['Beau', 'جميل'], ['Bel homme', 'وسيم'], ['Cheveux bouclés', 'شعر مجعد'],
-  ['Cheveux raides', 'شعر مستقيم']
-], [
-  ['أخي طويل.', 'Mon frère est grand.'],
-  ['صديقتي جميلة.', 'Mon amie est belle.'],
-  ['جدي كبير السن.', 'Mon grand-père est vieux.'],
-  ['شعري مجعد.', 'Mes cheveux sont bouclés.'],
-  ['هو وسيم.', 'Il est bel homme.']
-], [
-  ['Mes cheveux sont ___.', ['bouclés', 'boucle', 'bouclé'], 'bouclés', 'Cheveux جمع فتأخذ bouclés.'],
-  ['A man who looks good is ___.', ['beau', 'belle', 'laid'], 'beau', 'Beau = جميل / وسيم.'],
-  ['Opposite of mince:', ['gros', 'grand', 'petit'], 'gros', 'Gros = سمين.'],
-  ['"petit" means:', ['قصير', 'طويل', 'نحيف'], 'قصير', 'Petit = قصير.']
-]),
+L(63,'التكنولوجيا والإنترنت',
+[['Ordinateur','حاسوب'],['Téléphone','هاتف'],['Internet','إنترنت'],['Site web','موقع'],['Message','رسالة'],['Photo','صورة'],['Vidéo','فيديو'],['Télécharger','يُحمّل'],['Clavier','لوحة مفاتيح'],['Écran','شاشة']],
+[['أستخدم الحاسوب كل يوم.','J’utilise l’ordinateur chaque jour.'],['أرسل رسالة على الهاتف.','J’envoie un message sur le téléphone.'],['أتصفح الإنترنت.','Je navigue sur Internet.'],['هذه صورة جميلة.','C’est une belle photo.'],['حمّل التطبيق من الموقع.','Télécharge l’application du site.']],
+[['I use a ___.',['ordinateur','téléphone','écran'],'ordinateur','Ordinateur = حاسوب.'],['Je navigue sur ___.',['Internet','téléphone','photo'],'Internet','Internet = إنترنت.'],['"Écran" means:',['شاشة','لوحة','صورة'],'شاشة','Écran = شاشة.'],['"Télécharger" means:',['يُحمّل','يرسل','يقرأ'],'يُحمّل','Télécharger = يُحمّل.']],
+{grammarPoint:'مفردات التكنولوجيا',grammarNote:'مفردات مهمة: «J’utilise l’ordinateur» (أستخدم الحاسوب). «J’envoie un message» (أرسل رسالة). «Je navigue sur Internet» (أتصفح الإنترنت). «Je télécharge une application» (أُحمّل تطبيقاً).',canDo:'أَتَحدث عن استخدامي للتكنولوجيا والإنترنت',dialogue:[['Sara','Tu as un ordinateur ?','هل لديك حاسوب؟'],['Ahmed','Oui, j’utilise mon ordinateur chaque jour.','نعم، أستخدم حاسوبي كل يوم.'],['Sara','Tu navigues souvent sur Internet ?','هل تتصفح الإنترنت غالباً؟'],['Ahmed','Oui, pour étudier et pour les nouvelles.','نعم، للدراسة وللأخبار.']]}),
 
-L(64, 'وصف الأشياء', [
-  ['Grand', 'كبير'], ['Petit', 'صغير'], ['Nouveau', 'جديد'], ['Vieux', 'قديم'], ['Lourd', 'ثقيل'],
-  ['Léger', 'خفيف'], ['Cher', 'غالي'], ['Bon marché', 'رخيص'], ['Beau', 'جميل'],
-  ['Laid', 'قبيح']
-], [
-  ['هذا كتاب جديد.', 'C’est un nouveau livre.'],
-  ['الحقيبة ثقيلة.', 'Le sac est lourd.'],
-  ['السيارة غالية.', 'La voiture est chère.'],
-  ['البيت جميل.', 'La maison est belle.'],
-  ['الهاتف خفيف.', 'Le téléphone est léger.']
-], [
-  ['Le sac est très ___. Je ne peux pas le porter.', ['lourd', 'léger', 'bon marché'], 'lourd', 'Lourd = ثقيل.'],
-  ['Opposite of nouveau:', ['vieux', 'grand', 'petit'], 'vieux', 'Vieux = قديم.'],
-  ['"bon marché" means:', ['رخيص', 'غالي', 'ثقيل'], 'رخيص', 'Bon marché = رخيص.'],
-  ['Opposite of beau:', ['laid', 'joli', 'bon'], 'laid', 'Laid = قبيح.']
-]),
+L(64,'الهاتف والمحادثات',
+[['Appeler','يتصل'],['Répondre','يرد'],['Raccrocher','يُغلق'],['Sonner','يرن'],['Numéro','رقم'],['Message vocal','رسالة صوتية'],['Appel','مكالمة'],['Occupé','مشغول'],['Disponible','متاح'],['Rappeler','يُعيد الاتصال']],
+[['أتصل بأمي كل يوم.','J’appelle ma mère chaque jour.'],['الهاتف يرن.','Le téléphone sonne.'],['هل يمكنك الرد؟','Peux-tu répondre ?'],['الخط مشغول.','La ligne est occupée.'],['سأعيد الاتصال بك لاحقاً.','Je vais te rappeler plus tard.']],
+[['I ___ my mother every day.',['appelle','réponds','raccroche'],'appelle','Appeler = يتصل.'],['Le téléphone ___.',['sonne','appelle','répond'],'sonne','Sonner = يرن.'],['"Occupé" means:',['مشغول','متاح','مفتوح'],'مشغول','Occupé = مشغول.'],['"Rappeler" means:',['يُعيد الاتصال','يرد','يرن'],'يُعيد الاتصال','Rappeler = يُعيد الاتصال.']],
+{grammarPoint:'عبارات الهاتف',grammarNote:'عبارات مهمة: «Allô ?» (ألو؟). «C’est…» (أنا…). «Je voudrais parler à…» (أريد التحدث مع…). «Un instant, s’il vous plaît» (لحظة من فضلك). «Je vais rappeler» (سأُعيد الاتصال).',canDo:'أُجري مكالمات هاتفية بسيطة وأَرد عليها',dialogue:[['Sara','Allô ?','ألو؟'],['Ahmed','Bonjour, c’est Ahmed. Je voudrais parler à Sara.','صباح الخير، أنا أحمد. أريد التحدث مع سارة.'],['Sara','Un instant, s’il vous plaît.','لحظة من فضلك.'],['Ahmed','Merci.','شكراً.']]}),
 
-L(65, 'وصف الأماكن', [
-  ['Animé', 'مزدحم'], ['Calme', 'هادئ'], ['Bruyant', 'صاخب'], ['Propre', 'نظيف'], ['Sale', 'متسخ'],
-  ['Bondé', 'مزدحم'], ['Paisible', 'مسالم'], ['Moderne', 'حديث'], ['Beau', 'جميل'],
-  ['Vieux', 'قديم']
-], [
-  ['المدينة مزدحمة.', 'La ville est animée.'],
-  ['الحديقة هادئة.', 'Le parc est calme.'],
-  ['الشارع نظيف.', 'La rue est propre.'],
-  ['السوق صاخب.', 'Le marché est bruyant.'],
-  ['المنزل حديث.', 'La maison est moderne.']
-], [
-  ['A place with many people:', ['bondé', 'calme', 'propre'], 'bondé', 'Bondé = مزدحم.'],
-  ['Opposite of bruyant:', ['calme', 'animé', 'propre'], 'calme', 'Calme = هادئ.'],
-  ['"sale" means:', ['متسخ', 'نظيف', 'حديث'], 'متسخ', 'Sale = متسخ.'],
-  ['Opposite of moderne:', ['vieux', 'nouveau', 'propre'], 'vieux', 'Vieux = قديم.']
-]),
+L(65,'البلدان والجنسيات',
+[['France','فرنسا'],['France','فرنسي'],['Soudan','السودان'],['Soudanais','سوداني'],['Égypte','مصر'],['Égyptien','مصري'],['Maroc','المغرب'],['Marocain','مغربي'],['Algérie','الجزائر'],['Algérien','جزائري']],
+[['أنا سوداني.','Je suis soudanais.'],['هي فرنسية.','Elle est française.'],['هم من مصر.','Ils viennent d’Égypte.'],['أنا مغربي.','Je suis marocain.'],['هو جزائري.','Il est algérien.']],
+[['Je suis ___.',['soudanais','Soudan','soudanaise'],'soudanais','Soudanais = سوداني.'],['Elle est .',['française','français','France'],'française','Française = فرنسية.'],['Ils viennent d’.',['Égypte','égyptien','égyptienne'],'Égypte','Égypte = مصر.'],['"Marocain" means:',['مغربي','مغرب','مغربية'],'مغربي','Marocain = مغربي.']],
+{grammarPoint:'الجنسيات',grammarNote:'الجنسية تتبع جنس الشخص: français/française, soudanais/soudanaise, égyptien/égyptienne, marocain/marocaine, algérien/algérienne. نستخدم être: «Je suis français» (أنا فرنسي).',canDo:'أَذكر جنسيتي وجنسيات الآخرين',dialogue:[['Sara','Tu es d’où ?','من أين أنت؟'],['Ahmed','Je suis soudanais.','أنا سوداني.'],['Sara','Moi, je suis française.','أنا، فرنسية.'],['Ahmed','Enchanté !','سعيد بلقائك!']]}),
 
-L(66, 'أدوات الربط', [
-  ['Et', 'و'], ['Mais', 'لكن'], ['Ou', 'أو'], ['Parce que', 'لأن'], ['Donc', 'لذلك'],
-  ['Aussi', 'أيضاً'], ['Cependant', 'لكن'], ['Bien que', 'رغم أن'], ['Si', 'إذا'],
-  ['Alors', 'إذن']
-], [
-  ['أحب الشاي والقهوة.', 'J’aime le thé et le café.'],
-  ['هو ذكي لكنه خجول.', 'Il est intelligent mais timide.'],
-  ['أنا متعب لأنني عملت.', 'Je suis fatigué parce que j’ai travaillé.'],
-  ['أذهب أو أبقى.', 'Je vais ou je reste.'],
-  ['إذا أمطرت، سنبقى.', 'S’il pleut, nous resterons.']
-], [
-  ['Je suis fatigué ___ j’ai travaillé.', ['parce que', 'mais', 'ou'], 'parce que', 'Parce que = لأن.'],
-  ['Il est intelligent ___ timide.', ['mais', 'et', 'ou'], 'mais', 'Mais = لكن.'],
-  ['"donc" means:', ['لذلك', 'لأن', 'لكن'], 'لذلك', 'Donc = لذلك.'],
-  ['"bien que" means:', ['رغم أن', 'بسبب', 'أيضاً'], 'رغم أن', 'Bien que = رغم أن.']
-]),
+L(66,'اللغات',
+[['Langue','لغة'],['Français','الفرنسية'],['Arabe','العربية'],['Anglais','الإنجليزية'],['Espagnol','الإسبانية'],['Parler','يتحدث'],['Comprendre','يفهم'],['Lire','يقرأ'],['Écrire','يكتب'],['Apprendre','يتعلم']],
+[['أتحدث العربية والفرنسية.','Je parle arabe et français.'],['أتعلم الإنجليزية.','J’apprends l’anglais.'],['هل تفهم الإسبانية؟','Comprends-tu l’espagnol ?'],['أقرأ بالفرنسية قليلاً.','Je lis un peu en français.'],['أكتب رسالة بالعربية.','J’écris une lettre en arabe.']],
+[['I ___ Arabic and French.',['parle','comprends','lis'],'parle','Parler = يتحدث.'],['J’___ l’anglais.',['apprends','parle','lis'],'apprends','Apprendre = يتعلم.'],['"Comprendre" means:',['يفهم','يتحدث','يقرأ'],'يفهم','Comprendre = يفهم.'],['"Langue" means:',['لغة','كتاب','رسالة'],'لغة','Langue = لغة.']],
+{grammarPoint:'اللغات',grammarNote:'عبارات: «Je parle français» (أتحدث الفرنسية). «J’apprends l’arabe» (أتعلم العربية). «Je comprends un peu» (أفهم قليلاً). «Comment dit-on… en français ?» (كيف نقول… بالفرنسية؟).',canDo:'أَتَحدث عن اللغات التي أَعرفها وأَتعلمها',dialogue:[['Sara','Tu parles combien de langues ?','كم لغة تتحدث؟'],['Ahmed','Je parle arabe et un peu français.','أتحدث العربية وقليلاً من الفرنسية.'],['Sara','Tu apprends l’anglais ?','هل تتعلم الإنجليزية؟'],['Ahmed','Oui, j’apprends l’anglais aussi.','نعم، أتعلم الإنجليزية أيضاً.']]}),
 
-L(67, 'الطلبات المهذبة', [
-  ['Pourriez-vous', 'هل يمكنك'], ['Voudriez-vous', 'هل تود'], ['Pouvez-vous', 'هل تستطيع'],
-  ['S’il vous plaît', 'من فضلك'], ['Puis-je', 'هل يمكنني'], ['Excusez-moi', 'عذراً'],
-  ['Désolé', 'آسف'], ['Pardon', 'عذراً'], ['Aimablement', 'بلطف'], ['Merci', 'شكراً']
-], [
-  ['هل يمكنك مساعدتي؟', 'Pourriez-vous m’aider ?'],
-  ['هل تمانع فتح النافذة؟', 'Voudriez-vous ouvrir la fenêtre ?'],
-  ['هل يمكنني الدخول؟', 'Puis-je entrer ?'],
-  ['من فضلك، أعطني الماء.', 'S’il vous plaît, donnez-moi de l’eau.'],
-  ['عذراً، أين الحمام؟', 'Excusez-moi, où sont les toilettes ?']
-], [
-  ['___ je entrer ?', ['Puis', 'Dois', 'Suis'], 'Puis', 'Puis-je = هل يمكنني.'],
-  ['___ vous m’aider, s’il vous plaît ?', ['Pourriez', 'Êtes', 'Avez'], 'Pourriez', 'Pourriez-vous = طلب مهذب.'],
-  ['A polite way to say "I’m sorry":', ['Excusez-moi', 'Hé', 'Non'], 'Excusez-moi', 'Excusez-moi أسلوب مهذب.'],
-  ['"s’il vous plaît" means:', ['من فضلك', 'شكراً', 'عذراً'], 'من فضلك', 'S’il vous plaît = من فضلك.']
-]),
+L(67,'وصف الطريق',
+[['À droite','يميناً'],['À gauche','يساراً'],['Tout droit','مستقيماً'],['Tourner','يستدير'],['Traverser','يعبر'],['Pont','جسر'],['Carrefour','تقاطع'],['Feu','إشارة'],['Rue','شارع'],['Arrêt','موقف']],
+[['اذهب مستقيماً.','Allez tout droit.'],['استدر يميناً.','Tournez à droite.'],['استدر يساراً.','Tournez à gauche.'],['اعبر الشارع.','Traversez la rue.'],['إنه على بعد مئة متر.','C’est à cent mètres.']],
+[['Go straight:',['Tout droit','À droite','À gauche'],'Tout droit','Tout droit = مستقيم.'],['Turn right:',['À droite','À gauche','Tout droit'],'À droite','À droite = يمين.'],['Turn left:',['À gauche','À droite','Tout droit'],'À gauche','À gauche = يسار.'],['"Traverser" means:',['يعبر','يستدير','يسير'],'يعبر','Traverser = يعبر.']],
+{grammarPoint:'إعطاء الاتجاهات',grammarNote:'عبارات الاتجاه: «Allez tout droit» (اذهب مستقيماً). «Tournez à droite/gauche» (استدر يميناً/يساراً). «Traversez la rue» (اعبر الشارع). «C’est à côté de…» (إنه بجانب…). «C’est en face de…» (إنه مقابل…).',canDo:'أَسأل عن الطريق وأُعطي اتجاهات',dialogue:[['Sara','Excusez-moi, où est la gare ?','عذراً، أين المحطة؟'],['Ahmed','Allez tout droit, puis tournez à droite.','اذهب مستقيماً، ثم استدر يميناً.'],['Sara','C’est loin ?','هل هو بعيد؟'],['Ahmed','Non, c’est à cinq minutes à pied.','لا، إنه على بعد خمس دقائق سيراً.']]}),
 
-L(68, 'الدعوات والعروض', [
-  ['Voudriez-vous', 'هل تود'], ['Allons', 'دعنا'], ['Et si', 'ما رأيك في'], ['Inviter', 'يدعو'],
-  ['Fête', 'حفلة'], ['Libre', 'متفرغ'], ['Rejoindre', 'ينضم'], ['Ensemble', 'معاً'], ['Offre', 'عرض'],
-  ['Accepter', 'يقبل']
-], [
-  ['هل تود الحضور؟', 'Voudriez-vous venir ?'],
-  ['دعنا نذهب.', 'Allons-y.'],
-  ['ما رأيك في فيلم؟', 'Et si on regardait un film ?'],
-  ['انضم إلينا.', 'Rejoins-nous.'],
-  ['أنا متفرغ غداً.', 'Je suis libre demain.']
-], [
-  ['___ au parc.', ['Allons', 'Aller', 'Nous'], 'Allons', 'Allons = دعنا.'],
-  ['Voudriez-vous ___ ?', ['venir', 'viens', 'venu'], 'venir', 'Voudriez-vous + infinitif.'],
-  ['"rejoindre" means:', ['ينضم', 'يدعو', 'يقبل'], 'ينضم', 'Rejoindre = ينضم.'],
-  ['"libre" means:', ['متفرغ', 'مشغول', 'سعيد'], 'متفرغ', 'Libre = متفرغ.']
-]),
+L(68,'العطلات والسفر',
+[['Vacances','عطلة'],['Voyage','رحلة'],['Plage','شاطئ'],['Montagne','جبل'],['Mer','بحر'],['Hôtel','فندق'],['Valise','حقيبة سفر'],['Souvenir','تذكار'],['Visiter','يزور'],['Se reposer','يرتاح']],
+[['أذهب في عطلة إلى البحر.','Je vais en vacances à la mer.'],['نحن نزور الجبل.','Nous visitons la montagne.'],['أرتاح على الشاطئ.','Je me repose à la plage.'],['أشتري تذكاراً.','J’achète un souvenir.'],['أحب السفر كثيراً.','J’aime beaucoup voyager.']],
+[['I go on ___ to the sea.',['vacances','voyage','plage'],'vacances','Vacances = عطلة.'],['We relax at the ___.',['plage','montagne','valise'],'plage','Plage = شاطئ.'],['"Valise" means:',['حقيبة سفر','تذكار','فندق'],'حقيبة سفر','Valise = حقيبة سفر.'],['"Se reposer" means:',['يرتاح','يزور','يسافر'],'يرتاح','Se reposer = يرتاح.']],
+{grammarPoint:'عبارات العطلات',grammarNote:'عبارات: «Je vais en vacances» (أذهب في عطلة). «À la plage» (على الشاطئ). «À la montagne» (في الجبل). «Je visite…» (أزور…). «Je me repose» (أرتاح). «Bon voyage !» (رحلة سعيدة!).',canDo:'أَتَحدث عن عطلاتي وخطط السفر',dialogue:[['Sara','Où vas-tu en vacances ?','أين تذهب في العطلة؟'],['Ahmed','Je vais à la plage avec ma famille.','أذهب إلى الشاطئ مع عائلتي.'],['Sara','C’est bien ! Tu pars quand ?','جميل! متى تسافر؟'],['Ahmed','Je pars la semaine prochaine.','أسافر الأسبوع القادم.']]}),
 
-L(69, 'الاعتذار', [
-  ['Désolé', 'آسف'], ['S’excuser', 'يعتذر'], ['Pardonne-moi', 'سامحني'], ['Ma faute', 'خطئي'],
-  ['Pas de problème', 'لا مشكلة'], ['Ce n’est pas grave', 'لا بأس'], ['Ne t’inquiète pas', 'لا تقلق'],
-  ['Excusez-moi', 'عذراً'], ['En retard', 'متأخر'], ['Erreur', 'خطأ']
-], [
-  ['أنا آسف.', 'Je suis désolé.'],
-  ['أعتذر عن التأخير.', 'Je m’excuse d’être en retard.'],
-  ['لا مشكلة.', 'Pas de problème.'],
-  ['لا تقلق.', 'Ne t’inquiète pas.'],
-  ['هذا خطئي.', 'C’est ma faute.']
-], [
-  ['Je ___ d’être en retard.', ['m’excuse', 'désolé', 'pardon'], 'm’excuse', 'S’excuser = يعتذر.'],
-  ['"pas de problème" means:', ['لا مشكلة', 'شكراً', 'آسف'], 'لا مشكلة', 'Pas de problème = لا مشكلة.'],
-  ['A response to an apology:', ['Ce n’est pas grave', 'Merci', 'Bonjour'], 'Ce n’est pas grave', 'Ce n’est pas grave = لا بأس.'],
-  ['"pardonne-moi" means:', ['سامحني', 'شكراً', 'من فضلك'], 'سامحني', 'Pardonne-moi = سامحني.']
-]),
+L(69,'المشاعر والأحاسيس',
+[['Content','سعيد'],['Triste','حزين'],['Fatigué','متعب'],['En colère','غاضب'],['Surpris','متفاجئ'],['Avoir peur','يخاف'],['Avoir faim','جائع'],['Avoir soif','عطشان'],['Avoir froid','يشعر بالبرد'],['Avoir chaud','يشعر بالحر']],
+[['أنا سعيد اليوم.','Je suis content aujourd’hui.'],['هي حزينة.','Elle est triste.'],['أنا متعب جداً.','Je suis très fatigué.'],['لدي جوع.','J’ai faim.'],['هل أنت غاضب؟','Es-tu en colère ?']],
+[['Je suis ___.',['content','triste','fatigué'],'content','Content = سعيد.'],['J’ai ___.',['faim','content','triste'],'faim','Avoir faim = جائع.'],['"En colère" means:',['غاضب','حزين','متفاجئ'],'غاضب','En colère = غاضب.'],['"Avoir peur" means:',['يخاف','يفرح','يحزن'],'يخاف','Avoir peur = يخاف.']],
+{grammarPoint:'التعبير عن المشاعر',grammarNote:'مع être: «Je suis content/triste/fatigué». مع avoir: «J’ai faim/soif/peur/froid/chaud». لاحظ الفرق: «Je suis content» (أنا سعيد) مقابل «J’ai faim» (أنا جائع - حرفياً: لدي جوع).',canDo:'أُعبّر عن مشاعري وأحاسيسي',dialogue:[['Sara','Ça va ? Tu es triste ?','كيف حالك؟ هل أنت حزين؟'],['Ahmed','Non, je suis juste fatigué.','لا، أنا فقط متعب.'],['Sara','Tu as faim ?','هل أنت جائع؟'],['Ahmed','Oui, j’ai très faim !','نعم، أنا جائع جداً!']]}),
 
-L(70, 'شراء الملابس', [
-  ['Taille', 'مقاس'], ['Petit', 'صغير'], ['Moyen', 'متوسط'], ['Grand', 'كبير'],
-  ['Essayer', 'يقيس'], ['Cabine d’essayage', 'غرفة القياس'], ['Aller', 'يناسب'], ['Convenir', 'يلائم'],
-  ['Style', 'نمط'], ['Mode', 'موضة']
-], [
-  ['ما مقاسك؟', 'Quelle est votre taille ?'],
-  ['هل يمكنني تجربته؟', 'Puis-je l’essayer ?'],
-  ['هذا كبير جداً.', 'C’est trop grand.'],
-  ['إنه يناسبني.', 'Cela me va.'],
-  ['أين غرفة القياس؟', 'Où est la cabine d’essayage ?']
-], [
-  ['Puis-je ___ ?', ['l’essayer', 'essaye', 'essayé'], 'l’essayer', 'Essayer = يقيس.'],
-  ['Quelle est votre ___ ?', ['taille', 'mode', 'style'], 'taille', 'Taille = مقاس.'],
-  ['"cela me va" means:', ['يناسبني', 'كبير', 'صغير'], 'يناسبني', 'Cela me va = يناسبني.'],
-  ['A room to try clothes:', ['cabine d’essayage', 'chambre', 'cuisine'], 'cabine d’essayage', 'Cabine d’essayage = غرفة القياس.']
-])
+L(70,'الشخصية والصفات',
+[['Sympathique','ودود'],['Timide','خجول'],['Calme','هادئ'],['Actif','نشيط'],['Généreux','كريم'],['Égoïste','أناني'],['Patient','صبور'],['Curieux','فضولي'],['Sérieux','جاد'],['Drôle','مضحك']],
+[['أخي ودود جداً.','Mon frère est très sympathique.'],['هي خجولة.','Elle est timide.'],['معلمنا صبور.','Notre professeur est patient.'],['هو شخص مضحك.','Il est une personne drôle.'],['أنا نشيط في العمل.','Je suis actif au travail.']],
+[['A friendly person is ___.',['sympathique','timide','calme'],'sympathique','Sympathique = ودود.'],['A person who waits is ___.',['patient','actif','drôle'],'patient','Patient = صبور.'],['"Timide" means:',['خجول','ودود','هادئ'],'خجول','Timide = خجول.'],['"Généreux" means:',['كريم','أناني','جاد'],'كريم','Généreux = كريم.']],
+{grammarPoint:'وصف الشخصية',grammarNote:'صفات الشخصية: sympathique (ودود), timide (خجول), calme (هادئ), actif/active (نشيط), généreux/généreuse (كريم), patient/patiente (صبور), drôle (مضحك). الصفة تتبع جنس الموصوف.',canDo:'أَصِف شخصية الأشخاص من حولي',dialogue:[['Sara','Comment est ton meilleur ami ?','كيف هو أفضل أصدقائك؟'],['Ahmed','Il est très sympathique et drôle.','هو ودود جداً ومضحك.'],['Sara','Et il est patient ?','وهل هو صبور؟'],['Ahmed','Oui, très patient et calme.','نعم، صبور جداً وهادئ.']]})
 
 );
 
 /* ===== الدروس 71 - 80 ===== */
 window.LESSONS_FR_A1.push(
 
-L(71, 'المال والدفع', [
-  ['Payer', 'يدفع'], ['Espèces', 'نقد'], ['Carte bancaire', 'بطاقة ائتمان'], ['Monnaie', 'الباقي'],
-  ['Reçu', 'إيصال'], ['Coût', 'تكلفة'], ['Prix', 'سعر'], ['Réduction', 'خصم'],
-  ['Gratuit', 'مجاني'], ['Total', 'الإجمالي']
-], [
-  ['كم السعر؟', 'Quel est le prix ?'],
-  ['هل يمكنني الدفع بالبطاقة؟', 'Puis-je payer par carte ?'],
-  ['أعطني الإيصال.', 'Donnez-moi le reçu.'],
-  ['هل هناك خصم؟', 'Y a-t-il une réduction ?'],
-  ['الإجمالي عشرة دولارات.', 'Le total est de dix dollars.']
-], [
-  ['Puis-je ___ par carte ?', ['payer', 'paie', 'payé'], 'payer', 'بعد Puis-je نستخدم المصدر.'],
-  ['"reçu" means:', ['إيصال', 'سعر', 'خصم'], 'إيصال', 'Reçu = إيصال.'],
-  ['"réduction" means:', ['خصم', 'دفع', 'سعر'], 'خصم', 'Réduction = خصم.'],
-  ['"monnaie" here means:', ['الباقي', 'تغيير', 'تبديل'], 'الباقي', 'Monnaie = الباقي من النقود.']
-]),
+L(71,'الطعام - توسيع',
+[['Légume','خضار'],['Fruit','فاكهة'],['Pomme','تفاحة'],['Banane','موزة'],['Tomate','طماطم'],['Oignon','بصل'],['Fromage','جبن'],['Beurre','زبدة'],['Œuf','بيضة'],['Sucre','سكر']],
+[['أحب الفواكه.','J’aime les fruits.'],['أشتري الخضار من السوق.','J’achète les légumes au marché.'],['هذه تفاحة حمراء.','C’est une pomme rouge.'],['أريد بعض الجبن.','Je voudrais du fromage.'],['أضف السكر إلى الشاي.','Ajoute le sucre au thé.']],
+[['I love ___.',['les fruits','le fruit','un fruit'],'les fruits','Fruits = فاكهة (جمع).'],['J’achète ___ légumes.',['les','le','la'],'les','Légumes جمع → les.'],['"Fromage" means:',['جبن','زبدة','بيضة'],'جبن','Fromage = جبن.'],['"Œuf" means:',['بيضة','تفاحة','موزة'],'بيضة','Œuf = بيضة.']],
+{grammarPoint:'مفردات الطعام',grammarNote:'الفواكه: pomme, banane, orange, fraise. الخضار: tomate, oignon, carotte, pomme de terre. منتجات الألبان: lait, fromage, beurre, yaourt. «Je voudrais du fromage» (أريد جبناً).',canDo:'أَتَحدث عن الأطعمة التي أُحبها وأَشتريها',dialogue:[['Sara','Tu aimes les fruits ?','هل تحب الفواكه؟'],['Ahmed','Oui, j’adore les pommes et les bananes.','نعم، أعشق التفاح والموز.'],['Sara','Tu achètes des légumes au marché ?','هل تشتري خضاراً من السوق؟'],['Ahmed','Oui, chaque samedi.','نعم، كل سبت.']]}),
 
-L(72, 'الطبخ والطعام', [
-  ['Cuisiner', 'يطبخ'], ['Bouillir', 'يغلي'], ['Frire', 'يقلي'], ['Cuire au four', 'يخبز'],
-  ['Couper', 'يقطع'], ['Mélanger', 'يخلط'], ['Ajouter', 'يضيف'], ['Recette', 'وصفة'],
-  ['Ingrédient', 'مكون'], ['Goûter', 'يتذوق']
-], [
-  ['أطبخ العشاء.', 'Je cuisine le dîner.'],
-  ['أضف الملح.', 'Ajoute du sel.'],
-  ['اخلط المكونات.', 'Mélange les ingrédients.'],
-  ['هذا لذيذ.', 'Cela a bon goût.'],
-  ['ما هي وصفة الكعكة؟', 'Quelle est la recette du gâteau ?']
-], [
-  ['___ du sel à la soupe.', ['Ajoute', 'Coupe', 'Mélange'], 'Ajoute', 'Ajouter = يضيف.'],
-  ['"bouillir" means:', ['يغلي', 'يقلي', 'يخبز'], 'يغلي', 'Bouillir = يغلي.'],
-  ['"ingrédient" means:', ['مكون', 'وصفة', 'طبق'], 'مكون', 'Ingrédient = مكون.'],
-  ['To cook in an oven:', ['cuire au four', 'bouillir', 'frire'], 'cuire au four', 'Cuire au four = يخبز.']
-]),
+L(72,'الملابس - توسيع',
+[['Robe','فستان'],['Jupe','تنورة'],['Chemise','قميص'],['Pantalon','بنطال'],['Pull','كنزة'],['Manteau','معطف'],['Chaussettes','جوارب'],['Ceinture','حزام'],['Écharpe','وشاح'],['Gants','قفازات']],
+[['أرتدي فستاناً في الحفلة.','Je porte une robe à la fête.'],['هذا المعطف دافئ.','Ce manteau est chaud.'],['أحتاج إلى جوارب.','J’ai besoin de chaussettes.'],['حزامك جميل.','Ta ceinture est belle.'],['في الشتاء أرتدي وشاحاً وقفازات.','En hiver, je porte une écharpe et des gants.']],
+[['In winter, I wear a ___.',['manteau','robe','jupe'],'manteau','Manteau = معطف.'],['I wear ___ on my feet.',['des chaussettes','une ceinture','un pull'],'des chaussettes','Chaussettes = جوارب.'],['"Écharpe" means:',['وشاح','حزام','قفازات'],'وشاح','Écharpe = وشاح.'],['"Jupe" means:',['تنورة','فستان','قميص'],'تنورة','Jupe = تنورة.']],
+{grammarPoint:'مفردات الملابس',grammarNote:'ملابس: robe (فستان), jupe (تنورة), chemise (قميص), pantalon (بنطال), pull (كنزة), manteau (معطف), chaussures (حذاء), chaussettes (جوارب), ceinture (حزام), écharpe (وشاح).',canDo:'أَصِف ملابسي وما أَرتديه في المناسبات المختلفة',dialogue:[['Sara','Tu portes quoi à la fête ?','ماذا ترتدي في الحفلة؟'],['Ahmed','Je porte une chemise et un pantalon.','أرتدي قميصاً وبنطالاً.'],['Sara','Et toi ?','وأنتِ؟'],['Ahmed','Je porte une robe et une écharpe.','أرتدي فستاناً ووشاحاً.']]}),
 
-L(73, 'العادات الصحية', [
-  ['Faire du sport', 'يمارس الرياضة'], ['Dormir', 'ينام'], ['Manger sainement', 'يأكل صحياً'],
-  ['Boire de l’eau', 'يشرب الماء'], ['Marcher', 'يمشي'], ['Se reposer', 'يرتاح'],
-  ['Fumer', 'يدخن'], ['Légumes', 'خضروات'], ['Fruits', 'فواكه'], ['Sucre', 'سكر']
-], [
-  ['أنام ثماني ساعات.', 'Je dors huit heures.'],
-  ['آكل الفواكه.', 'Je mange des fruits.'],
-  ['أتمشى يومياً.', 'Je marche chaque jour.'],
-  ['لا أدخن.', 'Je ne fume pas.'],
-  ['أشرب الماء كثيراً.', 'Je bois beaucoup d’eau.']
-], [
-  ['Je ___ chaque jour pour rester en forme.', ['fais du sport', 'fume', 'dors'], 'fais du sport', 'Faire du sport = يمارس الرياضة.'],
-  ['Fumer est mauvais. Donc, ne ___ pas.', ['fume', 'marche', 'repose'], 'fume', 'لا تدخن = ne fume pas.'],
-  ['"légumes" means:', ['خضروات', 'فواكه', 'لحوم'], 'خضروات', 'Légumes = خضروات.'],
-  ['To stay healthy you should:', ['bien dormir', 'fumer', 'manger du sucre'], 'bien dormir', 'النوم الجيد صحي.']
-]),
+L(73,'المنزل - توسيع',
+[['Appartement','شقة'],['Immeuble','عمارة'],['Escalier','درج'],['Balcon','شرفة'],['Garage','مرآب'],['Cave','قبو'],['Mur','جدار'],['Plafond','سقف'],['Sol','أرضية'],['Toit','سطح']],
+[['أسكن في شقة.','J’habite dans un appartement.'],['المنزل له شرفة كبيرة.','La maison a un grand balcon.'],['الدرج في الوسط.','L’escalier est au milieu.'],['السيارة في المرآب.','La voiture est dans le garage.'],['الجدار أبيض.','Le mur est blanc.']],
+[['I live in an ___.',['appartement','immeuble','balcon'],'appartement','Appartement = شقة.'],['The car is in the ___.',['garage','cave','mur'],'garage','Garage = مرآب.'],['"Escalier" means:',['درج','شرفة','قبو'],'درج','Escalier = درج.'],['"Sol" means:',['أرضية','سقف','جدار'],'أرضية','Sol = أرضية.']],
+{grammarPoint:'مفردات المنزل',grammarNote:'أجزاء المنزل: appartement (شقة), immeuble (عمارة), escalier (درج), balcon (شرفة), garage (مرآب), cave (قبو). أجزاء الغرفة: mur (جدار), plafond (سقف), sol (أرضية), toit (سطح).',canDo:'أَصِف منزلي وتفاصيله المعمارية',dialogue:[['Sara','Tu habites dans une maison ou un appartement ?','تسكن في منزل أم شقة؟'],['Ahmed','J’habite dans un appartement au troisième étage.','أسكن في شقة في الطابق الثالث.'],['Sara','Il y a un balcon ?','هل هناك شرفة؟'],['Ahmed','Oui, avec une belle vue.','نعم، مع منظر جميل.']]}),
 
-L(74, 'المواد الدراسية', [
-  ['Maths', 'الرياضيات'], ['Sciences', 'العلوم'], ['Anglais', 'الإنجليزية'], ['Arabe', 'العربية'],
-  ['Histoire', 'التاريخ'], ['Géographie', 'الجغرافيا'], ['Art', 'الفن'], ['Musique', 'الموسيقى'],
-  ['EPS', 'التربية البدنية'], ['Informatique', 'الحاسوب']
-], [
-  ['أحب الرياضيات.', 'J’aime les maths.'],
-  ['الإنجليزية مفيدة.', 'L’anglais est utile.'],
-  ['التاريخ ممتع.', 'L’histoire est intéressante.'],
-  ['ندرس الفن.', 'Nous étudions l’art.'],
-  ['ما هي مادتك المفضلة؟', 'Quelle est ta matière préférée ?']
-], [
-  ['We study numbers in ___.', ['maths', 'art', 'musique'], 'maths', 'Maths = الرياضيات.'],
-  ['"histoire" means:', ['التاريخ', 'الجغرافيا', 'الفن'], 'التاريخ', 'Histoire = التاريخ.'],
-  ['We sing in ___ class.', ['musique', 'maths', 'sciences'], 'musique', 'Musique = الموسيقى.'],
-  ['"matière" means:', ['مادة دراسية', 'مدرسة', 'كتاب'], 'مادة دراسية', 'Matière = مادة دراسية.']
-]),
+L(74,'الحيوانات - توسيع',
+[['Vache','بقرة'],['Mouton','خروف'],['Poule','دجاجة'],['Canard','بطة'],['Souris','فأر'],['Serpent','ثعبان'],['Araignée','عنكبوت'],['Papillon','فراشة'],['Renard','ثعلب'],['Loup','ذئب']],
+[['البقرة تعطي الحليب.','La vache donne du lait.'],['الخروف يعيش في المزرعة.','Le mouton vit à la ferme.'],['الدجاجة تبيض.','La poule pond des œufs.'],['الثعلب حيوان ذكي.','Le renard est un animal intelligent.'],['الفراشة جميلة.','Le papillon est beau.']],
+[['Which animal gives milk?',['La vache','Le mouton','La poule'],'La vache','البقرة تعطي الحليب.'],['Which animal lays eggs?',['La poule','Le renard','Le loup'],'La poule','الدجاجة تبيض.'],['"Renard" means:',['ثعلب','ذئب','خروف'],'ثعلب','Renard = ثعلب.'],['"Papillon" means:',['فراشة','عنكبوت','ثعبان'],'فراشة','Papillon = فراشة.']],
+{grammarPoint:'حيوانات المزرعة والطبيعة',grammarNote:'حيوانات المزرعة: vache (بقرة), mouton (خروف), poule (دجاجة), canard (بطة), cheval (حصان). حيوانات أخرى: souris (فأر), serpent (ثعبان), renard (ثعلب), loup (ذئب), papillon (فراشة).',canDo:'أَذكر أسماء الحيوانات وأَصِفها',dialogue:[['Sara','Tu as des animaux à la ferme ?','هل لديك حيوانات في المزرعة؟'],['Ahmed','Oui, j’ai des vaches et des moutons.','نعم، لدي بقرات وخراف.'],['Sara','Et des poules ?','ودجاج؟'],['Ahmed','Oui, cinq poules.','نعم، خمس دجاجات.']]}),
 
-L(75, 'العمل وجدول اليوم', [
-  ['Réunion', 'اجتماع'], ['Chef', 'مدير'], ['Collègue', 'زميل'], ['Bureau', 'مكتب'],
-  ['Délai', 'موعد نهائي'], ['Projet', 'مشروع'], ['Pause déjeuner', 'استراحة الغداء'],
-  ['Emploi du temps', 'جدول'], ['Tâche', 'مهمة'], ['Rapport', 'تقرير']
-], [
-  ['لدي اجتماع.', 'J’ai une réunion.'],
-  ['المدير في المكتب.', 'Le chef est au bureau.'],
-  ['موعدي في الثالثة.', 'Mon rendez-vous est à trois heures.'],
-  ['استراحة الغداء الساعة الواحدة.', 'La pause déjeuner est à une heure.'],
-  ['أحتاج لكتابة تقرير.', 'J’ai besoin d’écrire un rapport.']
-], [
-  ['Ma ___ est à 10h.', ['réunion', 'pause', 'tâche'], 'réunion', 'Réunion = اجتماع.'],
-  ['A person you work with:', ['collègue', 'chef', 'professeur'], 'collègue', 'Collègue = زميل.'],
-  ['"délai" means:', ['موعد نهائي', 'استراحة', 'مهمة'], 'موعد نهائي', 'Délai = موعد نهائي.'],
-  ['"emploi du temps" means:', ['جدول', 'مكتب', 'تقرير'], 'جدول', 'Emploi du temps = جدول.']
-]),
+L(75,'الطقس - توسيع',
+[['Orage','عاصفة رعدية'],['Tonnerre','رعد'],['Éclair','برق'],['Brouillard','ضباب'],['Neige','ثلج'],['Glace','جليد'],['Vent','ريح'],['Tempête','عاصفة'],['Arc-en-ciel','قوس قزح'],['Canicule','موجة حر']],
+[['هناك عاصفة رعدية.','Il y a un orage.'],['البرق يلمع.','L’éclair brille.'],['الثلج يتساقط.','Il neige.'],['الريح قوية.','Le vent est fort.'],['هناك ضباب كثيف.','Il y a du brouillard.']],
+[['Snow is falling:',['Il neige','Il pleut','Il vente'],'Il neige','Il neige = يتساقط الثلج.'],['The wind is strong:',['Le vent est fort','Il fait beau','Il neige'],'Le vent est fort','Vent = ريح.'],['"Brouillard" means:',['ضباب','ثلج','ريح'],'ضباب','Brouillard = ضباب.'],['"Arc-en-ciel" means:',['قوس قزح','برق','رعد'],'قوس قزح','Arc-en-ciel = قوس قزح.']],
+{grammarPoint:'الطقس المتقدم',grammarNote:'ظواهر الطقس: «Il pleut» (تمطر), «Il neige» (تثلج), «Il y a du vent» (هناك ريح), «Il y a du brouillard» (هناك ضباب), «Il y a un orage» (هناك عاصفة رعدية). «Le temps est mauvais» (الطقس سيئ).',canDo:'أَصِف حالات الطقس المختلفة',dialogue:[['Sara','Quel temps fait-il ?','كيف الطقس؟'],['Ahmed','Il y a du brouillard et il pleut.','هناك ضباب وتمطر.'],['Sara','C’est dangereux de conduire.','القيادة خطيرة.'],['Ahmed','Oui, il faut faire attention.','نعم، يجب الحذر.']]}),
 
-L(76, 'السفر والعطلات', [
-  ['Vacances', 'عطلة'], ['Voyage', 'رحلة'], ['Tour', 'جولة'], ['Guide', 'مرشد'],
-  ['Visite', 'مشاهدة المعالم'], ['Plage', 'شاطئ'], ['Montagne', 'جبال'],
-  ['Souvenir', 'تذكار'], ['Appareil photo', 'كاميرا'], ['Billet', 'تذكرة']
-], [
-  ['أنا في عطلة.', 'Je suis en vacances.'],
-  ['السفر ممتع.', 'Voyager est amusant.'],
-  ['نذهب إلى الشاطئ.', 'Nous allons à la plage.'],
-  ['هذه صورة تذكارية.', 'C’est une photo souvenir.'],
-  ['أين المرشد السياحي؟', 'Où est le guide touristique ?']
-], [
-  ['We swim at the ___.', ['plage', 'montagne', 'bureau'], 'plage', 'Plage = شاطئ.'],
-  ['"souvenir" means:', ['تذكار', 'شاطئ', 'رحلة'], 'تذكار', 'Souvenir = تذكار.'],
-  ['A person who shows tourists around:', ['guide', 'chef', 'joueur'], 'guide', 'Guide = مرشد.'],
-  ['"visite" means:', ['مشاهدة المعالم', 'النوم', 'الطبخ'], 'مشاهدة المعالم', 'Visite = مشاهدة المعالم.']
-]),
+L(76,'الألوان والصفات - توسيع',
+[['Marron','بني'],['Gris','رمادي'],['Violet','بنفسجي'],['Rose','وردي'],['Orange','برتقالي'],['Doré','ذهبي'],['Argenté','فضي'],['Clair','فاتح'],['Foncé','غامق'],['Vif','زاهي']],
+[['حقيبتي بنية.','Mon sac est marron.'],['السماء رمادية اليوم.','Le ciel est gris aujourd’hui.'],['أحب اللون الوردي.','J’aime le rose.'],['هذا أزرق فاتح.','C’est un bleu clair.'],['الأحمر الزاهي جميل.','Le rouge vif est beau.']],
+[['My bag is ___.',['marron','gris','rose'],'marron','Marron = بني.'],['I love the color ___.',['rose','marron','vif'],'rose','Rose = وردي.'],['"Clair" means:',['فاتح','غامق','زاهي'],'فاتح','Clair = فاتح.'],['"Foncé" means:',['غامق','فاتح','زاهي'],'غامق','Foncé = غامق.']],
+{grammarPoint:'الألوان المتقدمة',grammarNote:'ألوان إضافية: marron (بني), gris (رمادي), violet (بنفسجي), rose (وردي), orange (برتقالي). تدرجات: clair (فاتح), foncé (غامق), vif (زاهي). «Bleu clair» (أزرق فاتح), «vert foncé» (أخضر غامق).',canDo:'أَستخدم ألواناً وتدرجات أدق في الوصف',dialogue:[['Sara','De quelle couleur est ta nouvelle voiture ?','ما لون سيارتك الجديدة؟'],['Ahmed','Elle est gris foncé.','إنها رمادية غامقة.'],['Sara','Et ta robe ?','وفستانك؟'],['Ahmed','Elle est violet clair.','إنه بنفسجي فاتح.']]}),
 
-L(77, 'الطقس والنشرة الجوية', [
-  ['Prévisions', 'توقعات الجو'], ['Degré', 'درجة'], ['Température', 'درجة الحرارة'], ['Pluie', 'مطر'],
-  ['Neige', 'ثلج'], ['Soleil', 'شمس'], ['Vent', 'رياح'], ['Tempête', 'عاصفة'],
-  ['Nuageux', 'غائم'], ['Chaud', 'حار']
-], [
-  ['الجو حار اليوم.', 'Il fait chaud aujourd’hui.'],
-  ['ستمطر غداً.', 'Il va pleuvoir demain.'],
-  ['درجة الحرارة ثلاثون.', 'La température est de trente degrés.'],
-  ['هناك عاصفة قادمة.', 'Une tempête arrive.'],
-  ['الجو بارد في الشتاء.', 'Il fait froid en hiver.']
-], [
-  ['Les ___ annoncent de la pluie.', ['prévisions', 'degrés', 'soleils'], 'prévisions', 'Prévisions = توقعات.'],
-  ['"température" means:', ['درجة الحرارة', 'مطر', 'رياح'], 'درجة الحرارة', 'Température = درجة الحرارة.'],
-  ['Water falls from the sky as ___.', ['pluie', 'vent', 'soleil'], 'pluie', 'Pluie = مطر.'],
-  ['"tempête" means:', ['عاصفة', 'شمس', 'ثلج'], 'عاصفة', 'Tempête = عاصفة.']
-]),
+L(77,'الوقت والتاريخ - توسيع',
+[['Siècle','قرن'],['Année','سنة'],['Mois','شهر'],['Semaine','أسبوع'],['Jour','يوم'],['Heure','ساعة'],['Minute','دقيقة'],['Seconde','ثانية'],['Date','تاريخ'],['Époque','عصر']],
+[['أعيش هنا منذ سنة.','J’habite ici depuis un an.'],['هذا القرن الحادي والعشرون.','C’est le vingt et unième siècle.'],['ما تاريخ اليوم؟','Quelle est la date aujourd’hui ?'],['انتظر دقيقة واحدة.','Attends une minute.'],['في العصر الحديث.','À l’époque moderne.']],
+[['I live here for one ___.',['an','mois','jour'],'an','An = سنة.'],['This is the 21st ___.',['siècle','année','mois'],'siècle','Siècle = قرن.'],['"Date" means:',['تاريخ','وقت','ساعة'],'تاريخ','Date = تاريخ.'],['"Seconde" means:',['ثانية','دقيقة','ساعة'],'ثانية','Seconde = ثانية.']],
+{grammarPoint:'تعبيرات الزمن',grammarNote:'وحدات الزمن: seconde (ثانية), minute (دقيقة), heure (ساعة), jour (يوم), semaine (أسبوع), mois (شهر), an/année (سنة), siècle (قرن). «Depuis» (منذ): «Je travaille ici depuis 2020».',canDo:'أَتَحدث عن المدد الزمنية والتواريخ',dialogue:[['Sara','Depuis combien de temps tu étudies le français ?','منذ متى تدرس الفرنسية؟'],['Ahmed','Depuis un an.','منذ سنة.'],['Sara','Tu as commencé en quelle année ?','بدأت في أي سنة؟'],['Ahmed','J’ai commencé en 2023.','بدأت في 2023.']]}),
 
-L(78, 'الاحتفالات والأعياد', [
-  ['Anniversaire', 'عيد ميلاد'], ['Mariage', 'حفل زفاف'], ['Fête', 'حفلة'], ['Gâteau', 'كعكة'],
-  ['Cadeau', 'هدية'], ['Célébrer', 'يحتفل'], ['Invités', 'ضيوف'], ['Invitation', 'دعوة'],
-  ['Bougie', 'شمعة'], ['Heureux', 'سعيد']
-], [
-  ['عيد ميلادي اليوم.', 'Mon anniversaire est aujourd’hui.'],
-  ['حفلة رائعة.', 'C’est une belle fête.'],
-  ['هذه هدية.', 'C’est un cadeau.'],
-  ['نحتفل معاً.', 'Nous célébrons ensemble.'],
-  ['شكراً على الدعوة.', 'Merci pour l’invitation.']
-], [
-  ['We celebrate a birthday with a ___.', ['gâteau', 'livre', 'voiture'], 'gâteau', 'Gâteau = كعكة.'],
-  ['"cadeau" means:', ['هدية', 'دعوة', 'كعكة'], 'هدية', 'Cadeau = هدية.'],
-  ['"mariage" means:', ['زفاف', 'عيد ميلاد', 'حفلة'], 'زفاف', 'Mariage = زفاف.'],
-  ['People who come to a party:', ['invités', 'chefs', 'joueurs'], 'invités', 'Invités = ضيوف.']
-]),
+L(78,'العمل والمهن - توسيع',
+[['Avocat','محامٍ'],['Journaliste','صحفي'],['Architecte','مهندس معماري'],['Comptable','محاسب'],['Vendeur','بائع'],['Serveur','نادل'],['Boulanger','خباز'],['Coiffeur','حلاق'],['Plombier','سباك'],['Électricien','كهربائي']],
+[['أبي محامٍ.','Mon père est avocat.'],['هي صحفية.','Elle est journaliste.'],['الخباز يبيع الخبز.','Le boulanger vend du pain.'],['أحتاج إلى سباك.','J’ai besoin d’un plombier.'],['الكهربائي يصلح المشكلة.','L’électricien répare le problème.']],
+[['A person who sells bread is a ___.',['boulanger','avocat','coiffeur'],'boulanger','Boulanger = خباز.'],['A person who defends in court is a ___.',['avocat','journaliste','comptable'],'avocat','Avocat = محامٍ.'],['"Plombier" means:',['سباك','كهربائي','خباز'],'سباك','Plombier = سباك.'],['"Coiffeur" means:',['حلاق','بائع','نادل'],'حلاق','Coiffeur = حلاق.']],
+{grammarPoint:'مهن إضافية',grammarNote:'مهن: avocat (محامٍ), journaliste (صحفي), architecte (مهندس معماري), comptable (محاسب), vendeur/vendeuse (بائع/ة), boulanger/boulangère (خباز/ة), coiffeur/coiffeuse (حلاق/ة), plombier (سباك).',canDo:'أَتَحدث عن المهن المختلفة في المجتمع',dialogue:[['Sara','Quel est le métier de ton père ?','ما مهنة أبيك؟'],['Ahmed','Il est avocat. Et ta mère ?','هو محامٍ. وأمك؟'],['Sara','Elle est journaliste.','هي صحفية.'],['Ahmed','Ce sont de beaux métiers !','إنها مهن جميلة!']]}),
 
-L(79, 'العائلة الممتدة والعلاقات', [
-  ['Grand-père', 'جد'], ['Grand-mère', 'جدة'], ['Oncle', 'عم / خال'], ['Tante', 'عمة / خالة'],
-  ['Cousin', 'ابن عم / خال'], ['Neveu', 'ابن أخ / أخت'], ['Nièce', 'ابنة أخ / أخت'],
-  ['Mari', 'زوج'], ['Femme', 'زوجة'], ['Marié', 'متزوج']
-], [
-  ['جدي كبير السن.', 'Mon grand-père est vieux.'],
-  ['عمي في السوق.', 'Mon oncle est au marché.'],
-  ['ابن عمي طالب.', 'Mon cousin est étudiant.'],
-  ['هي متزوجة.', 'Elle est mariée.'],
-  ['زوجها طبيب.', 'Son mari est médecin.']
-], [
-  ['My father’s brother is my ___.', ['oncle', 'cousin', 'neveu'], 'oncle', 'Oncle = عم.'],
-  ['My mother’s sister is my ___.', ['tante', 'oncle', 'nièce'], 'tante', 'Tante = خالة.'],
-  ['A man who is married is a ___.', ['mari', 'femme', 'cousin'], 'mari', 'Mari = زوج.'],
-  ['"cousin" means:', ['ابن عم/خال', 'جد', 'زوج'], 'ابن عم/خال', 'Cousin = ابن عم.']
-]),
+L(79,'المدينة والأماكن - توسيع',
+[['Mairie','بلدية'],['Musée','متحف'],['Théâtre','مسرح'],['Cinéma','سينما'],['Stade','ملعب'],['Piscine','مسبح'],['Bibliothèque','مكتبة عامة'],['Super marché','سوبرماركت'],['Boulangerie','مخبز'],['Station','محطة']],
+[['البلدية في وسط المدينة.','La mairie est au centre-ville.'],['نحن نذهب إلى السينما.','Nous allons au cinéma.'],['المسبح قريب من المدرسة.','La piscine est près de l’école.'],['أشتري الخبز من المخبز.','J’achète le pain à la boulangerie.'],['المتحف مفتوح اليوم.','Le musée est ouvert aujourd’hui.']],
+[['We watch films at the ___.',['cinéma','musée','stade'],'cinéma','Cinéma = سينما.'],['We buy bread at the ___.',['boulangerie','mairie','piscine'],'boulangerie','Boulangerie = مخبز.'],['"Stade" means:',['ملعب','مسبح','مسرح'],'ملعب','Stade = ملعب.'],['"Mairie" means:',['بلدية','متحف','مكتبة'],'بلدية','Mairie = بلدية.']],
+{grammarPoint:'أماكن المدينة',grammarNote:'أماكن مهمة: mairie (بلدية), musée (متحف), théâtre (مسرح), cinéma (سينما), stade (ملعب), piscine (مسبح), bibliothèque (مكتبة عامة), boulangerie (مخبز), supermarché (سوبرماركت).',canDo:'أَتعرف على أماكن المدينة وأَستخدمها في الحديث',dialogue:[['Sara','Qu’est-ce qu’il y a dans ta ville ?','ماذا يوجد في مدينتك؟'],['Ahmed','Il y a un musée, un théâtre et un stade.','يوجد متحف ومسرح وملعب.'],['Sara','Tu vas souvent au cinéma ?','هل تذهب غالباً إلى السينما؟'],['Ahmed','Oui, une fois par semaine.','نعم، مرة في الأسبوع.']]}),
 
-L(80, 'المعلومات الشخصية', [
-  ['Nom', 'اسم'], ['Âge', 'عمر'], ['Adresse', 'عنوان'], ['Numéro de téléphone', 'رقم الهاتف'],
-  ['Email', 'بريد إلكتروني'], ['Nationalité', 'جنسية'], ['Marié', 'متزوج'], ['Célibataire', 'أعزب'],
-  ['Profession', 'مهنة'], ['Ville', 'مدينة']
-], [
-  ['ما اسمك؟', 'Quel est ton nom ?'],
-  ['عمري 25 سنة.', 'J’ai 25 ans.'],
-  ['أنا من السودان.', 'Je viens du Soudan.'],
-  ['رقم هاتفي هو 123456.', 'Mon numéro de téléphone est 123456.'],
-  ['أنا طالب.', 'Je suis étudiant.']
-], [
-  ['Quel est ton ___ ?', ['nom', 'adresse', 'âge'], 'nom', 'Nom = اسم.'],
-  ['J’ai ___ 20.', ['20 ans', '20', '20 années'], '20 ans', 'Âge = عمر.'],
-  ['"profession" means:', ['مهنة', 'عمر', 'مدينة'], 'مهنة', 'Profession = مهنة.'],
-  ['A person who is not married is ___.', ['célibataire', 'marié', 'vieux'], 'célibataire', 'Célibataire = أعزب.']
-])
+L(80,'الجسم والصحة - توسيع',
+[['Épaule','كتف'],['Bras','ذراع'],['Jambe','ساق'],['Genou','ركبة'],['Dos','ظهر'],['Cou','رقبة'],['Doigt','إصبع'],['Poitrine','صدر'],['Sang','دم'],['Cœur','قلب']],
+[['يؤلمني ظهري.','J’ai mal au dos.'],['كسرت ذراعي.','Je me suis cassé le bras.'],['ركبتي تؤلمني.','J’ai mal au genou.'],['قلبي ينبض بسرعة.','Mon cœur bat vite.'],['أصبعي مجروح.','Mon doigt est blessé.']],
+[['My ___ hurts.',['dos','cœur','sang'],'dos','Dos = ظهر.'],['I broke my ___.',['bras','sang','cœur'],'bras','Bras = ذراع.'],['"Genou" means:',['ركبة','ساق','كتف'],'ركبة','Genou = ركبة.'],['"Cœur" means:',['قلب','دم','صدر'],'قلب','Cœur = قلب.']],
+{grammarPoint:'أجزاء الجسم والصحة',grammarNote:'أجزاء الجسم: épaule (كتف), bras (ذراع), jambe (ساق), genou (ركبة), dos (ظهر), cou (رقبة), doigt (إصبع), poitrine (صدر), cœur (قلب). للتعبير عن الألم: «J’ai mal au dos» (ظهري يؤلمني).',canDo:'أَصِف أجزاء جسمي وأَتَحدث عن الإصابات والألم',dialogue:[['Médecin','Où avez-vous mal ?','أين يؤلمك؟'],['Ahmed','J’ai mal au dos et au genou.','ظهري وركبتي يؤلمانني.'],['Médecin','Depuis quand ?','منذ متى؟'],['Ahmed','Depuis une semaine.','منذ أسبوع.']]})
 
 );
-
 /* ===== الدروس 81 - 90 ===== */
 window.LESSONS_FR_A1.push(
 
-L(81, 'الإجابات القصيرة', [
-  ['Oui', 'نعم'], ['Non', 'لا'], ['Moi', 'أنا'], ['Toi', 'أنت'],
-  ['Lui', 'هو'], ['Elle', 'هي'], ['Eux', 'هم'], ['Elles', 'هن'],
-  ['Aussi', 'أيضاً'], ['Non plus', 'ولا أنا']
-], [
-  ['هل تحب القهوة؟ نعم.', 'Tu aimes le café ? Oui.'],
-  ['هل هي معلمة؟ لا.', 'Elle est professeur ? Non.'],
-  ['هل تستطيع السباحة؟ نعم.', 'Tu sais nager ? Oui.'],
-  ['هل لديك سيارة؟ لا.', 'As-tu une voiture ? Non.']
-], [
-  ['Tu aimes le thé ? ___, j’aime.', ['Oui', 'Non', 'Pas'], 'Oui', 'إجابة إيجابية.'],
-  ['Il est docteur ? Non, il ___ .', ['n’est pas', 'n’a pas', 'ne fait pas'], 'n’est pas', 'النفي مع est = n’est pas.'],
-  ['Tu peux nager ? Oui, je ___.', ['peux', 'fais', 'suis'], 'peux', 'Oui, je peux.'],
-  ['Short answers start with:', ['Oui / Non', 'Qui / Quoi', 'Où / Quand'], 'Oui / Non', 'تبدأ بـ Oui/Non.']
-]),
+L(81,'الأفعال الانعكاسية - توسيع',
+[['Se souvenir de','يتذكر'],['Se rendre compte','يدرك'],['Se moquer de','يسخر من'],['S’intéresser à','يهتم بـ'],['S’occuper de','يعتني بـ'],['Se marier','يتزوج'],['Se promener','يتنزه'],['Se dépêcher','يستعجل'],['Se tromper','يخطئ'],['S’arrêter','يتوقف']],
+[['أتذكر اسمك.','Je me souviens de ton nom.'],['أهتم بالتاريخ.','Je m’intéresse à l’histoire.'],['أعتني بأخي الصغير.','Je m’occupe de mon petit frère.'],['نتنزه في الحديقة.','Nous nous promenons dans le parc.'],['توقف عند الإشارة.','Arrête-toi au feu.']],
+[['Je ___ de ton nom.',['me souviens','te souviens','se souvient'],'me souviens','مع Je → me.'],['Il ___ à l’histoire.',['s’intéresse','t’intéresses','m’intéresse'],'s’intéresse','مع Il → s’.'],['Nous ___ dans le parc.',['nous promenons','se promènent','vous promenez'],'nous promenons','مع Nous → nous.'],['"Se tromper" means:',['يخطئ','يتوقف','يتزوج'],'يخطئ','Se tromper = يخطئ.']],
+{grammarPoint:'الأفعال الانعكاسية مع حروف الجر',grammarNote:'بعض الأفعال الانعكاسية تحتاج حرف جر: se souvenir de (يتذكر), s’intéresser à (يهتم بـ), s’occuper de (يعتني بـ), se moquer de (يسخر من). الضمير يبقى قبل الفعل: «Je m’intéresse à…».',canDo:'أَستخدم الأفعال الانعكاسية المعقدة في الحديث اليومي',dialogue:[['Sara','Tu t’intéresses à quoi ?','بماذا تهتم؟'],['Ahmed','Je m’intéresse à la musique et au sport.','أهتم بالموسيقى والرياضة.'],['Sara','Tu t’occupes de tes frères ?','هل تعتني بإخوتك؟'],['Ahmed','Oui, je m’occupe de mon petit frère.','نعم، أعتني بأخي الصغير.']]}),
 
-L(82, 'مراجعة أدوات الاستفهام', [
-  ['Quoi', 'ماذا'], ['Où', 'أين'], ['Qui', 'من'], ['Quand', 'متى'], ['Pourquoi', 'لماذا'],
-  ['Comment', 'كيف'], ['Quel', 'أي'], ['À qui', 'لمن'], ['Combien', 'كم (سعر)'],
-  ['Combien de', 'كم (عدد)']
-], [
-  ['ما هذا؟', 'Qu’est-ce que c’est ?'],
-  ['أين تعيش؟', 'Où habites-tu ?'],
-  ['من هو؟', 'Qui est-il ?'],
-  ['كم عمرك؟', 'Quel âge as-tu ?'],
-  ['لماذا أنت حزين؟', 'Pourquoi es-tu triste ?']
-], [
-  ['___ est-ce ? C’est un livre.', ['Qu’', 'Où', 'Qui'], 'Qu’', 'Qu’est-ce que = ماذا.'],
-  ['___ habites-tu ? Au Caire.', ['Où', 'Quand', 'Pourquoi'], 'Où', 'Où = أين.'],
-  ['___ pleures-tu ? Parce que je suis triste.', ['Pourquoi', 'Où', 'Comment'], 'Pourquoi', 'Pourquoi = لماذا.'],
-  ['___ coûte ce sac ?', ['Combien', 'Quel', 'Où'], 'Combien', 'Combien للسعر.']
-]),
+L(82,'الأفعال مع حروف الجر',
+[['Parler à','يتحدث إلى'],['Parler de','يتحدث عن'],['Penser à','يفكر في'],['Penser de','يعطي رأياً في'],['Aller à','يذهب إلى'],['Venir de','يأتي من'],['Avoir besoin de','يحتاج إلى'],['Avoir envie de','يرغب في'],['Essayer de','يحاول أن'],['Commencer à','يبدأ في']],
+[['أتحدث إلى صديقي.','Je parle à mon ami.'],['نتحدث عن الطقس.','Nous parlons du temps.'],['أفكر فيك.','Je pense à toi.'],['أحتاج إلى مساعدتك.','J’ai besoin de ton aide.'],['أرغب في السفر.','J’ai envie de voyager.']],
+[['Je parle ___ mon ami.',['à','de','en'],'à','Parler à = يتحدث إلى.'],['Nous parlons ___ temps.',['du','à','en'],'du','Parler de + le = du.'],['J’ai besoin ___ aide.',['d’','de','du'],'d’','قبل متحرك → d’.'],['"Avoir envie de" means:',['يرغب في','يحتاج إلى','يحاول'],'يرغب في','Avoir envie de = يرغب في.']],
+{grammarPoint:'الأفعال وحروف الجر',grammarNote:'بعض الأفعال تأخذ à: parler à (يتحدث إلى), penser à (يفكر في), commencer à (يبدأ). وبعضها تأخذ de: parler de (يتحدث عن), avoir besoin de (يحتاج), avoir envie de (يرغب), essayer de (يحاول). لا تخلط بينهما!',canDo:'أَستخدم الأفعال مع حروف الجر الصحيحة',dialogue:[['Sara','Tu parles de quoi ?','عن ماذا تتحدث؟'],['Ahmed','Je parle de mon voyage.','أتحدث عن رحلتي.'],['Sara','Tu as envie de voyager où ?','ترغب في السفر إلى أين؟'],['Ahmed','J’ai envie de visiter la France.','أرغب في زيارة فرنسا.']]}),
 
-L(83, 'أسئلة نعم/لا', [
-  ['Est-ce que', 'هل (فعل)'], ['Est-ce qu’il', 'هل هو'], ['Est-ce qu’elle', 'هل هي'],
-  ['Est-ce que tu', 'هل أنت'], ['Est-ce que vous', 'هل أنتم'], ['Puis-je', 'هل يمكنني'],
-  ['As-tu', 'هل لديك'], ['Avez-vous', 'هل لديكم'], ['Vas-tu', 'هل ستذهب'], ['A-t-il', 'هل لديه']
-], [
-  ['هل تعرف أحمد؟', 'Connais-tu Ahmed ?'],
-  ['هل هي هنا؟', 'Est-elle ici ?'],
-  ['هل تستطيع الطهي؟', 'Sais-tu cuisiner ?'],
-  ['هل لديك وقت؟', 'As-tu du temps ?'],
-  ['هل ستأتي غداً؟', 'Vas-tu venir demain ?']
-], [
-  ['___ tu aimes le thé ?', ['Est-ce que', 'Est-ce', 'Es'], 'Est-ce que', 'Est-ce que = هل.'],
-  ['___ elle aime le café ?', ['Est-ce qu’', 'Est-ce que', 'Est-ce'], 'Est-ce qu’', 'Est-ce qu’ قبل مصوت.'],
-  ['Yes/No questions begin with:', ['فعل مساعد أو est-ce que', 'اسم', 'ظرف'], 'فعل مساعد أو est-ce que', 'تبدأ بفعل مساعد.'],
-  ['___ tu sais nager ?', ['Est-ce que', 'Est', 'A'], 'Est-ce que', 'Est-ce que tu sais nager?']
-]),
+L(83,'الماضي - imparfait مقابل passé composé',
+[['Étais','كنت'],['Avais','كان لدي'],['Faisais','كنت أفعل'],['Allais','كنت أذهب'],['Suis allé','ذهبت'],['Ai mangé','أكلت'],['Ai vu','رأيت'],['Soudain','فجأة'],['Pendant que','بينما'],['Quand','عندما']],
+[['كنت أقرأ عندما رن الهاتف.','Je lisais quand le téléphone a sonné.'],['بينما كنت آكل، جاء صديقي.','Pendant que je mangeais, mon ami est arrivé.'],['فجأة سمعت صوتاً.','Soudain, j’ai entendu un bruit.'],['ذهبت إلى السوق أمس.','Je suis allé au marché hier.'],['كان الطقس جميلاً.','Il faisait beau.']],
+[['Imparfait describes:',['وصف/خلفية','حدث مكتمل','خطة مستقبلية'],'وصف/خلفية','Imparfait = وصف مستمر.'],['Passé composé describes:',['حدث مكتمل','وصف','عادة'],'حدث مكتمل','Passé composé = حدث منتهٍ.'],['Je ___ quand le téléphone a sonné.',['lisais','ai lu','lis'],'lisais','خلفية → imparfait.'],['Soudain, j’___ un bruit.',['ai entendu','entendais','entends'],'ai entendu','حدث فجائي → passé composé.']],
+{grammarPoint:'imparfait مقابل passé composé',grammarNote:'imparfait = وصف/خلفية/عادة في الماضي: «Je lisais» (كنت أقرأ). passé composé = حدث مكتمل/مفاجئ: «J’ai lu» (قرأت). غالباً يظهران معاً: «Je lisais quand il est arrivé» (كنت أقرأ عندما وصل).',canDo:'أُميّز بين الماضي المستمر والماضي المكتمل وأَستخدمهما معاً',dialogue:[['Sara','Qu’est-ce que tu faisais quand je t’ai appelé ?','ماذا كنت تفعل عندما اتصلت بك؟'],['Ahmed','Je regardais la télé.','كنت أشاهد التلفاز.'],['Sara','Et après ?','وماذا بعد؟'],['Ahmed','J’ai éteint la télé et je suis sorti.','أطفأت التلفاز وخرجت.']]}),
 
-L(84, 'حروف جر الزمن', [
-  ['En', 'في (شهر/سنة)'], ['Le', 'في (يوم)'], ['À', 'في (ساعة)'],
-  ['Avant', 'قبل'], ['Après', 'بعد'], ['Pendant', 'خلال'], ['Jusqu’à', 'حتى'],
-  ['Depuis', 'منذ'], ['Pour', 'لمدة'], ['De', 'من']
-], [
-  ['في الصباح.', 'Le matin.'],
-  ['يوم الجمعة.', 'Le vendredi.'],
-  ['الساعة الثالثة.', 'À trois heures.'],
-  ['قبل الغداء.', 'Avant le déjeuner.'],
-  ['بعد المدرسة.', 'Après l’école.']
-], [
-  ['Je te verrai ___ vendredi.', ['le', 'en', 'à'], 'le', 'Le مع أيام الأسبوع.'],
-  ['On se rencontre ___ 5h.', ['à', 'en', 'le'], 'à', 'À مع الساعة.'],
-  ['Il fait chaud ___ été.', ['en', 'le', 'à'], 'en', 'En مع الفصول.'],
-  ['___ la réunion, nous avons déjeuné.', ['Après', 'À', 'En'], 'Après', 'Après = بعد.']
-]),
+L(84,'الأفعال مع الضمائر المفعول',
+[['Le','ـه (مذكر)'],['La','ـها (مؤنث)'],['Les','ـهم / ـهما'],['Lui','له / لها'],['Leur','لهم'],['Me','ني'],['Te','ك'],['Nous','نا'],['Vous','كم'],['Se','نفسه']],
+[['أراه كل يوم.','Je le vois chaque jour.'],['أحبها كثيراً.','Je l’aime beaucoup.'],['سأخبره بالحقيقة.','Je vais lui dire la vérité.'],['أعطيهم الكتاب.','Je leur donne le livre.'],['هي تساعدني.','Elle m’aide.']],
+[['Je ___ vois chaque jour. (أحمد)',['le','la','les'],'le','مفعول مباشر مذكر → le.'],['Je ___ aime beaucoup. (سارة)',['l’','le','la'],'l’','قبل متحرك → l’.'],['Je vais ___ dire. (لأحمد)',['lui','le','la'],'lui','مفعول غير مباشر → lui.'],['Je ___ donne le livre. (لهم)',['leur','les','lui'],'leur','جمع غير مباشر → leur.']],
+{grammarPoint:'الضمائر المفعول',grammarNote:'مفعول مباشر (COD): me, te, le/la, nous, vous, les. مفعول غير مباشر (COI): me, te, lui, nous, vous, leur. الضمير يوضع قبل الفعل: «Je le vois» (أراه). مع النفي: «Je ne le vois pas».',canDo:'أَستخدم الضمائر لتفادي تكرار الأسماء',dialogue:[['Sara','Tu aimes ce livre ?','هل تحب هذا الكتاب؟'],['Ahmed','Oui, je l’aime beaucoup.','نعم، أحبه كثيراً.'],['Sara','Tu le lis souvent ?','هل تقرأه غالباً؟'],['Ahmed','Oui, je le lis chaque soir.','نعم، أقرأه كل مساء.']]}),
 
-L(85, 'مراجعة حروف جر المكان', [
-  ['Dans', 'في'], ['Sur', 'على'], ['À', 'عند'], ['Sous', 'تحت'],
-  ['Au-dessus de', 'فوق'], ['Derrière', 'خلف'], ['Devant', 'أمام'], ['Entre', 'بين'],
-  ['Parmi', 'بين (أكثر من 2)'], ['Près de', 'قريب من']
-], [
-  ['الكتاب على الطاولة.', 'Le livre est sur la table.'],
-  ['القطة تحت الكرسي.', 'Le chat est sous la chaise.'],
-  ['أنا في المنزل.', 'Je suis à la maison.'],
-  ['البنك بين المدرسة والمستشفى.', 'La banque est entre l’école et l’hôpital.'],
-  ['السيارة أمام المنزل.', 'La voiture est devant la maison.']
-], [
-  ['Le stylo est ___ le bureau.', ['sur', 'dans', 'sous'], 'sur', 'Sur = على.'],
-  ['Je suis ___ maison.', ['à la', 'dans', 'sur'], 'à la', 'À la maison تعبير ثابت.'],
-  ['Elle est ___ la porte.', ['derrière', 'dans', 'à'], 'derrière', 'Derrière = خلف.'],
-  ['Entre is used with:', ['شيئين', 'ثلاثة', 'واحد'], 'شيئين', 'Entre بين شيئين.']
-]),
+L(85,'الأفعال الشرطية: vouloir / pouvoir / devoir',
+[['Vouloir','يريد'],['Pouvoir','يستطيع'],['Devoir','يجب'],['Falloir','ينبغي'],['Aimer','يحب'],['Préférer','يفضل'],['Souhaiter','يتمنى'],['Il faut','يجب'],['Obligatoire','إلزامي'],['Interdit','ممنوع']],
+[['أريد كوباً من الماء.','Je veux un verre d’eau.'],['هل يمكنني الدخول؟','Puis-je entrer ?'],['يجب أن أدرس.','Je dois étudier.'],['يجب الحذر.','Il faut faire attention.'],['أودّ أن أطلب.','Je voudrais commander.']],
+[['Je ___ étudier.',['dois','peux','veux'],'dois','Devoir = يجب.'],['Tu ___ venir demain ?',['peux','dois','veux'],'peux','Pouvoir = يستطيع.'],['Il ___ faire attention.',['faut','doit','peut'],'faut','Il faut = يجب (غير شخصي).'],['"Devoir" means:',['يجب','يريد','يستطيع'],'يجب','Devoir = يجب.']],
+{grammarPoint:'الأفعال الشرطية',grammarNote:'vouloir (يريد): Je veux, Tu veux, Il veut, Nous voulons, Vous voulez, Ils veulent. pouvoir (يستطيع): Je peux, Tu peux, Il peut, Nous pouvons, Vous pouvez, Ils peuvent. devoir (يجب): Je dois, Tu dois, Il doit, Nous devons, Vous devez, Ils doivent. il faut = يجب (غير شخصي).',canDo:'أُعبّر عن الإرادة والقدرة والواجب',dialogue:[['Sara','Tu veux venir avec moi ?','هل تريد المجيء معي؟'],['Ahmed','Oui, je veux bien. Mais je dois étudier.','نعم، أريد. لكن يجب أن أدرس.'],['Sara','Tu peux étudier après.','يمكنك الدراسة بعد ذلك.'],['Ahmed','D’accord, je viens.','حسناً، آتي.']]}),
 
-L(86, 'ظروف الكيفية', [
-  ['Rapidement', 'بسرعة'], ['Lentement', 'ببطء'], ['Soigneusement', 'بحذر'], ['Fort', 'بقوة'],
-  ['Doucement', 'بهدوء'], ['Bien', 'بشكل جيد'], ['Mal', 'بشكل سيئ'], ['Facilement', 'بسهولة'],
-  ['Sérieusement', 'بجد'], ['Vite', 'سريعاً']
-], [
-  ['هو يعمل بسرعة.', 'Il travaille rapidement.'],
-  ['هي تدرس بجد.', 'Elle étudie sérieusement.'],
-  ['اقرأ ببطء.', 'Lis lentement.'],
-  ['تحدث بهدوء.', 'Parle doucement.'],
-  ['هو يتحدث الفرنسية بشكل جيد.', 'Il parle bien français.']
-], [
-  ['Il court ___.', ['rapidement', 'rapide', 'rapidité'], 'rapidement', 'Rapidement = بسرعة.'],
-  ['Elle chante ___.', ['bien', 'bon', 'meilleur'], 'bien', 'Bien = ظرف bon.'],
-  ['"bien" is the adverb of:', ['bon', 'bien', 'meilleur'], 'bon', 'Bien ظرف bon.'],
-  ['"lentement" means:', ['ببطء', 'بسرعة', 'بهدوء'], 'ببطء', 'Lentement = ببطء.']
-]),
+L(86,'الطعام والمطعم - توسيع',
+[['Entrée','مقبلات'],['Plat principal','طبق رئيسي'],['Dessert','حلوى'],['Boisson','مشروب'],['Viande','لحم'],['Poisson','سمك'],['Légumes','خضار'],['Épicé','حار'],['Sucré','حلو'],['Salé','مالح']],
+[['ماذا تأخذ كمقبلات؟','Que prenez-vous en entrée ?'],['الطبق الرئيسي لحم مشوي.','Le plat principal est de la viande grillée.'],['أريد حلوى بالشوكولاتة.','Je voudrais un dessert au chocolat.'],['هذا الطبق حار جداً.','Ce plat est très épicé.'],['ما المشروب؟','Quelle est la boisson ?']],
+[['The first course is the ___.',['entrée','dessert','boisson'],'entrée','Entrée = مقبلات.'],['The last course is the ___.',['dessert','entrée','plat'],'dessert','Dessert = حلوى.'],['"Épicé" means:',['حار','حلو','مالح'],'حار','Épicé = حار.'],['"Salé" means:',['مالح','حلو','حار'],'مالح','Salé = مالح.']],
+{grammarPoint:'وجبة كاملة',grammarNote:'وجبة كاملة: entrée (مقبلات) + plat principal (طبق رئيسي) + dessert (حلوى). المشروبات: boisson. أوصاف: sucré (حلو), salé (مالح), épicé (حار), grillé (مشوي).',canDo:'أَطلب وجبة كاملة وأَصِف الأطباق',dialogue:[['Serveur','Vous prenez une entrée ?','هل تأخذ مقبلات؟'],['Sara','Oui, une salade.','نعم، سلطة.'],['Serveur','Et comme plat ?','وكطبق رئيسي؟'],['Sara','Un poisson grillé, s’il vous plaît.','سمك مشوي، من فضلك.']]}),
 
-L(87, 'الفرق بين aimer و voudrais', [
-  ['Aimer', 'يحب (عام)'], ['Vouloir', 'يريد'], ['Voudrais', 'أود (محدد)'], ['Adorer', 'يعشق'],
-  ['Préférer', 'يفضل'], ['Détester', 'يكره'], ['Thé', 'شاي'],
-  ['Café', 'قهوة'], ['Jus', 'عصير'], ['Eau', 'ماء']
-], [
-  ['أحب القهوة.', 'J’aime le café.'],
-  ['أود قهوة.', 'Je voudrais un café.'],
-  ['هل تود الجلوس؟', 'Voudriez-vous vous asseoir ?'],
-  ['أفضل الشاي.', 'Je préfère le thé.'],
-  ['أريد بعض الماء.', 'Je veux de l’eau.']
-], [
-  ['Je ___ de l’eau maintenant.', ['voudrais', 'aime', 'adore'], 'voudrais', 'Voudrais = أود (محدد).'],
-  ['J’___ beaucoup le thé.', ['aime', 'voudrais', 'suis'], 'aime', 'Aimer = يحب عام.'],
-  ['"voudrais" is more:', ['مهذب', 'وقح', 'غاضب'], 'مهذب', 'Voudrais أكثر تهذيباً.'],
-  ['Après "voudrais" we use:', ['اسم أو مصدر', 'مضارع', 'ماضٍ'], 'اسم أو مصدر', 'voudrais + اسم/مصدر.']
-]),
+L(87,'التسوق - توسيع',
+[['Soldes','تخفيضات'],['Réduction','خصم'],['Taille','مقاس'],['Essayer','يجرّب'],['Caisse','صندوق الدفع'],['Panier','سلة'],['Carte','بطاقة'],['Espèces','نقد'],['Reçu','إيصال'],['Rembourser','يُعيد المال']],
+[['هل توجد تخفيضات؟','Y a-t-il des soldes ?'],['ما مقاسك؟','Quelle est votre taille ?'],['هل يمكنني تجربة هذا؟','Puis-je essayer ceci ?'],['أدفع بالبطاقة.','Je paie par carte.'],['هل يمكنني استرجاع المال؟','Puis-je être remboursé ?']],
+[['We try on clothes in the ___.',['cabine','caisse','panier'],'cabine','Cabine = غرفة القياس.'],['"Taille" means:',['مقاس','خصم','سعر'],'مقاس','Taille = مقاس.'],['"Réduction" means:',['خصم','إيصال','بطاقة'],'خصم','Réduction = خصم.'],['You pay at the ___.',['caisse','panier','taille'],'caisse','Caisse = صندوق الدفع.']],
+{grammarPoint:'التسوق المتقدم',grammarNote:'عبارات: «Je voudrais essayer…» (أريد تجربة…). «Quelle taille ?» (أي مقاس؟). «C’est en solde» (إنه في تخفيض). «Je paie par carte / en espèces» (أدفع بالبطاقة/نقداً). «Puis-je avoir un reçu ?» (هل يمكنني الحصول على إيصال؟).',canDo:'أَتسوق بثقة وأَسأل عن المقاسات والخصومات',dialogue:[['Vendeuse','Je peux vous aider ?','هل يمكنني مساعدتك؟'],['Sara','Oui, je voudrais essayer cette robe en taille 38.','نعم، أريد تجربة هذا الفستان مقاس 38.'],['Vendeuse','La cabine est à droite.','غرفة القياس على اليمين.'],['Sara','Merci. Vous acceptez les cartes ?','شكراً. هل تقبلون البطاقات؟']]}),
 
-L(88, 'too / very / really', [
-  ['Trop', 'أكثر من اللازم'], ['Très', 'جداً'], ['Vraiment', 'حقاً'], ['Tellement', 'جداً'],
-  ['Assez', 'كفاية'], ['Beaucoup', 'كثير'], ['Un peu', 'قليلاً'],
-  ['Extrêmement', 'للغاية'], ['Plutôt', 'إلى حد ما'], ['Trop peu', 'قليل جداً']
-], [
-  ['هذا كبير جداً.', 'C’est trop grand.'],
-  ['أنا متعب جداً.', 'Je suis très fatigué.'],
-  ['الفيلم ممتع حقاً.', 'Le film est vraiment intéressant.'],
-  ['هذا صعب جداً.', 'C’est tellement difficile.'],
-  ['هذا جيد بما يكفي.', 'C’est assez bien.']
-], [
-  ['Le café est ___ chaud pour boire.', ['trop', 'très', 'vraiment'], 'trop', 'Trop + صفة = أكثر من اللازم.'],
-  ['Je suis ___ content aujourd’hui.', ['très', 'trop', 'assez'], 'très', 'Très = جداً (إيجابي).'],
-  ['"vraiment" means:', ['حقاً', 'أيضاً', 'فقط'], 'حقاً', 'Vraiment = حقاً.'],
-  ['Opposite of "trop":', ['assez', 'très', 'beaucoup'], 'assez', 'Assez = كفاية.']
-]),
+L(88,'السفر - توسيع',
+[['Voyage','رحلة'],['Destination','وجهة'],['Itinéraire','مسار'],['Excursion','رحلة قصيرة'],['Hébergement','إقامة'],['Guide','مرشد'],['Souvenir','تذكار'],['Douane','جمارك'],['Frontière','حدود'],['Visa','تأشيرة']],
+[['ما وجهتك؟','Quelle est votre destination ?'],['نحن في رحلة قصيرة إلى الجبل.','Nous faisons une excursion à la montagne.'],['أحتاج إلى تأشيرة.','J’ai besoin d’un visa.'],['أين الجمارك؟','Où est la douane ?'],['المرشد السياحي مفيد.','Le guide touristique est utile.']],
+[['Where are you going?',['destination','frontière','douane'],'destination','Destination = وجهة.'],['We go on a short trip:',['excursion','voyage','itinéraire'],'excursion','Excursion = رحلة قصيرة.'],['"Frontière" means:',['حدود','جمارك','تأشيرة'],'حدود','Frontière = حدود.'],['"Visa" means:',['تأشيرة','جواز','تذكرة'],'تأشيرة','Visa = تأشيرة.']],
+{grammarPoint:'مفردات السفر',grammarNote:'مفردات: destination (وجهة), itinéraire (مسار), excursion (رحلة قصيرة), hébergement (إقامة), guide touristique (مرشد سياحي), douane (جمارك), frontière (حدود), visa (تأشيرة).',canDo:'أُخطّط لرحلة وأَتعامل مع إجراءات السفر',dialogue:[['Sara','Tu as un visa pour la France ?','هل لديك تأشيرة لفرنسا؟'],['Ahmed','Oui, je l’ai eu la semaine dernière.','نعم، حصلت عليها الأسبوع الماضي.'],['Sara','Tu voyages quand ?','متى تسافر؟'],['Ahmed','Je pars demain matin.','أسافر غداً صباحاً.']]}),
 
-L(89, 'مراجعة some / any / much / many', [
-  ['Du', 'بعض'], ['De la', 'بعض'], ['De l’', 'بعض'], ['Beaucoup de', 'كثير'],
-  ['Peu de', 'قليل'], ['Quelques', 'بعض'], ['Tout', 'كل'],
-  ['Aucun', 'لا شيء'], ['Assez de', 'كفاية'], ['Combien de', 'كم']
-], [
-  ['عندي بعض الماء.', 'J’ai de l’eau.'],
-  ['ليس لدي أطفال.', 'Je n’ai pas d’enfants.'],
-  ['كم من الوقت؟', 'Combien de temps ?'],
-  ['كثير من الناس.', 'Beaucoup de gens.'],
-  ['قليل من المال.', 'Peu d’argent.']
-], [
-  ['J’ai ___ argent.', ['de l’', 'beaucoup', 'des'], 'de l’', 'De l’ + مصوت.'],
-  ['As-tu ___ frères ?', ['des', 'du', 'de la'], 'des', 'Des في السؤال.'],
-  ['"peu" is used with:', ['غير المعدود', 'المعدود', 'كلاهما'], 'غير المعدود', 'Peu مع غير المعدود.'],
-  ['"beaucoup de" is used with:', ['الاثنين', 'المعدود فقط', 'غير المعدود فقط'], 'الاثنين', 'Beaucoup de مع الاثنين.']
-]),
+L(89,'الحي والمدينة - توسيع',
+[['Quartier','حي'],['Centre-ville','وسط المدينة'],['Banlieue','ضاحية'],['Avenue','جادة'],['Boulevard','شارع واسع'],['Place','ساحة'],['Immeuble','عمارة'],['Bâtiment','مبنى'],['Pont','جسر'],['Tunnel','نفق']],
+[['أسكن في حي هادئ.','J’habite dans un quartier calme.'],['وسط المدينة مزدحم.','Le centre-ville est bondé.'],['البنك في الجادة الرئيسية.','La banque est sur l’avenue principale.'],['المبنى قديم.','Le bâtiment est vieux.'],['نعبر الجسر.','Nous traversons le pont.']],
+[['I live in a quiet ___.',['quartier','avenue','pont'],'quartier','Quartier = حي.'],['The city center is ___.',['bondé','calme','petit'],'bondé','Bondé = مزدحم.'],['"Banlieue" means:',['ضاحية','حي','مركز'],'ضاحية','Banlieue = ضاحية.'],['"Pont" means:',['جسر','نفق','ساحة'],'جسر','Pont = جسر.']],
+{grammarPoint:'وصف المدينة',grammarNote:'أماكن: quartier (حي), centre-ville (وسط المدينة), banlieue (ضاحية), avenue (جادة), boulevard (شارع واسع), place (ساحة). أوصاف: bondé (مزدحم), calme (هادئ), animé (حيوي), moderne (حديث).',canDo:'أَصِف الحي والمدينة التي أَعيش فيها',dialogue:[['Sara','Comment est ton quartier ?','كيف هو حيّك؟'],['Ahmed','Il est calme et agréable.','إنه هادئ ولطيف.'],['Sara','C’est loin du centre-ville ?','هل هو بعيد عن وسط المدينة؟'],['Ahmed','Non, c’est à dix minutes.','لا، إنه على بعد عشر دقائق.']]}),
 
-L(90, 'الأفعال الناقصة: devoir / falloir', [
-  ['Devoir', 'يجب'], ['Ne pas devoir', 'لا يجب'], ['Falloir', 'يجب (غير شخصي)'],
-  ['Il faut', 'يجب'], ['Interdit', 'ممنوع'], ['Permis', 'مسموح'],
-  ['Conseiller', 'ينصح'], ['Obligatoire', 'إلزامي'], ['Facultatif', 'اختياري'], ['Autorisé', 'مسموح']
-], [
-  ['يجب أن أذهب.', 'Je dois partir.'],
-  ['ممنوع التدخين هنا.', 'Il est interdit de fumer ici.'],
-  ['عليّ العمل اليوم.', 'Je dois travailler aujourd’hui.'],
-  ['يجب أن ترتاح.', 'Tu devrais te reposer.'],
-  ['يجب أن نذهب.', 'Il faut partir.']
-], [
-  ['Il est ___ de fumer ici.', ['interdit', 'permis', 'obligatoire'], 'interdit', 'Interdit = ممنوع.'],
-  ['Je ___ partir.', ['dois', 'doit', 'devons'], 'dois', 'Devoir مع Je = dois.'],
-  ['"conseiller" is used for:', ['النصيحة', 'الأمر القوي', 'الطلب'], 'النصيحة', 'Conseiller = ينصح.'],
-  ['"il faut" means:', ['يجب', 'ممنوع', 'مسموح'], 'يجب', 'Il faut = يجب.']
-])
+L(90,'الأفعال المتعدية واللازمة',
+[['Regarder','يشاهد'],['Écouter','يستمع'],['Acheter','يشتري'],['Vendre','يبيع'],['Donner','يعطي'],['Prendre','يأخذ'],['Apporter','يُحضر'],['Emporter','يأخذ معه'],['Ouvrir','يفتح'],['Fermer','يُغلق']],
+[['أشاهد التلفاز.','Je regarde la télé.'],['أستمع إلى الموسيقى.','J’écoute de la musique.'],['أشتري الخبز.','J’achète du pain.'],['أعطيه الكتاب.','Je lui donne le livre.'],['أفتح النافذة.','J’ouvre la fenêtre.']],
+[['Je ___ la télé.',['regarde','écoute','ouvre'],'regarde','Regarder = يشاهد.'],['J’___ de la musique.',['écoute','regarde','achète'],'écoute','Écouter = يستمع.'],['J’___ la fenêtre.',['ouvre','ferme','donne'],'ouvre','Ouvrir = يفتح.'],['"Emporter" means:',['يأخذ معه','يُحضر','يبيع'],'يأخذ معه','Emporter = يأخذ معه.']],
+{grammarPoint:'أفعال متعدية ولازمة',grammarNote:'أفعال متعدية (تحتاج مفعولاً مباشراً): regarder, écouter, acheter, ouvrir, fermer. أفعال لازمة (لا تحتاج مفعولاً): aller, venir, arriver, partir. «Apporter» = يُحضر إلى هنا, «Emporter» = يأخذ معه بعيداً.',canDo:'أَستخدم الأفعال المتعدية واللازمة بشكل صحيح',dialogue:[['Sara','Qu’est-ce que tu regardes ?','ماذا تشاهد؟'],['Ahmed','Je regarde un film français.','أشاهد فيلماً فرنسياً.'],['Sara','Tu écoutes de la musique aussi ?','هل تستمع إلى الموسيقى أيضاً؟'],['Ahmed','Oui, j’écoute de la musique chaque jour.','نعم، أستمع إلى الموسيقى كل يوم.']]})
 
 );
 
 /* ===== الدروس 91 - 100 ===== */
 window.LESSONS_FR_A1.push(
 
-L(91, 'مراجعة: الأزمنة الحاضرة', [
-  ['Présent', 'المضارع البسيط'], ['Présent progressif', 'المضارع المستمر'],
-  ['Toujours', 'دائماً'], ['Maintenant', 'الآن'], ['Chaque jour', 'كل يوم'],
-  ['En ce moment', 'في هذه اللحظة'], ['Souvent', 'غالباً'], ['Actuellement', 'حالياً'],
-  ['Aujourd’hui', 'اليوم'], ['Ce soir', 'الليلة']
-], [
-  ['أعمل كل يوم.', 'Je travaille chaque jour.'],
-  ['أنا أعمل الآن.', 'Je travaille maintenant.'],
-  ['دائماً أشرب القهوة.', 'Je bois toujours du café.'],
-  ['أدرس الفرنسية حالياً.', 'J’étudie le français actuellement.'],
-  ['هي تلعب التنس الآن.', 'Elle joue au tennis maintenant.']
-], [
-  ['J’___ français chaque jour.', ['étudie', 'étudiais', 'étudierai'], 'étudie', 'عادة يومية = présent.'],
-  ['Elle ___ la télé maintenant.', ['regarde', 'regardait', 'regardera'], 'regarde', 'الآن = présent.'],
-  ['Présent simple is used for:', ['العادات', 'الآن', 'الماضي'], 'العادات', 'للعادات والروتين.'],
-  ['Présent progressif is used for:', ['الآن', 'كل يوم', 'أمس'], 'الآن', 'للأحداث الحالية.']
-]),
+L(91,'التعبيرات الشائعة والعبارات',
+[['Bien sûr','بالطبع'],['D’accord','حسناً'],['Pas de problème','لا مشكلة'],['Ça va','كيف الحال'],['Ça ne fait rien','لا بأس'],['Tant pis','ليت / للأسف'],['Tant mieux','الأفضل'],['En fait','في الواقع'],['Par exemple','مثلاً'],['C’est-à-dire','أعني']],
+[['بالطبع، سأساعدك.','Bien sûr, je vais t’aider.'],['حسناً، أراك غداً.','D’accord, à demain.'],['لا مشكلة، أنا آسف.','Pas de problème, je suis désolé.'],['كيف الحال؟','Ça va ?'],['مثلاً، أحب القهوة.','Par exemple, j’aime le café.']],
+[['"Bien sûr" means:',['بالطبع','ربما','أبداً'],'بالطبع','Bien sûr = بالطبع.'],['"D’accord" means:',['حسناً','لا','ربما'],'حسناً','D’accord = حسناً.'],['"Par exemple" means:',['مثلاً','في الواقع','أعني'],'مثلاً','Par exemple = مثلاً.'],['"En fait" means:',['في الواقع','بالطبع','أبداً'],'في الواقع','En fait = في الواقع.']],
+{grammarPoint:'العبارات الشائعة',grammarNote:'عبارات تُستخدم يومياً: bien sûr (بالطبع), d’accord (حسناً), pas de problème (لا مشكلة), ça va (كيف الحال), ça ne fait rien (لا بأس), en fait (في الواقع), par exemple (مثلاً), c’est-à-dire (أعني).',canDo:'أَستخدم العبارات الشائعة في المحادثات اليومية',dialogue:[['Sara','Tu peux m’aider ?','هل يمكنك مساعدتي؟'],['Ahmed','Bien sûr ! Pas de problème.','بالطبع! لا مشكلة.'],['Sara','Merci beaucoup.','شكراً جزيلاً.'],['Ahmed','Ça ne fait rien.','لا بأس.']]}),
 
-L(92, 'مراجعة: الماضي والمستقبل', [
-  ['Passé composé', 'الماضي المركب'], ['Imparfait', 'الماضي الناقص'], ['Étais', 'كنت'],
-  ['Étions', 'كنا'], ['Allé', 'ذهب'], ['Vais', 'سوف'], ['Vais aller', 'سأذهب'],
-  ['Hier', 'أمس'], ['Demain', 'غداً'], ['La semaine dernière', 'الأسبوع الماضي']
-], [
-  ['ذهبت أمس.', 'Je suis allé hier.'],
-  ['سأذهب غداً.', 'Je vais aller demain.'],
-  ['كنت طالباً.', 'J’étais étudiant.'],
-  ['سأدرس.', 'Je vais étudier.'],
-  ['الأسبوع الماضي زرت جدي.', 'La semaine dernière, j’ai visité mon grand-père.']
-], [
-  ['Je ___ au marché hier.', ['suis allé', 'vais', 'irai'], 'suis allé', 'Hier = passé composé.'],
-  ['Je ___ voyager demain.', ['vais', 'suis', 'ai'], 'vais', 'Demain = aller + infinitif.'],
-  ['Past of "je suis":', ['j’étais', 'j’ai été', 'je serai'], 'j’étais', 'Imparfait de être.'],
-  ['Future of "je joue":', ['je vais jouer', 'j’ai joué', 'je jouais'], 'je vais jouer', 'المستقبل: aller + infinitif.']
-]),
+L(92,'التعبير عن الرأي',
+[['Je pense que','أعتقد أن'],['Je crois que','أظن أن'],['À mon avis','في رأيي'],['Selon moi','حسب رأيي'],['Je suis d’accord','أوافق'],['Je ne suis pas d’accord','لا أوافق'],['C’est vrai','هذا صحيح'],['C’est faux','هذا خطأ'],['Peut-être','ربما'],['Absolument','قطعاً']],
+[['أعتقد أن هذا جيد.','Je pense que c’est bien.'],['في رأيي، الفيلم رائع.','À mon avis, le film est génial.'],['أوافق معك.','Je suis d’accord avec toi.'],['لا أوافق على ذلك.','Je ne suis pas d’accord.'],['هذا صحيح تماماً.','C’est absolument vrai.']],
+[['___ mon avis, c’est bien.',['À','De','En'],'À','À mon avis = في رأيي.'],['Je suis ___ avec toi.',['d’accord','pense','crois'],'d’accord','Être d’accord = يوافق.'],['"C’est faux" means:',['هذا خطأ','هذا صحيح','ربما'],'هذا خطأ','Faux = خطأ.'],['"Absolument" means:',['قطعاً','ربما','أبداً'],'قطعاً','Absolument = قطعاً.']],
+{grammarPoint:'التعبير عن الرأي',grammarNote:'عبارات الرأي: «Je pense que…» (أعتقد أن…), «Je crois que…» (أظن أن…), «À mon avis…» (في رأيي…), «Je suis d’accord» (أوافق), «Je ne suis pas d’accord» (لا أوافق). «C’est vrai/faux» (صحيح/خطأ).',canDo:'أُعبّر عن رأيي وأوافق أو أختلف مع الآخرين',dialogue:[['Sara','À mon avis, ce film est génial.','في رأيي، هذا الفيلم رائع.'],['Ahmed','Je ne suis pas d’accord. Il est ennuyeux.','لا أوافق. إنه ممل.'],['Sara','Pourquoi ?','لماذا؟'],['Ahmed','Parce que l’histoire est trop longue.','لأن القصة طويلة جداً.']]}),
 
-L(93, 'مراجعة: تكوين الأسئلة', [
-  ['Est-ce que', 'هل'], ['Est-ce qu’il', 'هل هو'], ['A-t-il', 'هل لديه'],
-  ['A-t-elle', 'هل لديها'], ['Puis-je', 'هل يمكنني'], ['As-tu', 'هل لديك'],
-  ['Wh-words', 'أدوات الاستفهام'], ['Inversion', 'قلب الفعل'], ['Auxiliaire', 'فعل مساعد'],
-  ['Question directe', 'سؤال مباشر']
-], [
-  ['هل تعرف أحمد؟', 'Connais-tu Ahmed ?'],
-  ['أين ذهبت؟', 'Où es-tu allé ?'],
-  ['متى ستأتي؟', 'Quand viendras-tu ?'],
-  ['لماذا تأخرت؟', 'Pourquoi es-tu en retard ?'],
-  ['هل هي في المنزل؟', 'Est-elle à la maison ?']
-], [
-  ['___ tu aimes le thé ?', ['Est-ce que', 'Est-ce', 'Es'], 'Est-ce que', 'Est-ce que = هل.'],
-  ['___ elle est allée hier ?', ['Où', 'Quand', 'Qui'], 'Où', 'Où = أين.'],
-  ['Wh-questions start with:', ['أداة استفهام', 'فعل', 'اسم'], 'أداة استفهام', 'تبدأ بأداة استفهام.'],
-  ['Yes/No questions start with:', ['فعل مساعد', 'اسم', 'ظرف'], 'فعل مساعد', 'تبدأ بفعل مساعد.']
-]),
+L(93,'الطلبات المهذبة',
+[['S’il vous plaît','من فضلك'],['S’il te plaît','من فضلك (غير رسمي)'],['Excusez-moi','عذراً'],['Pardon','عفواً'],['Je voudrais','أود'],['Pourriez-vous','هل يمكنكم'],['Puis-je','هل يمكنني'],['Auriez-vous','هل لديكم'],['Merci de','شكراً على'],['Je vous en prie','عفواً']],
+[['هل يمكنكم مساعدتي؟','Pourriez-vous m’aider ?'],['هل يمكنني الدخول؟','Puis-je entrer ?'],['أود كوباً من الماء.','Je voudrais un verre d’eau.'],['عذراً، أين المحطة؟','Excusez-moi, où est la gare ?'],['شكراً على مساعدتكم.','Merci de votre aide.']],
+[['___ m’aider ? (formal)',['Pourriez-vous','Peux-tu','Puis-je'],'Pourriez-vous','صيغة رسمية مهذبة.'],['___ entrer ?',['Puis-je','Pourriez-vous','Je voudrais'],'Puis-je','Puis-je = هل يمكنني.'],['Je ___ un café.',['voudrais','veux','peux'],'voudrais','Voudrais = أود (مهذب).'],['"Je vous en prie" means:',['عفواً','شكراً','من فضلك'],'عفواً','Je vous en prie = عفواً.']],
+{grammarPoint:'الطلبات المهذبة',grammarNote:'للطلبات المهذبة: «Je voudrais…» (أود…), «Pourriez-vous…?» (هل يمكنكم…؟), «Puis-je…?» (هل يمكنني…؟), «Auriez-vous…?» (هل لديكم…؟). «S’il vous plaît» (رسمي), «S’il te plaît» (غير رسمي).',canDo:'أُقدّم طلبات مهذبة في المواقف الرسمية وغير الرسمية',dialogue:[['Sara','Excusez-moi, pourriez-vous m’aider ?','عذراً، هل يمكنكم مساعدتي؟'],['Ahmed','Bien sûr, je vous en prie.','بالطبع، عفواً.'],['Sara','Je voudrais trouver la pharmacie.','أود إيجاد الصيدلية.'],['Ahmed','Elle est à droite.','إنها على اليمين.']]}),
 
-L(94, 'الأرقام والكميات', [
-  ['Un', 'واحد'], ['Dix', 'عشرة'], ['Vingt', 'عشرون'], ['Cent', 'مئة'], ['Mille', 'ألف'],
-  ['Moitié', 'نصف'], ['Quart', 'ربع'], ['Double', 'ضعف'], ['Paire', 'زوج'],
-  ['Douzaine', 'دستة']
-], [
-  ['مئة قلم.', 'Cent stylos.'],
-  ['ألف شخص.', 'Mille personnes.'],
-  ['نصف الكعكة.', 'La moitié du gâteau.'],
-  ['كيلو تفاح.', 'Un kilo de pommes.'],
-  ['اشتريت دستة بيض.', 'J’ai acheté une douzaine d’œufs.']
-], [
-  ['100 =', ['cent', 'mille', 'dix'], 'cent', '100 = cent.'],
-  ['1,000 =', ['mille', 'cent', 'un million'], 'mille', '1,000 = mille.'],
-  ['Half of 10 =', ['5', '2', '20'], '5', 'نصف العشرة خمسة.'],
-  ['Une douzaine =', ['12', '10', '20'], '12', 'الدستة 12.']
-]),
+L(94,'التعبير عن الوقت الماضي',
+[['Hier','أمس'],['Avant-hier','أول أمس'],['La semaine dernière','الأسبوع الماضي'],['Le mois dernier','الشهر الماضي'],['L’année dernière','السنة الماضية'],['Il y a','منذ'],['Quand','عندما'],['À l’époque','في ذلك الوقت'],['Autrefois','قديماً'],['Récemment','مؤخراً']],
+[['ذهبت إلى السوق أمس.','Je suis allé au marché hier.'],['قابلته الأسبوع الماضي.','Je l’ai rencontré la semaine dernière.'],['منذ سنة، كنت طالباً.','Il y a un an, j’étais étudiant.'],['عندما كنت صغيراً، كنت أحب اللعب.','Quand j’étais petit, j’aimais jouer.'],['مؤخراً، غيرت عملي.','Récemment, j’ai changé de travail.']],
+[['I went ___ yesterday.',['hier','demain','maintenant'],'hier','Hier = أمس.'],['I saw him ___ last week.',['la semaine dernière','la semaine prochaine','aujourd’hui'],'la semaine dernière','الأسبوع الماضي.'],['"Il y a" means:',['منذ','غداً','الآن'],'منذ','Il y a = منذ.'],['"Autrefois" means:',['قديماً','مؤخراً','قريباً'],'قديماً','Autrefois = قديماً.']],
+{grammarPoint:'ظروف الزمن الماضي',grammarNote:'تعبيرات الماضي: hier (أمس), avant-hier (أول أمس), la semaine dernière (الأسبوع الماضي), le mois dernier (الشهر الماضي), l’année dernière (السنة الماضية), il y a (منذ), autrefois (قديماً), récemment (مؤخراً).',canDo:'أَتَحدث عن أحداث ماضية بتحديد زمني دقيق',dialogue:[['Sara','Quand as-tu commencé le français ?','متى بدأت الفرنسية؟'],['Ahmed','Il y a deux ans.','منذ سنتين.'],['Sara','Et tu as visité Paris ?','وهل زرت باريس؟'],['Ahmed','Oui, l’année dernière.','نعم، السنة الماضية.']]}),
 
-L(95, 'ظروف الزمن والتعبيرات الزمنية', [
-  ['Aujourd’hui', 'اليوم'], ['Hier', 'أمس'], ['Demain', 'غداً'], ['Maintenant', 'الآن'],
-  ['Puis', 'ثم'], ['Bientôt', 'قريباً'], ['Déjà', 'بالفعل'], ['Encore', 'لا يزال'],
-  ['Pas encore', 'ليس بعد'], ['Jamais', 'أبداً']
-], [
-  ['اليوم هو الاثنين.', 'Aujourd’hui, c’est lundi.'],
-  ['أمس ذهبت إلى السوق.', 'Hier, je suis allé au marché.'],
-  ['غداً سأدرس.', 'Demain, j’étudierai.'],
-  ['أنا مشغول الآن.', 'Je suis occupé maintenant.'],
-  ['هل انتهيت بعد؟', 'As-tu déjà fini ?']
-], [
-  ['Je l’ai vu ___.', ['hier', 'demain', 'maintenant'], 'hier', 'Hier = أمس.'],
-  ['Je vais partir ___.', ['demain', 'hier', 'la semaine dernière'], 'demain', 'Demain = غداً.'],
-  ['"bientôt" means:', ['قريباً', 'أمس', 'الآن'], 'قريباً', 'Bientôt = قريباً.'],
-  ['"déjà" means:', ['بالفعل', 'بعد', 'أبداً'], 'بالفعل', 'Déjà = بالفعل.']
-]),
+L(95,'التعبير عن المستقبل',
+[['Demain','غداً'],['Après-demain','بعد غد'],['La semaine prochaine','الأسبوع القادم'],['Le mois prochain','الشهر القادم'],['L’année prochaine','السنة القادمة'],['Bientôt','قريباً'],['Dans','خلال'],['Plus tard','لاحقاً'],['Un jour','يوماً ما'],['Prochainement','قريباً']],
+[['سأسافر الأسبوع القادم.','Je vais voyager la semaine prochaine.'],['سأراك غداً.','Je te verrai demain.'],['سأبدأ العمل الشهر القادم.','Je vais commencer le travail le mois prochain.'],['يوماً ما سأزور اليابان.','Un jour, je visiterai le Japon.'],['سأنتهي خلال ساعة.','Je finirai dans une heure.']],
+[['I will travel ___ next week.',['la semaine prochaine','la semaine dernière','hier'],'la semaine prochaine','الأسبوع القادم.'],['"Après-demain" means:',['بعد غد','أول أمس','اليوم'],'بعد غد','Après-demain = بعد غد.'],['"Bientôt" means:',['قريباً','قديماً','لاحقاً'],'قريباً','Bientôt = قريباً.'],['"Un jour" means:',['يوماً ما','أبداً','دائماً'],'يوماً ما','Un jour = يوماً ما.']],
+{grammarPoint:'ظروف الزمن المستقبلي',grammarNote:'تعبيرات المستقبل: demain (غداً), après-demain (بعد غد), la semaine prochaine (الأسبوع القادم), le mois prochain (الشهر القادم), l’année prochaine (السنة القادمة), bientôt (قريباً), plus tard (لاحقاً), un jour (يوماً ما).',canDo:'أَتَحدث عن خططي وأحداث المستقبل بتحديد زمني',dialogue:[['Sara','Qu’est-ce que tu vas faire le mois prochain ?','ماذا ستفعل الشهر القادم؟'],['Ahmed','Je vais commencer un nouveau travail.','سأبدأ عملاً جديداً.'],['Sara','Et l’année prochaine ?','والسنة القادمة؟'],['Ahmed','Je vais voyager en France.','سأسافر إلى فرنسا.']]}),
 
-L(96, 'الروتين اليومي الموسع', [
-  ['Se réveiller', 'يستيقظ'], ['Se laver les dents', 'يفرش أسنانه'], ['Se doucher', 'يستحم'],
-  ['S’habiller', 'يرتدي'], ['Petit-déjeuner', 'إفطار'], ['Travailler', 'عمل'],
-  ['Déjeuner', 'غداء'], ['Dîner', 'عشاء'], ['Se détendre', 'يسترخي'], ['Se coucher', 'ينام']
-], [
-  ['أستيقظ في السابعة.', 'Je me réveille à sept heures.'],
-  ['أستحم.', 'Je prends une douche.'],
-  ['أرتدي ملابسي.', 'Je m’habille.'],
-  ['أتناول الإفطار.', 'Je prends le petit-déjeuner.'],
-  ['أذهب إلى العمل في الثامنة.', 'Je vais au travail à huit heures.']
-], [
-  ['First, I ___ up at 7.', ['me réveille', 'se réveille', 'te réveilles'], 'me réveille', 'Se réveiller = يستيقظ.'],
-  ['Then I eat ___.', ['le petit-déjeuner', 'le dîner', 'le déjeuner'], 'le petit-déjeuner', 'Petit-déjeuner = إفطار.'],
-  ['"se détendre" means:', ['يسترخي', 'يعمل', 'ينام'], 'يسترخي', 'Se détendre = يسترخي.'],
-  ['At night I ___.', ['me couche', 'me réveille', 'me lève'], 'me couche', 'Se coucher = ينام.']
-]),
+L(96,'الأفعال المركبة مع avoir',
+[['Avoir faim','جائع'],['Avoir soif','عطشان'],['Avoir froid','يشعر بالبرد'],['Avoir chaud','يشعر بالحر'],['Avoir sommeil','نعسان'],['Avoir peur','يخاف'],['Avoir raison','على حق'],['Avoir tort','مخطئ'],['Avoir besoin de','يحتاج إلى'],['Avoir envie de','يرغب في']],
+[['أنا جائع.','J’ai faim.'],['أنا عطشان.','J’ai soif.'],['أشعر بالبرد.','J’ai froid.'],['أنت على حق.','Tu as raison.'],['أحتاج إلى مساعدتك.','J’ai besoin de ton aide.']],
+[['I am hungry:',['J’ai faim','Je suis faim','J’ai faims'],'J’ai faim','Avoir faim = جائع.'],['You are right:',['Tu as raison','Tu es raison','Tu as tort'],'Tu as raison','Avoir raison = على حق.'],['I need help:',['J’ai besoin d’aide','J’ai envie d’aide','J’ai peur d’aide'],'J’ai besoin d’aide','Avoir besoin de = يحتاج.'],['"Avoir tort" means:',['مخطئ','على حق','جائع'],'مخطئ','Avoir tort = مخطئ.']],
+{grammarPoint:'التعبيرات مع avoir',grammarNote:'تعبيرات شائعة مع avoir: avoir faim (جائع), avoir soif (عطشان), avoir froid/chaud (يشعر بالبرد/الحر), avoir sommeil (نعسان), avoir peur (يخاف), avoir raison (على حق), avoir tort (مخطئ), avoir besoin de (يحتاج), avoir envie de (يرغب). لا تُستخدم être هنا!',canDo:'أَستخدم التعبيرات الشائعة مع avoir بشكل صحيح',dialogue:[['Sara','Tu as faim ?','هل أنت جائع؟'],['Ahmed','Oui, j’ai très faim. Et j’ai soif aussi.','نعم، أنا جائع جداً. وعطشان أيضاً.'],['Sara','Tu as raison, il faut manger.','أنت على حق، يجب أن نأكل.'],['Ahmed','Allons au restaurant !','لنذهب إلى المطعم!']]}),
 
-L(97, 'أنشطة نهاية الأسبوع', [
-  ['Se détendre', 'يسترخي'], ['Visiter', 'يزور'], ['Inviter', 'يدعو'], ['Sortir', 'يخرج'],
-  ['Cuisiner', 'يطبخ'], ['Regarder', 'يشاهد'], ['Jouer', 'يلعب'], ['Lire', 'يقرأ'],
-  ['Se reposer', 'يرتاح'], ['Profiter', 'يستمتع']
-], [
-  ['في عطلة نهاية الأسبوع أرتاح.', 'Le week-end, je me détends.'],
-  ['أزور عائلتي.', 'Je visite ma famille.'],
-  ['نشاهد فيلماً.', 'Nous regardons un film.'],
-  ['نطبخ معاً.', 'Nous cuisinons ensemble.'],
-  ['أستمتع بالوقت مع أصدقائي.', 'Je profite du temps avec mes amis.']
-], [
-  ['Je ___ ma famille le week-end.', ['visite', 'visites', 'visiter'], 'visite', 'مع Je نستخدم visite.'],
-  ['Nous ___ la télé ensemble.', ['regardons', 'regardez', 'regardent'], 'regardons', 'مع nous نستخدم regardons.'],
-  ['"se détendre" means:', ['يسترخي', 'يعمل', 'يذهب'], 'يسترخي', 'Se détendre = يسترخي.'],
-  ['"sortir" means:', ['يخرج', 'يدخل', 'ينام'], 'يخرج', 'Sortir = يخرج.']
-]),
+L(97,'في المدرسة - توسيع',
+[['Salle de classe','قاعة الدرس'],['Tableau','سبورة'],['Craie','طباشير'],['Cahier','دفتر'],['Stylo','قلم'],['Crayon','قلم رصاص'],['Gomme','ممحاة'],['Règle','مسطرة'],['Sac à dos','حقيبة ظهر'],['Bibliothèque','مكتبة']],
+[['السبورة في القاعة.','Le tableau est dans la salle de classe.'],['أكتب في الدفتر بالقلم.','J’écris dans le cahier avec un stylo.'],['أحتاج إلى ممحاة.','J’ai besoin d’une gomme.'],['حقيبتي ثقيلة.','Mon sac à dos est lourd.'],['المكتبة هادئة.','La bibliothèque est calme.']],
+[['We write on the ___.',['tableau','cahier','gomme'],'tableau','Tableau = سبورة.'],['We write with a ___.',['stylo','règle','gomme'],'stylo','Stylo = قلم.'],['"Cahier" means:',['دفتر','قلم','مسطرة'],'دفتر','Cahier = دفتر.'],['"Sac à dos" means:',['حقيبة ظهر','مكتبة','سبورة'],'حقيبة ظهر','Sac à dos = حقيبة ظهر.']],
+{grammarPoint:'أدوات المدرسة',grammarNote:'أدوات المدرسة: tableau (سبورة), craie (طباشير), cahier (دفتر), stylo (قلم), crayon (قلم رصاص), gomme (ممحاة), règle (مسطرة), sac à dos (حقيبة ظهر), salle de classe (قاعة الدرس).',canDo:'أَتَحدث عن أدواتي المدرسية ووصف القاعة',dialogue:[['Sara','Tu as un stylo ?','هل لديك قلم؟'],['Ahmed','Oui, j’ai un stylo et un crayon.','نعم، لدي قلم وقلم رصاص.'],['Sara','Tu peux me prêter une gomme ?','هل يمكنك إقراضي ممحاة؟'],['Ahmed','Bien sûr, voici.','بالطبع، ها هي.']]}),
 
-L(98, 'عمل الخطط والترتيبات', [
-  ['Plan', 'خطة'], ['Organiser', 'يرتب'], ['Rencontrer', 'يلتقي'], ['On y va', 'هل نذهب'],
-  ['Allons', 'دعنا'], ['Voudriez-vous', 'هل تود'], ['Inviter', 'يدعو'], ['Confirmer', 'يؤكد'],
-  ['Annuler', 'يلغي'], ['Reporter', 'يؤجل']
-], [
-  ['دعنا نلتقي غداً.', 'Rencontrons-nous demain.'],
-  ['هل تود الذهاب؟', 'Voudriez-vous venir ?'],
-  ['سنلتقي الساعة 5.', 'Nous nous rencontrons à 5 heures.'],
-  ['ألغيت الموعد.', 'J’ai annulé le rendez-vous.'],
-  ['تم تأجيل الاجتماع.', 'La réunion a été reportée.']
-], [
-  ['___ à 5 heures.', ['Rencontrons-nous', 'Rencontrer', 'Rencontré'], 'Rencontrons-nous', 'Rencontrons-nous = دعنا نلتقي.'],
-  ['"annuler" means:', ['يلغي', 'يؤكد', 'يؤجل'], 'يلغي', 'Annuler = يلغي.'],
-  ['"reporter" means:', ['يؤجل', 'يلغي', 'يؤكد'], 'يؤجل', 'Reporter = يؤجل.'],
-  ['"confirmer" means:', ['يؤكد', 'يلغي', 'يدعو'], 'يؤكد', 'Confirmer = يؤكد.']
-]),
+L(98,'الاحتفالات والمناسبات',
+[['Fête','حفلة / عيد'],['Anniversaire','عيد ميلاد'],['Mariage','زفاف'],['Cadeau','هدية'],['Inviter','يدعو'],['Célébrer','يحتفل'],['Invité','ضيف'],['Gâteau','كعكة'],['Bougie','شمعة'],['Vœux','تهاني']],
+[['عيد ميلاد سعيد!','Joyeux anniversaire !'],['أدعوك إلى حفلتي.','Je t’invite à ma fête.'],['هذه هدية لك.','C’est un cadeau pour toi.'],['نحتفل بالزفاف.','Nous célébrons le mariage.'],['أطفئ الشموع.','Souffle les bougies.']],
+[['Happy birthday:',['Joyeux anniversaire','Bonne fête','Bon mariage'],'Joyeux anniversaire','Joyeux anniversaire = عيد ميلاد سعيد.'],['I invite you:',['Je t’invite','Je te donne','Je te vends'],'Je t’invite','Inviter = يدعو.'],['"Cadeau" means:',['هدية','كعكة','شمعة'],'هدية','Cadeau = هدية.'],['"Mariage" means:',['زفاف','عيد ميلاد','حفلة'],'زفاف','Mariage = زفاف.']],
+{grammarPoint:'المناسبات والاحتفالات',grammarNote:'مناسبات: fête (حفلة/عيد), anniversaire (عيد ميلاد), mariage (زفاف). عبارات: «Joyeux anniversaire !» (عيد ميلاد سعيد!), «Je t’invite» (أدعوك), «C’est un cadeau» (هذه هدية), «Félicitations !» (تهانينا!).',canDo:'أُهنّئ وأَدعو وأَحتفل بالمناسبات',dialogue:[['Sara','Joyeux anniversaire, Ahmed !','عيد ميلاد سعيد يا أحمد!'],['Ahmed','Merci beaucoup !','شكراً جزيلاً!'],['Sara','Voici un cadeau pour toi.','هذه هدية لك.'],['Ahmed','Merci ! Tu es très gentille.','شكراً! أنتِ لطيفة جداً.']]}),
 
-L(99, 'المحادثات الهاتفية', [
-  ['Appel', 'مكالمة'], ['Sonner', 'يرن'], ['Répondre', 'يرد'], ['Patienter', 'انتظر'],
-  ['Raccrocher', 'يغلق الخط'], ['Message', 'رسالة'], ['Répondeur', 'بريد صوتي'],
-  ['Composer', 'يتصل'], ['Occupé', 'مشغول'], ['Coupure', 'انقطاع']
-], [
-  ['مرحباً، من معي؟', 'Allô, qui est à l’appareil ?'],
-  ['لحظة من فضلك.', 'Patientez, s’il vous plaît.'],
-  ['سأعاود الاتصال.', 'Je vais rappeler.'],
-  ['الخط مشغول.', 'La ligne est occupée.'],
-  ['سأترك رسالة.', 'Je vais laisser un message.']
-], [
-  ['___ s’il vous plaît.', ['Patientez', 'Raccrochez', 'Appelez'], 'Patientez', 'Patienter = انتظر.'],
-  ['"raccrocher" means:', ['يغلق الخط', 'يرد', 'يتصل'], 'يغلق الخط', 'Raccrocher = يغلق الخط.'],
-  ['"occupé" here means:', ['مشغول', 'سعيد', 'جاهز'], 'مشغول', 'Occupé = مشغول.'],
-  ['To make a call:', ['composer', 'raccrocher', 'patienter'], 'composer', 'Composer = يتصل.']
-]),
+L(99,'المراجعة النهائية - قواعد',
+[['Être','يكون'],['Avoir','يملك'],['Aller','يذهب'],['Faire','يفعل'],['Pouvoir','يستطيع'],['Vouloir','يريد'],['Devoir','يجب'],['Prendre','يأخذ'],['Venir','يأتي'],['Voir','يرى']],
+[['أنا طالب وأحب الفرنسية.','Je suis étudiant et j’aime le français.'],['لدي سيارة وأذهب بها إلى العمل.','J’ai une voiture et je vais au travail avec.'],['أستطيع التحدث بالفرنسية.','Je peux parler français.'],['أريد أن أتعلم أكثر.','Je veux apprendre plus.'],['يجب أن أدرس كل يوم.','Je dois étudier chaque jour.']],
+[['Je ___ étudiant.',['suis','ai','vais'],'suis','Être: Je suis.'],['J’___ une voiture.',['ai','suis','vais'],'ai','Avoir: J’ai.'],['Je ___ parler français.',['peux','veux','dois'],'peux','Pouvoir: Je peux.'],['Je ___ étudier chaque jour.',['dois','peux','veux'],'dois','Devoir: Je dois.']],
+{grammarPoint:'الأفعال الأساسية - مراجعة',grammarNote:'الأفعال الأساسية وتصريفها مع Je: être (suis), avoir (ai), aller (vais), faire (fais), pouvoir (peux), vouloir (veux), devoir (dois), prendre (prends), venir (viens), voir (vois). احفظها جيداً!',canDo:'أُصرّف الأفعال الأساسية وأُكوّن جملاً صحيحة',dialogue:[['Sara','Tu peux parler français ?','هل تستطيع التحدث بالفرنسية؟'],['Ahmed','Oui, je peux parler un peu.','نعم، أستطيع التحدث قليلاً.'],['Sara','Tu veux apprendre plus ?','هل تريد تعلم المزيد؟'],['Ahmed','Oui, je veux étudier chaque jour.','نعم، أريد الدراسة كل يوم.']]}),
 
-L(100, 'مراجعة نهائية شاملة', [
-  ['Bonjour', 'مرحباً'], ['Merci', 'شكراً'], ['S’il vous plaît', 'من فضلك'], ['Famille', 'عائلة'],
-  ['Nourriture', 'طعام'], ['Travail', 'عمل'], ['Heure', 'وقت'], ['Heureux', 'سعيد'],
-  ['Beau', 'جميل'], ['Au revoir', 'مع السلامة']
-], [
-  ['مرحباً، اسمي علي.', 'Bonjour, je m’appelle Ali.'],
-  ['أنا من السودان وأعيش في الخرطوم.', 'Je viens du Soudan et j’habite à Khartoum.'],
-  ['أعمل في مكتب وأحب القراءة.', 'Je travaille dans un bureau et j’aime lire.'],
-  ['أستيقظ في السادسة كل صباح.', 'Je me réveille à six heures chaque matin.'],
-  ['مع السلامة، شكراً لك.', 'Au revoir, merci.']
-], [
-  ['Je ___ Ahmed.', ['m’appelle', 'appelle', 'suis'], 'm’appelle', 'Je m’appelle = اسمي.'],
-  ['Je ___ du Soudan.', ['viens', 'vais', 'suis'], 'viens', 'Venir = يأتي.'],
-  ['J’___ lire.', ['aime', 'aimes', 'aiment'], 'aime', 'مع Je نستخدم aime.'],
-  ['How do you say "مع السلامة"?', ['Au revoir', 'Bonjour', 'Merci'], 'Au revoir', 'Au revoir = مع السلامة.']
-])
+L(100,'المراجعة الشاملة النهائية A1',
+[['Bonjour','مرحباً'],['Merci','شكراً'],['Au revoir','مع السلامة'],['S’il vous plaît','من فضلك'],['Je m’appelle','اسمي'],['J’habite','أسكن'],['J’aime','أحب'],['Je voudrais','أود'],['Je peux','أستطيع'],['Je dois','يجب']],
+[['مرحباً، اسمي أحمد.','Bonjour, je m’appelle Ahmed.'],['أسكن في الخرطوم وأدرس الفرنسية.','J’habite à Khartoum et j’étudie le français.'],['أحب القراءة والسفر.','J’aime la lecture et le voyage.'],['أود زيارة فرنسا يوماً ما.','Je voudrais visiter la France un jour.'],['أستطيع التحدث بالفرنسية قليلاً.','Je peux parler un peu français.']],
+[['How do you introduce yourself?',['Je m’appelle…','Au revoir…','Merci…'],'Je m’appelle…','Je m’appelle = اسمي.'],['How do you say أسكن?',['J’habite','Je vais','Je suis'],'J’habite','Habiter = يسكن.'],['How do you say أود?',['Je voudrais','Je veux','Je peux'],'Je voudrais','Voudrais = أود (مهذب).'],['How do you say أستطيع?',['Je peux','Je dois','Je veux'],'Je peux','Pouvoir = يستطيع.'],['How do you say يجب?',['Je dois','Je peux','Je veux'],'Je dois','Devoir = يجب.']],
+{grammarPoint:'مراجعة نهائية شاملة',grammarNote:'تهانينا! أكملت 100 درس في المستوى A1! راجعت: التحيات والتقديم، être/avoir/aller/faire، الضمائر، العائلة، الأرقام حتى 1000، الألوان، الطعام والمطعم، الأيام والشهور، الساعة، الملابس، الصحة، الحيوانات، المنزل، المدينة، النقل، المهن، الروتين، الأسئلة، النفي، الملكية، الإشارة، حروف الجر، الصفات، الطقس، التسوق، المواعيد، المضارع المستمر، pouvoir/vouloir/devoir، الماضي (imparfait/passé composé)، المستقبل، il y a، الأدوات، الجمع، الأمر، الأفعال المنتظمة والشاذة، التفضيل، المقارنة، الظروف، أدوات الاستفهام، الضمائر المفعول، التعبيرات الشائعة، الرأي، الطلبات المهذبة، الزمن الماضي والمستقبلي، التعبيرات مع avoir، والمناسبات.',canDo:'أُقدّم نفسي، أَطرح وأَجاوب على الأسئلة، أَتَحدث عن حياتي اليومية وماضيّ ومستقبلي، وأَتعامل مع مواقف الحياة الأساسية بالفرنسية',dialogue:[['Sara','Bonjour ! Tu es prêt pour le niveau A2 ?','صباح الخير! هل أنت مستعد للمستوى A2؟'],['Ahmed','Oui, je suis prêt ! J’ai beaucoup appris.','نعم، أنا مستعد! تعلمت كثيراً.'],['Sara','Qu’est-ce que tu sais faire maintenant ?','ماذا تعرف أن تفعل الآن؟'],['Ahmed','Je peux me présenter, parler de ma famille, commander au restaurant et voyager.','أستطيع تقديم نفسي، التحدث عن عائلتي، الطلب في المطعم والسفر.'],['Sara','Félicitations ! Bon courage pour la suite !','تهانينا! حظاً موفقاً لما هو قادم!']]})
 
 );
-
-/* ===== فحص السلامة ===== */
-(function validateFrA1() {
-  const lessons = window.LESSONS_FR_A1;
-  const errors = [];
-  if (lessons.length !== 100) {
-    errors.push('عدد الدروس غير صحيح. المتوقع 100، الموجود ' + lessons.length);
-  }
-  lessons.forEach((lesson, index) => {
-    const expectedId = 'fr-a1-' + String(index + 1).padStart(2, '0');
-    if (lesson.id !== expectedId) {
-      errors.push('معرّف غير صحيح: ' + lesson.id + ' (المتوقع ' + expectedId + ')');
-    }
-    if (!lesson.t || !Array.isArray(lesson.w) || !Array.isArray(lesson.s) || !Array.isArray(lesson.c)) {
-      errors.push('بنية غير صحيحة في الدرس: ' + lesson.id);
-    }
-    lesson.w.forEach(item => {
-      if (!Array.isArray(item) || item.length !== 2) errors.push('مفردة غير مكتملة في: ' + lesson.id);
-    });
-    lesson.s.forEach(item => {
-      if (!Array.isArray(item) || item.length !== 2) errors.push('جملة غير مكتملة في: ' + lesson.id);
-    });
-    lesson.c.forEach(item => {
-      if (!Array.isArray(item) || item.length !== 4 || !Array.isArray(item[1]) || !item[1].includes(item[2])) {
-        errors.push('سؤال أو إجابة غير صحيحة في: ' + lesson.id);
-      }
-    });
-  });
-  if (errors.length) console.error('FR A1 validation errors:', errors);
-  else console.log('FR A1 loaded successfully: 100 lessons.');
-})();
-
-})();
