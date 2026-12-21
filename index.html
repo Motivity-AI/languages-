@@ -1949,7 +1949,105 @@ if('speechSynthesis' in window){
 }
 render();
 })();
+<script>
+/* إصلاحات لغات — يُحمَّل بعد كل السكربتات، قبل </body> */
+(function(){
+'use strict';
+
+/* 1) خلط خيارات اختبار المستوى + إزالة الإجابة المزدوجة */
+PLACEMENT_EN.forEach(q=>q.o=q.o.map(o=>q.a==='unlikely'&&o==='likely'?'likelihood':o));
+Object.values(PLACEMENTS).forEach(P=>P.forEach(q=>q.o=shuffle(q.o)));
+
+/* 2) عدم حذف الدروس المكتملة إذا فشل تحميل ملف */
+const _san=sanitize;
+sanitize=function(o){
+  const done=Array.isArray(o.done)?o.done.filter(x=>typeof x==='string'):[];
+  const s=_san(o);s.done=done;return s;
+};
+
+/* 3) تشغيل المحتوى الاحتياطي عند غياب ملف الدروس */
+const _source=sourceOf;
+sourceOf=function(lv){
+  const name=CFG.lang==='en'?'LESSONS_'+lv:'LESSONS_'+CFG.lang.toUpperCase()+'_'+lv;
+  if(Array.isArray(window[name]))return _source(lv);
+  return (SEED[CFG.lang][lv]||[]).map(L=>({...L,id:'seed-'+L.id,fb:true}));
+};
+const _exam=A.exam;
+A.exam=function(){
+  if(ALL.some(l=>l.lv===S.activeLv&&l.fb)){msg='تعذّر تحميل دروس هذا المستوى، فالامتحان غير متاح الآن.';return render()}
+  _exam();
+};
+rebuildContent();
+S=load();
+
+/* 4) استئناف الدرس بنفس ترتيب الأسئلة، حتى بعد الخروج بزر ✕ */
+saveSession=function(){
+  try{
+    if(view==='lesson'&&lesson&&!lesson.id.startsWith('review'))
+      localStorage.setItem(sessionKey(),JSON.stringify({id:lesson.id,idx,typed,chips,sel,steps,checked,right,fb}));
+    else if(view==='result'||view==='fail')localStorage.removeItem(sessionKey());
+  }catch(e){}
+};
+const _home=home;
+home=function(){
+  if(view==='lesson')saveSession();
+  const k=sessionKey(),v=localStorage.getItem(k);
+  _home();
+  if(v){localStorage.setItem(k,v);render()}
+};
+A.home=home;
+A.resume=function(){
+  const s=loadSession();if(!s)return;
+  const L=ALL.find(l=>l.id===s.id);if(!L)return;
+  begin(L,s.steps||buildSteps(L));
+  if(view!=='lesson')return;
+  idx=Math.min(s.idx,steps.length-1);
+  typed=s.typed||'';chips=s.chips||[];sel=s.sel||null;
+  checked=!!s.checked;right=!!s.right;fb=s.fb||'';
+  saveSession();render();
+};
+
+/* 5) تصحيح دقيق للكتابة (ein ≠ eine) */
+const _check=check;
+check=function(){
+  const s=steps[idx];
+  if(!s||s.type!=='type')return _check();
+  const keep=lev;
+  lev=(a,b)=>a===b?0:9;
+  try{_check()}finally{lev=keep}
+};
+A.check=check;
+
+/* 6) مفتاح Enter داخل حقل الكتابة */
+document.addEventListener('keydown',e=>{
+  if(e.target.id!=='ty'||e.key!=='Enter'||view!=='lesson'||e.isComposing)return;
+  e.preventDefault();
+  if(checked)next();else if(canCheck())check();
+});
+
+render();
+})();
+<script>
+(function(){
+  const BANK={};
+  Object.keys(PLACEMENTS).forEach(k=>BANK[k]=PLACEMENTS[k].slice());
+  const start=A.place;
+
+  A.place=function(){
+    const base=BANK[CFG.lang], size=base.length/ORD.length;
+    PLACEMENTS[CFG.lang]=ORD.flatMap((lv,i)=>{
+      const fixed=base.slice(i*size,(i+1)*size);
+      const fromLessons=ALL.filter(l=>l.lv===lv)
+        .flatMap(l=>(l.c||[]).map(([q,o,a])=>({q,o,a})));
+      const unique=[...new Map([...fixed,...fromLessons].map(x=>[x.q,x])).values()];
+      return shuffle(unique).slice(0,4).map(x=>({...x,o:shuffle(x.o)}));
+    });
+    start();
+  };
+})();
 </script>
+</body>
+</html>
 
 <!-- ============================================================
      ✅ END EXTENSIONS
